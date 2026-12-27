@@ -34,7 +34,14 @@ export function padDrop(k, x, z) { const r = padRaw(k, x, z); return r }
 // 호수 안인지 빨리 보기(로딩 줄이기): 4m 칸마다 '확실히 안/확실히 밖/물가'를 한 번만 계산해 두고, 물가 칸만 정확히 따진다. 결과는 inside()와 같다
 const lakeG = lakeP.map((l, i) => ({ x0: lakeB[i][0], z0: lakeB[i][2], nx: Math.ceil((lakeB[i][1] - lakeB[i][0]) / 4) + 1, nz: Math.ceil((lakeB[i][3] - lakeB[i][2]) / 4) + 1, c: null }))
 function lakeIn(i, x, z) { const G = lakeG[i]; G.c ??= new Int8Array(G.nx * G.nz); const cx = Math.floor((x - G.x0) / 4), cz = Math.floor((z - G.z0) / 4), k = cz * G.nx + cx; let st = G.c[k]; if (!st) { const mx = G.x0 + cx * 4 + 2, mz = G.z0 + cz * 4 + 2; st = G.c[k] = edgeDist(lakeP[i], mx, mz) > 2.9 ? (inside(lakeP[i], mx, mz) ? 1 : 2) : 3 } return st === 1 || (st === 3 && inside(lakeP[i], x, z)) }
+// 로딩 줄이기: 땅 판을 만들 때 부르는 땅 높이(약 4만 번, 계산이 무거움)는 미리 계산해 ground.bin에 넣어 둔다.
+// 부르는 순서와 자리(x, z)가 파일과 같을 때만 그 값을 쓰고, 다르면 그 자리에서 계산한다. world.js의 땅·호수·단지 판을 고치면 ground.bin을 다시 만들 것(주소 끝에 ?bake=1, window.__groundBake)
+let GM = null, gi = 0, GREC = null
 export function ground(x, z) {
+  if (GM) { const fx = Math.fround(x), fz = Math.fround(z); for (let j = gi, e = Math.min(GM.n, gi + 24); j < e; j++) if (GM.x[j] === fx && GM.z[j] === fz) { gi = j + 1; return GM.h[j] } }
+  const h = ground0(x, z); if (GREC) GREC.push(x, z, h); return h
+}
+function ground0(x, z) {
   for (let i = 0; i < lakeP.length; i++) if (x > lakeB[i][0] && x < lakeB[i][1] && z > lakeB[i][2] && z < lakeB[i][3] && lakeIn(i, x, z)) return -1
   let a = 0, w = 0
   for (const [u, v, e] of D.ev) { const q = 1 / (((x - u) ** 2 + (z - v) ** 2) ** 1.5 + 60); a += e * q; w += q }
@@ -97,7 +104,7 @@ function lamps() {
 }
 
 /* ---------- 외벽 그림 ---------- */
-function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c }
+function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d', w * h > 3e6 ? { willReadFrequently: true } : undefined), w, h); return c } // 큰 지도 그림은 픽셀을 읽어 색을 바꾸므로(calm) 읽기가 빠른 방식으로
 function tex(c, srgb = true, rep = true) { const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t }
 // 한 칸 = 세대 하나 너비 x 4개 층. kind: g 큰 창, s 작은 창, w 흰 벽, b 갈색 벽, d 짙은 벽
 function facade(cells, frame = '#ecece8', dark = '#46484d') {
@@ -1432,9 +1439,12 @@ float s=max(dot(v,normalize(sun)),0.);c+=vec3(1.,.92,.75)*(pow(s,700.)*1.6+pow(s
 
 export async function build(scene, load, step, late) {
   mats()
-  const [mid, far, p4, p3, p5, p6, p1, p2, ds, p1k, nmap, emap, emap2, smap, lkp, hnp] = await Promise.all(['mid.webp', 'far.webp', 'p4.webp', 'p3.webp', 'p5.webp', 'p6.webp', 'p1.webp', 'p2.webp', 'ds.webp', 'p1k.webp', 'nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)))
+  const [mid, far, p4, p3, p5, p6, p1, p2, ds, p1k, nmap, emap, emap2, smap, lkp, hnp, gb] = await Promise.all(['mid.webp', 'far.webp', 'p4.webp', 'p3.webp', 'p5.webp', 'p6.webp', 'p1.webp', 'p2.webp', 'ds.webp', 'p1k.webp', 'nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)).concat(location.search.includes('bake=1') ? null : fetch('ground.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)))
   const G = {}; const next = async t => { step(t); await new Promise(r => setTimeout(r)) }
-  await next('땅과 도로'); scene.add(terrain({ mid, far, p4, p3, p5, p6, p1, p2 })); scene.add(city()); scene.add(lamps()); scene.add(sharp(p1k, [[-294, 687], [-112, 687], [-112, 719], [-294, 719]], [-294, 687, -112, 719])); 
+  await next('땅과 도로'); if (gb) { const n = new Uint32Array(gb, 0, 1)[0]; GM = { n, h: new Float64Array(gb, 8, n), x: new Float32Array(gb, 8 + n * 8, n), z: new Float32Array(gb, 8 + n * 12, n) }; gi = 0 } else if (location.search.includes('bake=1')) GREC = []
+  scene.add(terrain({ mid, far, p4, p3, p5, p6, p1, p2 })); GM = null
+  if (GREC) { const n = GREC.length / 3, b = new ArrayBuffer(8 + n * 16), h = new Float64Array(b, 8, n), X = new Float32Array(b, 8 + n * 8, n), Z = new Float32Array(b, 8 + n * 12, n); new Uint32Array(b, 0, 1)[0] = n; for (let i = 0; i < n; i++) { X[i] = GREC[i * 3]; Z[i] = GREC[i * 3 + 1]; h[i] = GREC[i * 3 + 2] } window.__groundBake = b; GREC = null }
+  scene.add(city()); scene.add(lamps()); scene.add(sharp(p1k, [[-294, 687], [-112, 687], [-112, 719], [-294, 719]], [-294, 687, -112, 719])); 
   await next('4단지'); G[4] = new T.Group(); for (let b = 401; b <= 408; b++) G[4].add(tower(b)); scene.add(G[4])
   await next('주변 단지'); G[3] = new T.Group(); for (let b = 301; b <= 307; b++) G[3].add(tower(b)); G[5] = block(5); G[6] = block(6); G[1] = block(1); G[2] = block(2); for (const k of [1, 2, 3, 5, 6]) { G[k].visible = false; scene.add(G[k]) }
   await next('부성역과 나무'); const rg = roads(), sg = station(); scene.add(rg, sg)
