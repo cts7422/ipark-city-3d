@@ -1,14 +1,16 @@
 // 4단지 상담용 3D 조감도: 화면 조작, 동·호 선택, 거실 뷰, 햇빛
-import * as T from './three.js?a=b1b7032e'
-import D from './data.js?a=b1b7032e'
-import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=f4911059'
+import * as T from './three.js?a=bd518892'
+import D from './data.js?a=bd518892'
+import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=50335598'
 const $ = i => document.getElementById(i), V = (x, y, z) => new T.Vector3(x, y, z), cl = (v, a, b) => Math.min(b, Math.max(a, v)), RM = matchMedia('(prefers-reduced-motion:reduce)').matches
+// 손가락으로 쓰는 기기(태블릿·휴대폰)는 그래픽이 약하므로 첫 그리기를 가볍게: 그림자 판 2048, 주변 지도 그림은 2/3 크기(mid_s.webp). 컴퓨터는 그대로
+const WEAK = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('lite'), SHADOW = WEAK ? 2048 : 4096
 const R = new T.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' })
 R.setPixelRatio(Math.min(devicePixelRatio, 1.75)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.02
 const S = new T.Scene(), cam = new T.PerspectiveCamera(34, 1, 1, 12000); S.fog = new T.Fog(0xcfdde6, 700, 3100)
 const SK = sky(); S.add(SK)
 const hemi = new T.HemisphereLight(0xe4effa, 0x8c8f78, .95), sun = new T.DirectionalLight(0xfff1dc, 3.1); S.add(hemi, sun, sun.target)
-sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .6
+sun.castShadow = true; sun.shadow.mapSize.set(SHADOW, SHADOW); sun.shadow.bias = -.0004; sun.shadow.normalBias = .6
 let W, H, dirty = true, G = {}
 let touched = 0; const draw = () => { dirty = true; touched = performance.now() }
 const shadow = () => { R.shadowMap.needsUpdate = true; draw() }
@@ -366,7 +368,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); note('화면�
 ;(async () => {
   try {
     size(); let done = 0; const bar = p => $('lb').style.width = p + '%'
-    const tl = new T.TextureLoader(), load = n => new Promise((ok, no) => tl.load(n + '?a=b1b7032e', t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); bar(5 + ++done * 13); ok(t) }, undefined, no))
+    const tl = new T.TextureLoader(), load = n => new Promise((ok, no) => tl.load((WEAK && n === 'mid.webp' ? 'mid_s.webp' : n) + '?a=bd518892', t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); bar(5 + ++done * 13); const im = t.image; (im.decode ? im.decode().catch(() => { }) : Promise.resolve()).then(() => ok(t)) }, undefined, no)) // 그림은 미리 풀어 둔다(첫 그리기 때 한꺼번에 풀면 화면이 멈춤)
     let n = 0; G = await build(S, load, () => bar(58 + n++ * 8), () => { PF.t['화면 준비(글자표 등)'] ??= Math.round(performance.now()); setSun(); shadow(); frame(performance.now()); R.getContext().finish(); PF.t['첫 그리기 끝'] = Math.round(performance.now()); if (!window.__test) requestAnimationFrame(loop); window.__late = performance.now(); const L = $('load'); if (L) { L.style.opacity = 0; L.style.pointerEvents = 'none'; setTimeout(() => L.remove(), 500) } }) // 첫 장면 그림(poster.webp)은 주변까지 다 채워진 뒤에 걷는다
     const pmr = new T.PMREMGenerator(R), es = new T.Scene(), s2 = sky(); s2.material.uniforms.sun.value.set(.4, .6, .7); es.add(s2); S.environment = pmr.fromScene(es, 0, 1, 9000).texture; 
     for (let b = 401; b <= 408; b++) { const t = towers[b]; const g = tag(b + '동', '', V(t.c[0], t.top + 3, t.c[1]), () => mode === 'home' ? cur.b !== b : G[4].visible && !(cur && cur.b === b)); g.b = b }
