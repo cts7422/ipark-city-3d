@@ -367,7 +367,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); note('화면�
   try {
     size(); let done = 0; const bar = p => $('lb').style.width = p + '%'
     const tl = new T.TextureLoader(), load = n => new Promise((ok, no) => tl.load(n, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); bar(5 + ++done * 13); ok(t) }, undefined, no))
-    let n = 0; G = await build(S, load, t => { $('lt').textContent = t + ' 세우는 중'; bar(58 + n++ * 10) }, () => { setSun(); shadow(); window.__late = performance.now() })
+    let n = 0; G = await build(S, load, () => bar(58 + n++ * 8), () => { setSun(); shadow(); frame(performance.now()); if (!window.__test) requestAnimationFrame(loop); window.__late = performance.now(); const L = $('load'); if (L) { L.style.opacity = 0; L.style.pointerEvents = 'none'; setTimeout(() => L.remove(), 500) } }) // 첫 장면 그림(poster.webp)은 주변까지 다 채워진 뒤에 걷는다
     const pmr = new T.PMREMGenerator(R), es = new T.Scene(), s2 = sky(); s2.material.uniforms.sun.value.set(.4, .6, .7); es.add(s2); S.environment = pmr.fromScene(es, 0, 1, 9000).texture; 
     for (let b = 401; b <= 408; b++) { const t = towers[b]; const g = tag(b + '동', '', V(t.c[0], t.top + 3, t.c[1]), () => mode === 'home' ? cur.b !== b : G[4].visible && !(cur && cur.b === b)); g.b = b }
     sel = tag('', 's', V(0, 0, 0), () => !!cur && mode === 'sky'); sel.pri = 1; tags.unshift(tags.pop())
@@ -380,7 +380,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); note('화면�
     for (const [k, x, z] of [[4, -90, 0], [3, -122, 317], [2, 177, 595]]) tag('부출입구', 'x', V(x, PADY[k] + 12, z), () => mode === 'sky' && G[k].visible && view.d < 520)
     for (const k in MID) tag(k + '단지', 'x', V(MID[k][0], 45, MID[k][1]), () => mode === 'sky' && !G[k].visible)
     for (const t of Object.values(towers)) if (t.b < 400 || t.b > 500) { const g = tag(t.b + '동', 'n', V(t.c[0], t.top + 2, t.c[1]), () => { const k = Math.floor(t.b / 100); return G[k].visible && !(cur && cur.b === t.b) }); g.b = t.b }
-    setSun(); list(); types(); if (!window.__test) requestAnimationFrame(loop); frame(performance.now()); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 500)
+    setSun(); list(); types(); bar(90)
     Object.assign(window, { __app: { view, look, at, spot: () => spot, frame, draw, showDong, setUnit, moveTrains, LIFE, tags, dong: () => dong, towers, units, enter, leave, step, types, lit, G, facts, place, to, PRE, setSun, cam, R, S, hit, win, set: o => { if (o.day) day = o.day; if (o.hour) hour = o.hour; setSun() }, land: () => { if (fly) { Object.assign(view, fly.e); fly = null } dirty = true; frame(performance.now()) } } })
   } catch (e) { console.error(e); $('lt').textContent = '화면을 불러오지 못했습니다. 새로고침해 주세요.' }
 })()

@@ -18,6 +18,7 @@ let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647
 const OFF = {"5":{"pad":[[-314.3,-80.2],[-121.7,-102.3],[-121.7,126.0],[-216.4,128.2],[-251.1,110.9],[-279.6,103.0],[-371.1,93.5],[-336.4,6.7]],"crop":[-374.1,-105.3,-118.7,131.1]},"6":{"pad":[[-409.6,187.0],[-346.5,201.2],[-284.0,212.2],[-283.0,471.8],[-380.3,503.4],[-476.6,517.6],[-487.6,506.5],[-482.9,426.6],[-468.7,348.0],[-440.3,275.4]],"crop":[-490.6,184.0,-280.0,520.6]},"2":{"pad":[[-51.6,404.0],[42.3,354.0],[183.6,308.1],[189.9,312.7],[219.7,419.5],[247.7,522.2],[257.8,569.4],[253.2,575.7],[193.5,593.8],[115.0,613.7],[54.9,597.2],[24.8,589.7],[22.8,427.4],[-51.3,428.3]],"crop":[-54.6,305.1,260.8,616.7]},"1":{"pad":[[-442.2,567.8],[-324.9,551.0],[-247.6,527.5],[-158.4,483.2],[-131.7,467.0],[-116.8,470.0],[-117.5,686.7],[-294.2,687.6],[-294.3,719.7],[-444.2,719.2]],"crop":[-447.2,464.0,-114.0,722.6]}}
 for (const k in OFF) { D.pad[k] = OFF[k].pad; D.crop[k] = OFF[k].crop }
 const padPoly = Object.entries(D.pad)
+const padBox = padPoly.map(([, p]) => [Math.min(...p.map(q => q[0])) - 30.5, Math.max(...p.map(q => q[0])) + 30.5, Math.min(...p.map(q => q[1])) - 30.5, Math.max(...p.map(q => q[1])) + 30.5])
 function inside(p, x, z) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [e, f] = p[j]; if ((b > z) !== (f > z) && x < (e - a) * (z - b) / (f - b) + a) c = !c } return c }
 function edgeDist(p, x, z) { let m = 1e9; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[j], [e, f] = p[i], dx = e - a, dz = f - b, t = Math.max(0, Math.min(1, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz))); m = Math.min(m, Math.hypot(x - a - t * dx, z - b - t * dz)) } return m }
 // 업성수변로 서쪽 가장자리(공식 5·6단지 배치도): 호수 윤곽이 도로를 덮지 않게 그 서쪽으로 민다
@@ -38,9 +39,11 @@ export function ground(x, z) {
   let a = 0, w = 0
   for (const [u, v, e] of D.ev) { const q = 1 / (((x - u) ** 2 + (z - v) ** 2) ** 1.5 + 60); a += e * q; w += q }
   let h = a / w - Y0
-  for (const [k, p] of padPoly) {
-    const lim = PADY[k] - .45, d = inside(p, x, z) ? 0 : edgeDist(p, x, z)
-    if (h > lim && d < 30) h = lim + (h - lim) * Math.max(0, d - 6) / 24
+  for (let i = 0; i < padPoly.length; i++) { // 로딩 줄이기: 결과에 영향이 없는 경우(높이가 판보다 낮거나, 판에서 30m 넘게 떨어짐)는 거리 계산을 건너뛴다. 결과는 전과 같다
+    const k = padPoly[i][0], p = padPoly[i][1], lim = PADY[k] - .45; if (!(h > lim)) continue
+    const B = padBox[i]; if (x < B[0] || x > B[1] || z < B[2] || z > B[3]) continue
+    const d = inside(p, x, z) ? 0 : edgeDist(p, x, z)
+    if (d < 30) h = lim + (h - lim) * Math.max(0, d - 6) / 24
   }
   const sx = Math.max(0, Math.abs(x - D.station[0] + 18) - 45), sz = Math.max(0, Math.abs(z - D.station[1]) - 60), sd = Math.hypot(sx, sz) // 부성역 광장은 평평하게
   if (sd < 40) h = .5 + (h - .5) * sd / 40
@@ -616,16 +619,27 @@ const CR = pts => new T.CatmullRomCurve3(pts.map(p => V(p[0], p[2] ?? 0, p[1])))
 // 공식 전체 조감도처럼 주변 땅을 차분한 짙은 녹색 한 가지로: 밝은 땅·논·밭은 녹색, 길은 회색, 공원은 조금 밝은 녹색, 물은 그대로
 function calm(c) {
   const w = c.canvas.width, h = c.canvas.height, im = c.getImageData(0, 0, w, h), d = im.data
-  for (let i = 0; i < d.length; i += 4) {
-    if (!d[i + 3]) continue
-    const r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), n = ((i >> 2) * 2654435761 >>> 28) - 8
-    if (b > r + 22 && b >= g - 6) continue // 물
-    if (mx - mn < 12 && (mx < 96 || (mn > 202 && mx < 210) || (Math.abs(r - 133) < 4 && Math.abs(b - 136) < 4))) continue // 다듬어 둔 길(아스팔트·인도·차선)은 그대로
-    let R, G, B
-    if (g > r + 10 && g > b + 10) { const k = mx < 110 ? .82 : 1; R = 62 * k; G = 82 * k; B = 54 * k } // 공원·숲
-    else if (mx - mn < 26) { const t = Math.max(0, Math.min(1, (mx - 118) / 40)); R = 104 + (56 - 104) * t; G = 107 + (72 - 107) * t; B = 110 + (49 - 110) * t } // 회색 길 ↔ 밝은 땅
-    else { R = 56; G = 72; B = 49 } // 논·밭·마당·지붕
-    d[i] = R + n * .5; d[i + 1] = G + n * .5; d[i + 2] = B + n * .5
+  // 로딩 줄이기: 지도 그림은 같은 색이 길게 이어지므로, 바로 앞 픽셀과 색이 같으면 색 고르기를 다시 하지 않는다(결과는 전과 같다)
+  const u = new Uint32Array(d.buffer, d.byteOffset, d.length >> 2); let last = -1, keep = true, R = 0, G = 0, B = 0
+  for (let p = 0, i = 0; p < u.length; p++, i += 4) {
+    const c = u[p]
+    if (c !== last) {
+      last = c; keep = true
+      if (d[i + 3]) {
+        const r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b)
+        if (b > r + 22 && b >= g - 6) { } // 물
+        else if (mx - mn < 12 && (mx < 96 || (mn > 202 && mx < 210) || (Math.abs(r - 133) < 4 && Math.abs(b - 136) < 4))) { } // 다듬어 둔 길(아스팔트·인도·차선)은 그대로
+        else {
+          keep = false
+          if (g > r + 10 && g > b + 10) { const k = mx < 110 ? .82 : 1; R = 62 * k; G = 82 * k; B = 54 * k } // 공원·숲
+          else if (mx - mn < 26) { const t = Math.max(0, Math.min(1, (mx - 118) / 40)); R = 104 + (56 - 104) * t; G = 107 + (72 - 107) * t; B = 110 + (49 - 110) * t } // 회색 길 ↔ 밝은 땅
+          else { R = 56; G = 72; B = 49 } // 논·밭·마당·지붕
+        }
+      }
+    }
+    if (keep) continue
+    const n = ((p * 2654435761 >>> 28) - 8) * .5
+    d[i] = R + n; d[i + 1] = G + n; d[i + 2] = B + n
   }
   c.putImageData(im, 0, 0)
 }
