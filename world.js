@@ -1,6 +1,6 @@
 // 단지, 땅, 나무, 부성역을 세우는 부분. 좌표 1 = 1m, x 동쪽, z 남쪽, y = 해발높이 - 40
-import * as T from './three.js'
-import D from './data.js'
+import * as T from './three.js?a=b1b7032e'
+import D from './data.js?a=b1b7032e'
 export const Y0 = 40
 export const FL1 = 3.8, FLH = 2.8, PARA = 1.45          // 1층 3.8m, 기준층 2.8m, 파라펫 1.45m
 export const topOf = f => FL1 + FLH * (f - 1)
@@ -1437,19 +1437,23 @@ float s=max(dot(v,normalize(sun)),0.);c+=vec3(1.,.92,.75)*(pow(s,700.)*1.6+pow(s
   const s = new T.Mesh(new T.SphereGeometry(7000, 32, 20), m); s.frustumCulled = false; s.renderOrder = -1; return s
 }
 
+// 구간 시간(ms, 페이지를 연 뒤): window.__perf.t 에 단계별로, window.__perf.frames 에 뜬 직후 화면 한 장씩 걸린 시간
+export const PF = { t: {}, frames: [] }; const mk = n => { PF.t[n] = Math.round(performance.now()); try { performance.mark('ipark:' + n) } catch { } }; if (typeof window !== 'undefined') window.__perf = PF
 export async function build(scene, load, step, late) {
+  mk('build 시작')
   mats()
-  const [mid, far, p4, p3, p5, p6, p1, p2, ds, p1k, nmap, emap, emap2, smap, lkp, hnp, gb] = await Promise.all(['mid.webp', 'far.webp', 'p4.webp', 'p3.webp', 'p5.webp', 'p6.webp', 'p1.webp', 'p2.webp', 'ds.webp', 'p1k.webp', 'nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)).concat(location.search.includes('bake=1') ? null : fetch('ground.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)))
-  const G = {}; const next = async t => { step(t); await new Promise(r => setTimeout(r)) }
+  const [mid, far, p4, p3, p5, p6, p1, p2, ds, p1k, nmap, emap, emap2, smap, lkp, hnp, gb] = await Promise.all(['mid.webp', 'far.webp', 'p4.webp', 'p3.webp', 'p5.webp', 'p6.webp', 'p1.webp', 'p2.webp', 'ds.webp', 'p1k.webp', 'nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)).concat(location.search.includes('bake=1') ? null : fetch('ground.bin?c=f4911059').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)))
+  mk('파일 다 받음'); const G = {}; const next = async t => { step(t); await new Promise(r => setTimeout(r)) }
   await next('땅과 도로'); if (gb) { const n = new Uint32Array(gb, 0, 1)[0]; GM = { n, h: new Float64Array(gb, 8, n), x: new Float32Array(gb, 8 + n * 8, n), z: new Float32Array(gb, 8 + n * 12, n) }; gi = 0 } else if (location.search.includes('bake=1')) GREC = []
   scene.add(terrain({ mid, far, p4, p3, p5, p6, p1, p2 })); GM = null
+  mk('땅')
   if (GREC) { const n = GREC.length / 3, b = new ArrayBuffer(8 + n * 16), h = new Float64Array(b, 8, n), X = new Float32Array(b, 8 + n * 8, n), Z = new Float32Array(b, 8 + n * 12, n); new Uint32Array(b, 0, 1)[0] = n; for (let i = 0; i < n; i++) { X[i] = GREC[i * 3]; Z[i] = GREC[i * 3 + 1]; h[i] = GREC[i * 3 + 2] } window.__groundBake = b; GREC = null }
   scene.add(city()); scene.add(lamps()); scene.add(sharp(p1k, [[-294, 687], [-112, 687], [-112, 719], [-294, 719]], [-294, 687, -112, 719])); 
-  await next('4단지'); G[4] = new T.Group(); for (let b = 401; b <= 408; b++) G[4].add(tower(b)); scene.add(G[4])
+  mk('주변 건물·가로등'); await next('4단지'); G[4] = new T.Group(); for (let b = 401; b <= 408; b++) G[4].add(tower(b)); scene.add(G[4])
   await next('주변 단지'); G[3] = new T.Group(); for (let b = 301; b <= 307; b++) G[3].add(tower(b)); G[5] = block(5); G[6] = block(6); G[1] = block(1); G[2] = block(2); for (const k of [1, 2, 3, 5, 6]) { G[k].visible = false; scene.add(G[k]) }
-  await next('부성역과 나무'); const rg = roads(), sg = station(); scene.add(rg, sg)
+  mk('아파트'); await next('부성역과 나무'); const rg = roads(); mk('도로'); const sg = station(); scene.add(rg, sg); mk('역')
   // 로딩 줄이기: 아파트·도로·역이 먼저 보이고, 주변 시설·호수·나무·차·사람·동물은 첫 화면이 뜬 바로 뒤에 채운다(late가 없으면 예전처럼 한 번에)
-  const rest = () => { const fg = facilities(nmap.image, emap.image, emap2.image, smap.image, lkp.image, hnp); traffic(fg, TR.bc); scene.add(trees(), fg); moveTrains(8); if (late) late() }
+  const rest = () => { mk('나머지 시작'); const fg = facilities(nmap.image, emap.image, emap2.image, smap.image, lkp.image, hnp); mk('주변 시설·호수'); traffic(fg, TR.bc); mk('차·사람·동물'); scene.add(trees(), fg); mk('나무'); moveTrains(8); if (late) late() }
   if (late) setTimeout(rest, 30); else rest()
   return G
 }
