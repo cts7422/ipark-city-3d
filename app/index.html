@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143840">
+  <title>천안 아이파크 시티 4단지 84A | 3D 도면 앱 화면</title>
+  <meta name="claude:search" content="천안 아이파크 시티 3·4단지 84A, 84B, 102B 타입을 태블릿에서 보여 주는 3D 도면 앱 화면입니다. 면적 선택, 설계도면, 3D도면, 가상공간, 전체화면 버튼과 방 이름 버튼이 위에 있고, 가상공간에서는 화면을 손가락으로 좌우로 밀면 현관부터 드레스룸까지 영상처럼 걸어 다닙니다. 평면도, 3D 평면도, 가상 견본주택, 집 구경 화면.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+  <style>
+    :root { color-scheme: light; color: #17333a; background: #edf1f2; font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    .shell { width: min(100%, 1140px); margin: auto; padding-inline: clamp(16px, 4vw, 40px); }
+    .site-header { padding-block: clamp(20px, 5vw, 42px); display: flex; align-items: center; gap: 14px; }
+    .brand { display: grid; place-items: center; align-self: start; padding: 10px 13px; min-height: 44px; border-radius: 9px; background: #143840; color: white; font-size: .83rem; font-weight: 750; white-space: nowrap; }
+    h1,h2,p { margin: 0; }
+    h1 { font-size: clamp(1.27rem, 4.1vw, 2.15rem); letter-spacing: -.055em; line-height: 1.23; }
+    .byline { margin-top: 6px; color: #4a646b; font-size: .9rem; }
+    .catalog { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,2.5vw,22px); }
+    .card { display: grid; grid-template-columns: minmax(108px,.76fr) minmax(0,1fr); gap: clamp(12px,2vw,22px); padding: clamp(14px,2.45vw,25px); min-height: clamp(157px,22vw,224px); text-decoration: none; color: inherit; background: white; border: 1px solid #829da3; border-radius: 15px; box-shadow: 0 6px 20px #15363c12; }
+    .card:hover { border-color: #20606c; box-shadow: 0 6px 22px #15363c24; }
+    .card.primary { border: 2px solid #275b65; padding: calc(clamp(14px,2.45vw,25px) - 1px); }
+    .card-copy { display: flex; align-items: flex-start; flex-direction: column; min-width: 0; }
+    .type-name { font-size: clamp(2rem,5vw,3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.06em; }
+    .count { color: #42616a; font-size: .85rem; margin-top: 10px; white-space: nowrap; }
+    .action { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 41px; padding: 8px 12px; border-radius: 8px; color: white; background: #153b43; font-size: .86rem; font-weight: 750; white-space: nowrap; }
+    .plan-slot { display: grid; place-items: center; color: #465f64; border: 1px dashed #8fa6aa; border-radius: 11px; background: #f4f7f7; text-align: center; padding: 10px; min-width: 0; font-size: .84rem; line-height: 1.4; }
+    .plan-media { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
+    .card .plan-slot { min-height: 114px; }
+    .detail-toolbar { display: flex; gap: 9px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-bottom: 12px; }
+    .navigation, .toolbar { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .type-nav { margin-bottom: 12px; }
+    .control { display: inline-flex; min-height: 44px; padding: 8px 12px; gap: 5px; justify-content: center; align-items: center; border: 1px solid #819ca3; text-decoration: none; background: white; border-radius: 7px; color: inherit; font: inherit; font-size: .88rem; font-weight: 730; cursor: pointer; }
+    .control[aria-pressed="true"], .control[aria-current="page"] { color: white; background: #143840; border-color: #143840; }
+    .control:disabled { color: #49636a; border-style: dashed; background: #e6ecee; cursor: default; }
+    .detail-stage { min-height: clamp(255px,59vw,585px); }
+    .detail-stage .plan-media { display: block; width: 100%; max-height: 76svh; }
+    .footer { padding-block: 18px 26px; color: #4a646b; font-size: .82rem; line-height: 1.5; }
+    .footer a { color: inherit; }
+    .review { margin-top: 20px; padding: 12px 0; border-top: 1px solid #afc1c5; }
+    .review p { margin: 6px 0 11px; color: #456067; font-size: .87rem; }
+    .review summary { cursor: pointer; font-weight: 750; }
+    .review textarea { width: 100%; min-height: 65px; margin-bottom: 7px; color: inherit; border-radius: 7px; border: 1px solid #819ca3; padding: 8px; font: inherit; }
+    :focus-visible { outline: 3px solid #008091; outline-offset: 3px; }
+    @media(max-width: 590px) { .catalog { grid-template-columns: 1fr; } .card { grid-template-columns: minmax(112px, .6fr) minmax(0,1fr); } .site-header { gap: 10px; } }
+  :root {
+  color-scheme: light;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  background: #edf1f2;
+  color: #112e34;
+  font-synthesis: none;
+}
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100svh }
+[hidden] { display: none !important }
+.site-header, main { width: min(100%, 1280px); margin: auto; padding-inline: clamp(16px, 4vw, 40px) }
+.site-header { display: flex; align-items: center; gap: 16px; padding-block: clamp(18px, 3vw, 30px) }
+.brand { padding: 9px 11px; background: #143840; color: white; border-radius: 8px; font-size: .88rem; font-weight: 750; flex: none }
+h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -.045em }
+#catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); padding-bottom: 26px }
+.route-plan { display: none; padding: 12px 0 24px }
+body:not(.app-ready) .route-plan:target { display: block }
+body:not(.app-ready) .route-plan.default-plan { display: block }
+body[data-default-type]:not([data-default-type=""]) #catalog,
+body[data-default-type]:not([data-default-type=""]) #types { display: none }
+.route-plan img { display: block; width: 100%; max-height: 73svh; object-fit: contain; background: #fff }
+.type-card {
+  display: grid; grid-template-columns: minmax(94px, 36%) minmax(0, 1fr); grid-template-rows: 1fr auto;
+  min-height: 220px; align-items: center; padding: 20px; gap: 8px 16px;
+  border: 1px solid #47727a; border-radius: 16px; background: white; box-shadow: 0 6px 20px #15363c12;
+  text-decoration: none; color: inherit;
+}
+.type-card:hover { border-color: #007587; box-shadow: 0 6px 22px #15363c24 }
+.type-card h2 { font-size: clamp(2rem, 4.2vw, 3.45rem); margin: 0; align-self: start; letter-spacing: -.06em }
+.type-card img { width: 100%; height: 180px; object-fit: contain; grid-area: 1 / 2 / 3 }
+.type-card span { color: #fff; background: #153b43; padding: 11px 12px; border-radius: 8px; font-size: .96rem; font-weight: 750; justify-self: start; white-space: nowrap }
+.viewer-toolbar, #types, .review-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+.viewer-toolbar { padding-bottom: 10px }
+.viewer-toolbar h2 { margin: 0 auto 0 3px; font-size: clamp(1.2rem, 5vw, 1.75rem) }
+button,.control,#types a {
+  color: inherit; background: white; border: 1px solid #739098; border-radius: 7px;
+  font: inherit; font-size: .9rem; font-weight: 700; padding: 8px 11px; min-height: 42px;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;
+}
+button[aria-pressed=true],#types a[aria-current=true] { color: white; background: #163d46; border-color: #163d46 }
+button:hover,.control:hover,#types a:hover { box-shadow: inset 0 0 0 1px #2e6873 }
+:focus-visible { outline: 3px solid #008091; outline-offset: 3px }
+#types { margin-bottom: 10px }
+.stage { position: relative; height: clamp(350px, 66svh, 760px); overflow: hidden; background: #eeeae2; border: 1px solid #afc0c3; border-radius: 12px }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none }
+canvas:active { cursor: grabbing }
+#software-view { position: absolute; inset: 0; pointer-events: none }
+#starting-plan { position: absolute; inset: 0; width: 100%; height: 100%; padding: 8px; object-fit: contain; background: white; pointer-events: none }
+.fallback { width: 100%; height: 100%; object-fit: contain }
+#stage-status { position: absolute; left: 10px; top: 10px; margin: 0; padding: 9px 12px; color: #183a41; background: #ffffffed; border-radius: 6px }
+#reference { position: absolute; top: 10px; right: 10px; width: clamp(120px, 27%, 310px); background: #fff; border: 1px solid #afc0c3; border-radius: 8px; padding: 6px; pointer-events: none }
+#reference img { width: 100%; max-height: 185px; object-fit: contain; display: block }
+.gesture-note { margin: 9px 1px 12px; line-height: 1.5; font-size: .875rem; color: #3c565c }
+.review { border-top: 1px solid #b8c9cc; padding: 10px 0 22px }
+.review summary { font-weight: 750; padding: 5px 0; cursor: pointer }
+.review label { display: block; margin: 8px 0 5px }
+.review textarea { display: block; width: 100%; resize: vertical; border: 1px solid #afc0c3; border-radius: 7px; padding: 8px; font: inherit; margin-bottom: 8px }
+.review small { display: block; margin-top: 7px; line-height: 1.5 }
+body:has(#viewer.expanded) { overflow: hidden }
+#viewer.expanded { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #edf1f2; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)) }
+#viewer.expanded .stage { flex: 1; min-height: 0; height: auto }
+#viewer.expanded .review,#viewer.expanded .gesture-note { display: none }
+@media(max-width: 680px) {
+  #catalog { grid-template-columns: 1fr }
+  .type-card { min-height: 164px; padding: 14px 17px }
+  .type-card img { height: 136px }
+  .stage { height: clamp(300px, 62svh, 620px) }
+  .gesture-note span { display: none }
+}
+#layout84b { display: grid; gap: 8px; margin-bottom: 10px; min-width: 0 }
+#layout84b .headline84b, #layout84b .options84b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-width: 0 }
+#layout84b .headline84b-area, #layout84b .headline84b-modes, #layout84b .options84b > div, #rooms84b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0 }
+#layout84b .headline84b-modes { margin-inline-start: auto }
+#layout84b .headline84b-area { gap: 12px }
+#layout84b h2 { margin: 0; font-size: clamp(1.2rem,3vw,1.75rem) }
+#layout84b button, #layout84b a { white-space: nowrap; min-height: 44px }
+#layout84b #rooms84b > button { flex: 1 0 auto }
+#layout84b button:disabled { cursor: default; color: #42676d; background: #e4eaeb; border-style: dashed }
+@media (max-width: 560px) {
+  #layout84b .headline84b-modes { margin-inline-start: 0 }
+  #layout84b .options84b { justify-content: flex-start }
+}
+
+.type-card .plan-slot{grid-area:1/2/3;background:transparent;border:0;height:180px}.type-card .plan-slot img{width:100%}#detail:fullscreen{background:#edf1f2;padding:12px;overflow:auto}#plan-stage img{width:100%;height:100%;object-fit:contain}#plan-stage{height:100%;display:grid;place-items:center;background:white;cursor:pointer}#plan-stage img{max-height:100%;min-height:0}.type-card .plan-slot img{grid-area:auto;max-height:100%;object-fit:contain}.type-card .plan-slot{padding:0;display:flex;align-items:center}#plan-stage,canvas{touch-action:none}#plan-stage{overflow:hidden}#plan-stage img{pointer-events:none;user-select:none}</style>
+  <style>.stage{position:relative}#barPanel:not([hidden]){display:flex;gap:5px;justify-content:center;position:absolute;bottom:10px;left:0;right:0;z-index:20}#barPanel button,dialog button{background:#123d42;color:white;padding:10px;border-radius:12px;border:none;font-weight:bold}#barPanel button:first-child{background:#ffcf7a;color:#31200e}dialog{border:0;border-radius:15px}dialog textarea{width:100%}@media(max-width:560px){#barPanel button{font-size:12px;padding:9px 6px}}</style><script>
+// 화면 안 알림 (알림창 대신)
+function appNote(text){let n=document.getElementById('appNote');if(!n){n=document.createElement('div');n.id='appNote';n.setAttribute('role','status');document.body.append(n)}n.textContent=text;n.hidden=false;clearTimeout(appNote.t);appNote.t=setTimeout(()=>n.hidden=true,4200)}
+// 주소 끝에 #84A, #84B, #102B 를 붙이면 그 타입으로 바로 연다. 없으면 84A.
+const TYPE_NAMES=['84A','84B','102B'];
+const hashType=()=>TYPE_NAMES.find(t=>location.hash==='#'+t);
+window.listView=false;window.curType=hashType()||'84A';
+</script><script src="bar.js" defer></script><script src="dashboard.js" defer></script>
+<style>
+#catalog .interior-card {grid-template-columns: 43% 1fr}
+#catalog .interior-card h2 {white-space:nowrap;font-size:clamp(24px,3.6vw,48px)}
+.interior-card img {align-self:center;border-radius:8px}
+.editor-tools {position:absolute;bottom:10px;right:10px;z-index:6}
+.editor-tools button,.furniture-palette select,.furniture-palette button {padding:8px;border:1px solid #91a9ac;border-radius:7px;background:white;color:#143840;min-height:42px;font:inherit}
+.furniture-palette button {background:#143840;color:white}
+.furniture-palette span {display:block;font-size:13px}
+</style><style>
+@media(max-width:760px){
+ #layout84b #rooms84b{flex-wrap:nowrap;gap:3px}
+ #layout84b #rooms84b > button{min-width:0;flex:1 1 0;padding:0;font-size:clamp(10px,3.15vw,15px);letter-spacing:-.045em}
+ #layout84b #rooms84b > button[data-room=kitchen]{flex-grow:1.56}
+ #layout84b #rooms84b > button[data-room=pantry]{flex-grow:1.22}
+ #layout84b #rooms84b > button[data-room^=small]{flex-grow:1.44}
+}
+</style><style>#layout84b .headline84b-modes{flex-wrap:wrap}</style><style>
+/* 84A 가상공간 */
+#wa_app button{font-size:13.3333px;font-weight:400;line-height:normal;display:inline-block;text-decoration:none}
+#wa_app h1{letter-spacing:normal}
+#wa_app{color-scheme:dark;--bg:#231913;--panel:#33261d;--line:#54422f;--ink:#f7efe4;--soft:#d3c3b0;--key:#efd3a4}
+#wa_app *{box-sizing:border-box;min-width:0}
+html.walk,html.walk body{height:100%}
+#wa_app{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+#wa_app{height:100%;min-height:440px;display:flex;flex-direction:column}
+#wa_app header{display:flex;align-items:center;gap:8px;padding:10px 16px}
+#wa_app h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;flex:1;word-break:keep-all}
+#wa_app button{font:500 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#wa_app button:focus-visible,#wa_app #wa_stage:focus-visible,#wa_app input:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+#wa_app button[aria-current=true],#wa_app button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#2a1d12}
+#wa_app nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+#wa_app nav::-webkit-scrollbar{display:none}
+#wa_app nav button{flex:none}
+#wa_app #wa_stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#17100b;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#wa_app #wa_stage.drag{cursor:grabbing}
+#wa_app #wa_stage video,#wa_app #wa_stage>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#wa_app #wa_stage video{visibility:hidden}
+#wa_app #wa_stage video.on{visibility:visible}
+#wa_app #wa_map{position:relative;background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:1500/1071}
+#wa_app #wa_map img{display:block;width:100%;height:100%;pointer-events:none}
+#wa_app #wa_map svg{position:absolute;inset:0;width:100%;height:100%}
+#wa_app #wa_stage #wa_map{position:absolute;top:12px;right:12px;width:var(--location-width);box-shadow:0 4px 18px #0007;pointer-events:none}
+#wa_app #wa_cap{position:absolute;left:12px;bottom:12px;background:#231913d9;border-radius:8px;padding:7px 12px;font-size:16px;pointer-events:none}
+#wa_app #wa_bar{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}
+#wa_app #wa_bar{justify-content:center}
+#wa_app #wa_bar input{display:none;flex:1;accent-color:var(--key);height:44px;margin:0}
+#wa_app #wa_note{margin:0;padding:0 16px 12px;font-size:13px;color:var(--soft)}
+#wa_app #wa_slot{display:none}
+@media(orientation:portrait) and (max-width:700px){#wa_app{height:auto;min-height:100%}
+#wa_app #wa_stage{flex:none;aspect-ratio:16/9}
+#wa_app #wa_slot{display:block;padding:12px 16px 0}
+#wa_app #wa_slot #wa_map{width:var(--location-width);margin-left:auto}}
+#wa_app.full{position:fixed;inset:0;z-index:9;background:var(--bg);height:100%}
+#wa_app.full #wa_note,#wa_app.full #wa_slot{display:none}
+#wa_app.full #wa_stage{flex:1;aspect-ratio:auto}
+#wa_app #wa_rooms{flex:none;position:relative}
+#wa_app #wa_rooms button{flex:0 0 104px;width:104px;height:44px;padding:0 5px;font-size:15px}
+#wa_app.full{min-height:0}
+#wa_app.full #wa_rooms{display:flex;gap:0;padding:0 8px 4px}
+#wa_app.full #wa_rooms button{background:none;border:0;border-radius:0;color:var(--ink);font-weight:600}
+#wa_app.full #wa_rooms button[aria-current=true]{color:var(--key);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#wa_app #wa_stage{isolation:isolate}
+#wa_app #wa_stage #wa_map{z-index:5}
+#wa_app.full #wa_stage #wa_map{top:8px;right:8px;border:1px solid #fff9;border-radius:7px}
+#wa_app{--location-width:clamp(150px,18vw,280px)}
+@media(max-width:600px){#wa_app{--location-width:clamp(136px,44vw,190px)}}
+#wa_app:not(.full) #wa_rooms button{background:#21382f;border-color:#596a60;color:white}
+#wa_app:not(.full) #wa_rooms button[aria-current=true]{background:#ead9ae;color:#172a22}
+#wa_app.full #wa_rooms,#wa_app.full #wa_rooms button{background:transparent;border:0;box-shadow:none}
+@media(max-width:600px){#wa_app.full header{padding:5px 8px}
+#wa_app.full h1{font-size:14px}
+#wa_app.full header button{padding:0 7px}}
+#wa_app{--bg:#122921;--panel:#223a30;--line:#586c62;--ink:#fff;--key:#ead9ae}
+#wa_app header{flex:none;flex-wrap:wrap;padding:6px 10px;gap:6px}
+#wa_app header a,#wa_app header button,#wa_app.full header button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;line-height:1.2;font-size:14px;font-weight:600;color:white;text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:0 10px;border-radius:7px;white-space:nowrap}
+#wa_app header #wa_space,#wa_app header #wa_full[aria-pressed=true]{background:var(--key);color:#142a20}
+#wa_app header h1{white-space:nowrap;flex:1 0 max-content}
+#wa_app #wa_rooms{padding:2px 10px 8px}
+#wa_app.full #wa_rooms{padding:0 6px 4px}
+#wa_app.full #wa_rooms button{flex-basis:91px;width:91px}
+@media(max-width:660px){#wa_app header{gap:4px;padding:4px 6px}
+#wa_app header h1,#wa_app.full header h1{font-size:16px;flex-basis:calc(100% - 90px)}
+#wa_app header a,#wa_app header button,#wa_app.full header button{flex:1 0 auto;padding:0 4px;font-size:12px;min-height:34px}
+#wa_app header a:first-child{flex:0 0 76px}
+#wa_app #wa_bar{gap:4px;padding-inline:6px}
+#wa_app #wa_bar button{padding-inline:8px}}
+@media(max-height:500px){#wa_app.full header a,#wa_app.full header button{min-height:32px;font-size:12px}
+#wa_app.full #wa_rooms button{height:32px;min-height:32px}
+#wa_app.full #wa_bar{padding:2px}
+#wa_app.full #wa_bar button{min-height:32px}}
+#wa_app button:hover,#wa_app header a:hover{box-shadow:none}
+
+/* 84B 가상공간 */
+#wb_app button{font-size:13.3333px;font-weight:400;line-height:normal;display:inline-block;text-decoration:none}
+#wb_app h1{letter-spacing:normal}
+#wb_app{color-scheme:dark;--bg:#231913;--panel:#33261d;--line:#54422f;--ink:#f7efe4;--soft:#d3c3b0;--key:#efd3a4}
+#wb_app *{box-sizing:border-box;min-width:0}
+html.walk,html.walk body{height:100%}
+#wb_app{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+#wb_app{height:100%;min-height:440px;display:flex;flex-direction:column}
+#wb_app header{display:flex;align-items:center;gap:8px;padding:10px 16px}
+#wb_app h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;flex:1;word-break:keep-all}
+#wb_app button{font:500 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#wb_app button:focus-visible,#wb_app #wb_stage:focus-visible,#wb_app input:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+#wb_app button[aria-current=true],#wb_app button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#2a1d12}
+#wb_app nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+#wb_app nav::-webkit-scrollbar{display:none}
+#wb_app nav button{flex:none}
+#wb_app #wb_stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#17100b;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#wb_app #wb_stage.drag{cursor:grabbing}
+#wb_app #wb_stage video,#wb_app #wb_stage>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#wb_app #wb_stage video{visibility:hidden}
+#wb_app #wb_stage video.on{visibility:visible}
+#wb_app #wb_map{position:relative;background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:924/649}
+#wb_app #wb_map img{display:block;width:100%;height:100%;pointer-events:none}
+#wb_app #wb_map svg{position:absolute;inset:0;width:100%;height:100%}
+#wb_app #wb_stage #wb_map{position:absolute;top:12px;right:12px;width:var(--location-width);box-shadow:0 4px 18px #0007;pointer-events:none}
+#wb_app #wb_cap{position:absolute;left:12px;bottom:12px;background:#231913d9;border-radius:8px;padding:7px 12px;font-size:16px;pointer-events:none}
+#wb_app #wb_bar{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}
+#wb_app #wb_bar{justify-content:center}
+#wb_app #wb_bar input{display:none;flex:1;accent-color:var(--key);height:44px;margin:0}
+#wb_app #wb_note{margin:0;padding:0 16px 12px;font-size:13px;color:var(--soft)}
+#wb_app #wb_slot{display:none}
+@media(orientation:portrait) and (max-width:700px){#wb_app{height:auto;min-height:100%}
+#wb_app #wb_stage{flex:none;aspect-ratio:16/10}
+#wb_app #wb_slot{display:block;padding:12px 16px 0}
+#wb_app #wb_slot #wb_map{width:var(--location-width);margin-left:auto}}
+#wb_app.full{position:fixed;inset:0;z-index:9;background:var(--bg);height:100%}
+#wb_app.full #wb_note,#wb_app.full #wb_slot{display:none}
+#wb_app.full #wb_stage{flex:1;aspect-ratio:auto}
+#wb_app #wb_rooms{flex:none;position:relative}
+#wb_app #wb_rooms button{flex:0 0 104px;width:104px;height:44px;padding:0 5px;font-size:15px}
+#wb_app.full{min-height:0}
+#wb_app.full #wb_rooms{display:flex;gap:0;padding:0 8px 4px}
+#wb_app.full #wb_rooms button{background:none;border:0;border-radius:0;color:var(--ink);font-weight:600}
+#wb_app.full #wb_rooms button[aria-current=true]{color:var(--key);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#wb_app #wb_stage{isolation:isolate}
+#wb_app #wb_stage #wb_map{z-index:5}
+#wb_app.full #wb_stage #wb_map{top:8px;right:8px;border:1px solid #fff9;border-radius:7px}
+#wb_app{--location-width:clamp(150px,18vw,280px)}
+@media(max-width:600px){#wb_app{--location-width:clamp(136px,44vw,190px)}}
+#wb_app:not(.full) #wb_rooms button{background:#21382f;border-color:#596a60;color:white}
+#wb_app:not(.full) #wb_rooms button[aria-current=true]{background:#ead9ae;color:#172a22}
+#wb_app.full #wb_rooms,#wb_app.full #wb_rooms button{background:transparent;border:0;box-shadow:none}
+@media(max-width:600px){#wb_app.full header{padding:5px 8px}
+#wb_app.full h1{font-size:14px}
+#wb_app.full header button{padding:0 7px}}
+#wb_app{--bg:#122921;--panel:#223a30;--line:#586c62;--ink:#fff;--key:#ead9ae}
+#wb_app header{flex:none;flex-wrap:wrap;padding:6px 10px;gap:6px}
+#wb_app header a,#wb_app header button,#wb_app.full header button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;line-height:1.2;font-size:14px;font-weight:600;color:white;text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:0 10px;border-radius:7px;white-space:nowrap}
+#wb_app header #wb_space,#wb_app header #wb_full[aria-pressed=true]{background:var(--key);color:#142a20}
+#wb_app header h1{white-space:nowrap;flex:1 0 max-content}
+#wb_app #wb_rooms{padding:2px 10px 8px}
+#wb_app.full #wb_rooms{padding:0 6px 4px}
+#wb_app.full #wb_rooms button{flex-basis:91px;width:91px}
+@media(max-width:660px){#wb_app header{gap:4px;padding:4px 6px}
+#wb_app header h1,#wb_app.full header h1{font-size:16px;flex-basis:calc(100% - 90px)}
+#wb_app header a,#wb_app header button,#wb_app.full header button{flex:1 0 auto;padding:0 4px;font-size:12px;min-height:34px}
+#wb_app header a:first-child{flex:0 0 76px}
+#wb_app #wb_bar{gap:4px;padding-inline:6px}
+#wb_app #wb_bar button{padding-inline:8px}}
+@media(max-height:500px){#wb_app.full header a,#wb_app.full header button{min-height:32px;font-size:12px}
+#wb_app.full #wb_rooms button{height:32px;min-height:32px}
+#wb_app.full #wb_bar{padding:2px}
+#wb_app.full #wb_bar button{min-height:32px}}
+#wb_app button:hover,#wb_app header a:hover{box-shadow:none}
+
+/* 102B 가상공간 */
+#wc_app button{font-size:13.3333px;font-weight:400;line-height:normal;display:inline-block;text-decoration:none}
+#wc_app h1{letter-spacing:normal}
+#wc_app{color-scheme:dark;--bg:#231913;--panel:#33261d;--line:#54422f;--ink:#f7efe4;--soft:#d3c3b0;--key:#efd3a4}
+#wc_app *{box-sizing:border-box;min-width:0}
+html.walk,html.walk body{height:100%}
+#wc_app{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+#wc_app{height:100%;min-height:440px;display:flex;flex-direction:column}
+#wc_app header{display:flex;align-items:center;gap:8px;padding:10px 16px}
+#wc_app h1{font-size:20px;line-height:1.2;font-weight:600;margin:0;flex:1;word-break:keep-all}
+#wc_app button{font:500 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#wc_app button:focus-visible,#wc_app #wc_stage:focus-visible,#wc_app input:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+#wc_app button[aria-current=true],#wc_app button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#2a1d12}
+#wc_app nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+#wc_app nav::-webkit-scrollbar{display:none}
+#wc_app nav button{flex:none}
+#wc_app #wc_stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#17100b;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#wc_app #wc_stage.drag{cursor:grabbing}
+#wc_app #wc_stage video,#wc_app #wc_stage>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#wc_app #wc_stage video{visibility:hidden}
+#wc_app #wc_stage video.on{visibility:visible}
+#wc_app #wc_map{position:relative;background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:964/769}
+#wc_app #wc_map img{display:block;width:100%;height:100%;pointer-events:none}
+#wc_app #wc_map svg{position:absolute;inset:0;width:100%;height:100%}
+#wc_app #wc_stage #wc_map{position:absolute;top:12px;right:12px;width:var(--location-width);box-shadow:0 4px 18px #0007;pointer-events:none}
+#wc_app #wc_cap{position:absolute;left:12px;bottom:12px;background:#231913d9;border-radius:8px;padding:7px 12px;font-size:16px;pointer-events:none}
+#wc_app #wc_bar{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}
+#wc_app #wc_bar{justify-content:center}
+#wc_app #wc_bar input{display:none;flex:1;accent-color:var(--key);height:44px;margin:0}
+#wc_app #wc_note{margin:0;padding:0 16px 12px;font-size:13px;color:var(--soft)}
+#wc_app #wc_slot{display:none}
+@media(orientation:portrait) and (max-width:700px){#wc_app{height:auto;min-height:100%}
+#wc_app #wc_stage{flex:none;aspect-ratio:16/10}
+#wc_app #wc_slot{display:block;padding:12px 16px 0}
+#wc_app #wc_slot #wc_map{width:var(--location-width);margin-left:auto}}
+#wc_app.full{position:fixed;inset:0;z-index:9;background:var(--bg);height:100%}
+#wc_app.full #wc_note,#wc_app.full #wc_slot{display:none}
+#wc_app.full #wc_stage{flex:1;aspect-ratio:auto}
+#wc_app #wc_rooms{flex:none;position:relative}
+#wc_app #wc_rooms button{flex:0 0 104px;width:104px;height:44px;padding:0 5px;font-size:15px}
+#wc_app.full{min-height:0}
+#wc_app.full #wc_rooms{display:flex;gap:0;padding:0 8px 4px}
+#wc_app.full #wc_rooms button{background:none;border:0;border-radius:0;color:var(--ink);font-weight:600}
+#wc_app.full #wc_rooms button[aria-current=true]{color:var(--key);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#wc_app #wc_stage{isolation:isolate}
+#wc_app #wc_stage #wc_map{z-index:5}
+#wc_app.full #wc_stage #wc_map{top:8px;right:8px;border:1px solid #fff9;border-radius:7px}
+#wc_app{--location-width:clamp(150px,18vw,280px)}
+@media(max-width:600px){#wc_app{--location-width:clamp(136px,44vw,190px)}}
+#wc_app:not(.full) #wc_rooms button{background:#21382f;border-color:#596a60;color:white}
+#wc_app:not(.full) #wc_rooms button[aria-current=true]{background:#ead9ae;color:#172a22}
+#wc_app.full #wc_rooms,#wc_app.full #wc_rooms button{background:transparent;border:0;box-shadow:none}
+@media(max-width:600px){#wc_app.full header{padding:5px 8px}
+#wc_app.full h1{font-size:14px}
+#wc_app.full header button{padding:0 7px}}
+#wc_app{--bg:#122921;--panel:#223a30;--line:#586c62;--ink:#fff;--key:#ead9ae}
+#wc_app header{flex:none;flex-wrap:wrap;padding:6px 10px;gap:6px}
+#wc_app header a,#wc_app header button,#wc_app.full header button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;line-height:1.2;font-size:14px;font-weight:600;color:white;text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:0 10px;border-radius:7px;white-space:nowrap}
+#wc_app header #wc_space,#wc_app header #wc_full[aria-pressed=true]{background:var(--key);color:#142a20}
+#wc_app header h1{white-space:nowrap;flex:1 0 max-content}
+#wc_app #wc_rooms{padding:2px 10px 8px}
+#wc_app.full #wc_rooms{padding:0 6px 4px}
+#wc_app.full #wc_rooms button{flex-basis:91px;width:91px}
+@media(max-width:660px){#wc_app header{gap:4px;padding:4px 6px}
+#wc_app header h1,#wc_app.full header h1{font-size:16px;flex-basis:calc(100% - 90px)}
+#wc_app header a,#wc_app header button,#wc_app.full header button{flex:1 0 auto;padding:0 4px;font-size:12px;min-height:34px}
+#wc_app header a:first-child{flex:0 0 76px}
+#wc_app #wc_bar{gap:4px;padding-inline:6px}
+#wc_app #wc_bar button{padding-inline:8px}}
+@media(max-height:500px){#wc_app.full header a,#wc_app.full header button{min-height:32px;font-size:12px}
+#wc_app.full #wc_rooms button{height:32px;min-height:32px}
+#wc_app.full #wc_bar{padding:2px}
+#wc_app.full #wc_bar button{min-height:32px}}
+#wc_app button:hover,#wc_app header a:hover{box-shadow:none}
+
+html.walk body{background:#122921;overflow-x:clip}
+html.walk body>.site-header,html.walk body>main{display:none}
+/* 전체화면이 막힌 곳에서 대신 쓰는 꽉 찬 화면 */
+#detail.wide{position:fixed;inset:0;z-index:10;background:#edf1f2;padding:12px;overflow:auto}
+#appNote{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);padding:11px 16px;border-radius:10px;background:#143840;color:#fff;font-size:.92rem;box-shadow:0 6px 20px #15363c40}
+</style></head>
+<body>
+  <header class="site-header"><div class="brand">천안 아이파크 시티 3·4단지</div><h1>3d 도면 _ 이서진팀장</h1></header>
+  <main >
+    <style>
+      #catalog .tour-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,22px)}
+      #catalog .tour-link{display:flex;align-items:center;justify-content:center;gap:.52em;min-height:clamp(60px,7vw,80px);padding:8px 3px;border:1px solid #9ab6ba;border-radius:14px;background:white;color:#103840;text-decoration:none;font-size:clamp(15px,3.9vw,24px);font-weight:750;letter-spacing:-.045em;box-shadow:0 2px 5px #1038400c}
+      #catalog .tour-link strong{color:#00635e;font-size:1.13em;font-weight:900}
+      #catalog .tour-link::after{content:"↗";color:#00635e}
+      #catalog .tour-link:hover{border-color:#00635e;box-shadow:inset 0 0 0 1px #00635e}
+      @media(max-width:540px){#catalog .tour-link::after{display:none}}
+      @media(max-width:360px){#catalog .tour-link{flex-direction:column;gap:2px;font-size:16px}}
+      #catalog .tour-link:focus-visible{outline:3px solid #b35d00;outline-offset:3px}
+    </style>
+    <section id="catalog" aria-label="단지투어와 타입 선택">
+      <nav class="tour-row" aria-label="3D 단지투어">
+      <a class="tour-link" href="https://xn--vv4b17b97bba450az6n3melgv0ct2o.kr/tour3/start" target="_blank" rel="noopener"><strong>3단지</strong> 3D 단지투어</a>
+      <a class="tour-link" href="https://www.xn--vv4b17b97bowpb8cze.kr/tour4-v16/&amp;raised1&amp;pcBatch2&amp;motion4&amp;pcReady1-planMap2-glide1-center134&amp;backShort2=1&amp;mobileIntro2=1" target="_blank" rel="noopener"><strong>4단지</strong> 3D 단지투어</a>
+      </nav>
+    </section>
+    <section id="detail" aria-labelledby="type-heading" hidden><div id="layout84b">
+        <div class="headline84b">
+          <div class="headline84b-area" id="area84b"><a class="control" href="#">면적 선택</a><h2 id="type-heading" tabindex="-1"></h2></div>
+          <div class="headline84b-modes" role="group" aria-label="보기 선택">
+            <button id="plan84b" type="button" aria-pressed="true">설계도면</button>
+            <button id="model84b" type="button" aria-pressed="false">3D도면</button>
+            <button id="space84a" type="button" disabled>가상공간</button>
+            <button id="full" type="button">전체화면</button>
+          </div>
+        </div>
+        <div class="options84b">
+          <div role="group" aria-label="인테리어 타입 선택">
+            <button id="interior-a84b" type="button" aria-pressed="true">A</button>
+            <button type="button" id="layout-b" aria-pressed="false">B</button><button id="layout-c" type="button" aria-pressed="false">C</button>
+          </div>
+        </div>
+        <nav id="rooms84b" aria-label="공간 선택">
+          <button type="button" data-room="bedroom" aria-pressed="false">안방</button>
+          <button type="button" data-room="living" aria-pressed="false">거실</button>
+          <button type="button" data-room="kitchen" aria-pressed="false">주방·식탁</button>
+          <button type="button" data-room="pantry" aria-pressed="false">알파룸</button>
+          <button type="button" data-room="small1" aria-pressed="false">작은방 1</button>
+          <button type="button" data-room="small2" aria-pressed="false">작은방 2</button>
+        </nav>
+      </div>
+      <div class="stage"><div id="plan-stage"></div></div><details class="review">
+        <summary>체크 결과</summary>
+        <label for="review-note">타입별 검토 메모</label>
+        <textarea id="review-note" rows="2"></textarea>
+        <div class="review-actions">
+          <button data-review="수정" type="button" aria-pressed="false">수정</button>
+          <button data-review="완료" type="button" aria-pressed="false">완료</button>
+          <button id="download" type="button">체크 결과 저장</button>
+        </div>
+        <small id="review-status">이 브라우저에 저장됩니다. 파일로 저장해 전달할 수 있습니다.</small>
+      </details></section>
+    <noscript>타입별 화면을 보려면 JavaScript를 켜 주세요.</noscript>
+    
+  </main>
+<script src="toggle.js" defer></script>
+<div id="wa_app" hidden>
+<header><a href="#" data-go="list">면적 선택</a><h1>84A 가상공간</h1><a href="#" data-go="plan">설계도면</a><a href="#" data-go="model">3D도면</a><button id="wa_space" aria-pressed="true" onclick="document.getElementById('wa_stage').focus()">가상공간</button><button id="wa_full" aria-pressed="false">전체화면</button></header>
+<nav id="wa_rooms" aria-label="공간 바로가기"></nav>
+<div id="wa_stage" tabindex="0" role="application" aria-label="집 안 둘러보기. 화면을 좌우로 밀거나 방향키로 이동합니다.">
+<img id="wa_first" alt="">
+
+<div id="wa_map"><img id="wa_plan" alt="3·4단지 84A 평면도"><svg viewBox="0 0 1500 1071" aria-hidden="true"><g id="wa_me"><path d="M34 -34L127 0L34 34Z" fill="#006851" stroke="white" stroke-width="10"/><circle r="33" fill="#006851" stroke="#fff" stroke-width="11"/></g></svg></div>
+<div id="wa_cap" aria-live="off"></div>
+</div>
+<div id="wa_bar"><button id="wa_play" aria-pressed="false">자동 보기</button><button id="wa_prev" aria-label="뒤로 조금">이전</button><input id="wa_pos" type="range" min="0" step="1" value="0" aria-label="장면 위치"><button id="wa_next" aria-label="앞으로 조금">다음</button></div>
+<div id="wa_slot"></div>
+<p id="wa_note">평면도를 바탕으로 만든, 이해를 돕기 위한 이미지입니다. 가구, 마감재, 창밖 풍경, 치수는 실제와 다를 수 있습니다.</p>
+</div>
+<div id="wb_app" hidden>
+<header><a href="#" data-go="list">면적 선택</a><h1>84B 가상공간</h1><a href="#" data-go="plan">설계도면</a><a href="#" data-go="model">3D도면</a><button id="wb_space" aria-pressed="true" onclick="document.getElementById('wb_stage').focus()">가상공간</button><button id="wb_full" aria-pressed="false">전체화면</button></header>
+<nav id="wb_rooms" aria-label="공간 바로가기"></nav>
+<div id="wb_stage" tabindex="0" role="application" aria-label="집 안 둘러보기. 화면을 좌우로 밀거나 방향키로 이동합니다.">
+<img id="wb_first" alt="">
+<div id="wb_map"><img id="wb_plan" alt="3·4단지 84B 평면도"><svg viewBox="0 0 1704 1197" aria-hidden="true"><g id="wb_me"><path d="M34 -34L127 0L34 34Z" fill="#006851" stroke="white" stroke-width="10"/><circle r="33" fill="#006851" stroke="#fff" stroke-width="12"/></g></svg></div>
+<div id="wb_cap" aria-live="off"></div>
+</div>
+<div id="wb_bar"><button id="wb_play" aria-pressed="false">자동 보기</button><button id="wb_prev" aria-label="뒤로 조금">이전</button><input id="wb_pos" type="range" min="0" step="1" value="0" aria-label="장면 위치"><button id="wb_next" aria-label="앞으로 조금">다음</button></div>
+<div id="wb_slot"></div>
+<p id="wb_note">평면도를 바탕으로 만든, 이해를 돕기 위한 이미지입니다. 유상옵션을 넣지 않은 기본 평면이며 가구, 마감재, 창밖 풍경, 치수는 실제와 다를 수 있습니다.</p>
+</div>
+<div id="wc_app" hidden>
+<header><a href="#" data-go="list">면적 선택</a><h1>102B 가상공간</h1><a href="#" data-go="plan">설계도면</a><a href="#" data-go="model">3D도면</a><button id="wc_space" aria-pressed="true" onclick="document.getElementById('wc_stage').focus()">가상공간</button><button id="wc_full" aria-pressed="false">전체화면</button></header>
+<nav id="wc_rooms" aria-label="공간 바로가기"></nav>
+<div id="wc_stage" tabindex="0" role="application" aria-label="집 안 둘러보기. 화면을 좌우로 밀거나 방향키로 이동합니다.">
+<img id="wc_first" alt="">
+<div id="wc_map"><img id="wc_plan" alt="3·4단지 102B 평면도"><svg viewBox="0 0 1928 1538" aria-hidden="true"><g id="wc_me"><path d="M34 -34L127 0L34 34Z" fill="#006851" stroke="white" stroke-width="10"/><circle r="33" fill="#006851" stroke="#fff" stroke-width="12"/></g></svg></div>
+<div id="wc_cap" aria-live="off"></div>
+</div>
+<div id="wc_bar"><button id="wc_play" aria-pressed="false">자동 보기</button><button id="wc_prev" aria-label="뒤로 조금">이전</button><input id="wc_pos" type="range" min="0" step="1" value="0" aria-label="장면 위치"><button id="wc_next" aria-label="앞으로 조금">다음</button></div>
+<div id="wc_slot"></div>
+<p id="wc_note">평면도를 바탕으로 만든, 이해를 돕기 위한 이미지입니다. 유상옵션을 넣지 않은 기본 평면이며 가구, 마감재, 창밖 풍경, 치수는 실제와 다를 수 있습니다.</p>
+</div>
+<script>
+const walkStart={},walks={},walkPre={"84A": "wa_", "84B": "wb_", "102B": "wc_"};
+walkStart['84A']=function(){
+{
+const N=1851,FPS=15,PARTS=[["clips/c00.mp4",30,733491],["clips/c01.mp4",30,666234],["clips/c02.mp4",30,686000],["clips/c03.mp4",30,834131],["clips/c04.mp4",30,888014],["clips/c05.mp4",30,803318],["clips/c06.mp4",30,698983],["clips/c07.mp4",30,754688],["clips/c08.mp4",30,828142],["clips/c09.mp4",30,781180],["clips/c10.mp4",30,542653],["clips/c11.mp4",30,644442],["clips/c12.mp4",30,741596],["clips/c13.mp4",30,843251],["clips/c14.mp4",30,785555],["clips/c15.mp4",30,1124352],["clips/c16.mp4",30,1346244],["clips/c17.mp4",30,1033694],["clips/c18.mp4",30,1029051],["clips/c19.mp4",30,1267080],["clips/c20.mp4",30,1183752],["clips/c21.mp4",30,1233837],["clips/c22.mp4",30,1086923],["clips/c23.mp4",30,966242],["clips/c24.mp4",30,828376],["clips/c25.mp4",30,771839],["clips/c26.mp4",30,772689],["clips/c27.mp4",30,728374],["clips/c28.mp4",30,593162],["clips/c29.mp4",30,652134],["clips/c30.mp4",30,675187],["clips/c31.mp4",30,957301],["clips/c32.mp4",30,1077979],["clips/c33.mp4",30,1164042],["clips/c34.mp4",30,972684],["clips/c35.mp4",30,874416],["clips/c36.mp4",30,867566],["clips/c37.mp4",30,808727],["clips/c38.mp4",30,687641],["clips/c39.mp4",30,706224],["clips/c40.mp4",30,722648],["clips/c41.mp4",30,859452],["clips/c42.mp4",30,941958],["clips/c43.mp4",30,870348],["clips/c44.mp4",30,586023],["clips/c45.mp4",30,720202],["clips/c46.mp4",30,908687],["clips/c47.mp4",30,925550],["clips/c48.mp4",30,881815],["clips/c49.mp4",30,719026],["clips/c50.mp4",30,683236],["clips/c51.mp4",30,979438],["clips/c52.mp4",30,1183939],["clips/c53.mp4",30,1180999],["clips/c54.mp4",30,1104125],["clips/c55.mp4",30,1052026],["clips/c56.mp4",30,885116],["clips/c57.mp4",30,963989],["clips/c58.mp4",30,952423],["clips/c59.mp4",30,720372],["clips/c60.mp4",30,753775],["clips/c61.mp4",21,530027]],
+P=[1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,108,90,1185,109,90,1185,109,90,1185,109,90,1185,109,90,1185,110,90,1185,111,90,1185,112,90,1185,113,90,1185,114,90,1185,116,90,1185,118,90,1185,120,90,1185,123,90,1185,126,90,1185,130,90,1185,134,90,1185,139,90,1185,144,90,1185,149,90,1185,155,90,1185,161,90,1185,168,90,1185,174,90,1185,182,90,1185,189,90,1185,197,90,1185,205,90,1185,213,90,1185,221,90,1185,229,90,1185,238,90,1185,246,90,1185,254,90,1185,263,90,1185,271,90,1185,279,90,1185,287,90,1185,295,90,1185,303,90,1185,311,90,1185,318,90,1185,326,90,1185,333,90,1185,341,90,1186,348,90,1186,355,90,1186,362,90,1186,369,90,1186,377,90,1186,384,90,1186,391,90,1187,398,90,1187,405,90,1187,412,90,1187,419,90,1188,426,89,1188,433,89,1189,440,89,1189,446,89,1189,453,88,1190,460,88,1191,467,87,1191,474,87,1192,481,86,1193,487,85,1194,494,85,1194,500,84,1195,506,83,1196,512,82,1197,518,81,1198,523,80,1199,528,78,1200,533,77,1201,538,76,1203,542,74,1204,546,72,1205,550,71,1206,554,69,1207,557,67,1209,560,65,1210,563,63,1211,566,61,1213,569,59,1214,571,57,1215,573,55,1217,576,52,1218,578,50,1219,580,48,1221,581,45,1223,583,43,1224,585,40,1226,586,37,1227,588,35,1229,589,32,1231,591,30,1233,592,27,1235,593,25,1237,594,22,1239,595,20,1242,596,17,1244,597,15,1247,598,13,1250,599,10,1253,600,8,1256,601,6,1259,601,3,1262,602,1,1266,603,359,1269,603,357,1273,604,354,1277,604,352,1280,605,350,1284,605,348,1288,606,346,1291,606,345,1295,606,343,1298,607,341,1301,607,340,1304,607,338,1307,608,337,1309,608,336,1312,608,335,1314,608,334,1315,608,333,1317,608,333,1318,609,332,1319,609,331,1320,609,331,1321,609,330,1321,609,330,1322,609,329,1322,609,329,1322,609,328,1323,609,328,1323,609,327,1323,609,326,1323,609,325,1323,609,324,1323,609,323,1323,609,321,1323,609,320,1323,609,318,1323,609,317,1323,609,315,1323,609,313,1323,609,311,1323,609,309,1323,609,306,1323,609,304,1323,609,302,1323,609,299,1323,609,297,1323,609,294,1323,609,291,1323,609,289,1323,609,286,1323,609,284,1323,609,281,1323,609,279,1323,609,276,1322,609,274,1322,609,271,1322,609,269,1322,609,267,1321,609,264,1321,609,262,1321,609,260,1320,609,257,1320,609,255,1319,609,253,1319,609,251,1318,609,248,1317,609,246,1317,609,244,1316,609,242,1315,609,239,1314,609,237,1313,609,235,1312,609,233,1311,609,231,1310,609,228,1309,609,226,1307,609,224,1306,609,222,1305,609,219,1303,609,217,1302,609,215,1301,609,213,1299,609,210,1298,609,208,1296,609,206,1294,609,203,1292,609,201,1291,609,199,1289,609,197,1287,609,194,1285,609,192,1282,609,190,1280,609,188,1278,609,185,1275,609,183,1273,609,181,1270,609,178,1268,609,176,1265,609,174,1262,609,171,1260,610,169,1257,610,167,1255,610,164,1252,610,162,1250,610,160,1248,611,157,1245,611,155,1243,612,152,1241,612,150,1239,613,147,1237,614,145,1235,614,143,1233,615,140,1231,616,138,1229,617,135,1227,619,133,1226,620,130,1224,621,128,1223,623,126,1221,624,123,1220,626,121,1219,628,119,1218,630,116,1217,632,114,1216,634,112,1215,636,110,1214,638,108,1214,641,106,1213,644,103,1213,647,101,1212,650,100,1212,653,98,1211,656,96,1211,660,94,1211,663,92,1211,667,90,1210,671,88,1210,675,86,1210,679,84,1210,683,83,1211,687,81,1211,691,79,1211,695,77,1211,699,75,1212,702,73,1212,706,71,1213,710,69,1213,714,67,1214,717,65,1215,721,63,1216,724,61,1217,728,59,1217,731,58,1218,734,56,1219,737,54,1220,739,53,1221,741,51,1222,744,50,1223,746,49,1223,747,47,1224,749,47,1224,750,46,1225,751,45,1225,752,44,1226,753,44,1226,754,43,1226,754,43,1226,755,43,1227,755,42,1227,755,42,1227,756,42,1227,756,42,1227,756,41,1227,756,41,1227,756,40,1227,756,40,1227,756,39,1228,756,39,1228,756,38,1228,756,37,1228,756,36,1228,756,35,1228,756,33,1229,756,32,1229,756,30,1229,756,28,1229,756,27,1230,756,25,1230,756,22,1230,756,20,1230,756,18,1231,756,16,1231,756,13,1231,756,11,1231,756,8,1231,756,6,1232,756,3,1232,756,1,1232,756,358,1232,755,356,1232,755,353,1232,755,351,1232,755,348,1232,755,346,1232,754,344,1232,754,341,1231,753,339,1231,753,337,1231,752,334,1231,752,332,1230,751,330,1230,750,328,1230,750,325,1229,749,323,1229,748,321,1228,747,319,1228,746,316,1227,745,314,1227,743,312,1226,742,309,1225,741,307,1225,739,305,1224,738,303,1224,737,301,1223,735,298,1222,733,296,1222,732,294,1221,730,292,1220,728,290,1220,726,288,1219,724,285,1218,722,283,1218,720,281,1217,717,279,1217,715,277,1216,712,275,1215,709,273,1215,706,271,1214,702,269,1213,699,267,1213,695,265,1212,691,264,1211,687,262,1211,683,260,1210,679,258,1209,675,256,1209,671,254,1208,666,252,1207,662,250,1206,659,248,1205,655,246,1204,651,244,1203,648,242,1202,644,239,1201,641,237,1200,639,235,1198,636,232,1197,633,230,1196,631,227,1194,629,225,1192,627,222,1191,625,219,1189,624,217,1187,622,214,1185,621,211,1183,619,209,1180,618,206,1178,617,204,1175,616,201,1173,615,199,1170,614,197,1167,613,195,1163,613,193,1160,612,191,1156,612,190,1152,611,188,1148,611,187,1144,610,186,1139,610,184,1134,610,183,1128,610,183,1122,609,182,1117,609,181,1110,609,181,1104,609,180,1097,609,180,1091,609,179,1084,609,179,1077,609,178,1070,609,178,1063,609,177,1056,609,177,1050,609,176,1043,609,176,1037,609,175,1031,609,175,1026,610,174,1020,610,173,1015,610,172,1010,610,171,1005,610,170,1001,611,168,996,611,167,992,612,165,988,612,164,984,613,162,981,613,160,977,614,158,974,615,156,971,615,154,968,616,151,965,617,149,962,618,146,960,619,144,957,620,141,955,621,139,953,623,136,951,624,134,949,625,131,947,627,129,945,628,126,944,630,124,943,632,121,941,634,119,940,636,116,939,638,114,938,641,112,938,643,110,937,646,108,936,649,106,936,652,104,936,655,102,935,659,100,935,662,98,935,666,96,934,670,94,934,673,92,934,677,90,934,681,88,934,685,86,934,689,84,934,692,82,934,696,80,935,700,78,935,703,76,935,707,74,936,710,72,936,714,70,936,717,68,937,720,66,938,723,64,938,726,62,939,728,60,939,731,58,940,733,56,940,735,54,941,737,53,941,739,51,942,741,50,942,742,48,943,744,47,943,745,46,944,746,46,944,747,45,944,747,44,944,748,44,944,748,43,945,749,43,945,749,42,945,749,42,945,750,42,945,750,41,945,750,41,945,750,41,945,750,40,945,750,39,946,750,39,946,750,38,946,750,37,946,750,36,946,750,34,947,750,33,947,750,31,947,750,29,948,750,28,948,750,26,949,750,24,949,750,21,949,750,19,950,750,17,950,750,15,951,750,13,951,750,11,951,750,9,952,750,7,952,750,5,952,750,4,953,750,2,953,750,1,953,750,0,953,750,359,953,750,358,953,750,357,953,750,356,953,750,356,953,749,355,953,749,354,953,749,353,953,749,352,953,749,351,953,748,350,952,748,349,952,747,347,952,747,345,951,746,344,951,746,342,951,745,340,950,744,338,950,743,335,949,743,333,949,742,331,948,741,328,947,739,325,947,738,323,946,737,320,946,736,317,945,734,314,944,733,311,944,732,309,943,730,306,942,728,303,941,727,301,941,725,298,940,723,296,939,721,293,939,719,291,938,717,289,937,714,287,937,712,285,936,709,283,935,706,282,935,703,280,934,699,279,934,696,278,933,691,277,932,687,276,932,682,275,931,678,274,931,672,273,931,667,273,930,661,272,930,655,272,929,649,272,929,643,271,929,636,271,929,629,271,929,623,271,928,616,271,928,609,270,928,602,270,928,596,270,929,589,270,929,582,270,929,575,270,929,569,270,929,562,270,929,555,270,930,548,270,930,542,270,930,535,270,931,528,270,931,522,270,931,515,270,931,509,270,932,502,270,932,495,270,932,489,270,933,482,270,933,476,270,933,469,270,933,462,270,934,456,270,934,449,270,934,443,270,934,437,270,934,430,270,934,424,270,935,418,270,935,413,269,935,407,269,935,402,269,935,398,269,935,393,269,935,389,269,936,386,269,936,382,269,936,380,269,936,377,269,936,375,269,936,373,269,936,372,269,936,370,269,936,369,269,936,368,269,936,368,269,936,367,269,936,367,269,936,367,269,936,366,269,936,366,269,936,366,269,936,366,269,936,366,268,936,366,268,936,366,268,936,366,268,936,367,267,936,367,267,936,367,266,936,367,265,936,367,264,936,368,263,935,368,262,935,369,261,935,369,259,935,369,258,935,370,256,935,371,254,935,371,253,935,372,251,934,372,249,934,373,247,934,373,245,934,374,243,934,374,242,934,375,240,934,375,239,934,376,237,933,376,236,933,377,235,933,377,234,933,378,233,933,378,232,933,379,231,932,379,231,932,380,230,932,381,229,932,382,229,931,383,228,931,384,227,930,386,226,930,388,226,929,389,225,928,392,224,927,394,223,926,396,221,925,399,220,924,402,219,922,405,217,921,409,216,919,412,214,918,416,213,916,419,211,914,423,210,912,427,208,910,431,206,908,435,205,905,438,203,903,442,202,900,446,201,898,449,199,895,453,198,892,457,197,889,460,196,886,463,195,882,466,194,878,469,193,875,472,192,870,475,191,866,478,191,862,481,190,857,483,189,852,486,189,847,488,188,842,490,188,836,492,188,831,494,187,825,496,187,819,497,187,813,499,186,807,500,186,801,501,186,795,502,186,789,503,186,782,504,186,776,505,186,770,505,186,763,506,186,757,506,186,750,506,186,744,506,187,737,507,187,731,507,187,724,507,188,718,507,188,712,507,188,705,507,189,699,507,189,693,507,190,687,507,190,681,507,191,675,507,191,670,507,192,664,507,193,659,506,194,654,506,194,649,506,195,645,506,196,640,505,197,636,505,199,631,504,200,627,503,201,623,503,203,620,502,204,616,501,206,613,500,208,609,499,210,606,497,212,603,496,214,600,494,216,597,493,218,594,491,220,592,489,222,589,487,225,587,485,227,584,483,229,582,481,231,580,478,233,579,476,235,577,473,237,575,470,240,574,467,242,573,464,243,572,460,245,570,457,247,569,453,249,569,449,251,568,444,252,567,440,254,566,435,255,566,430,257,565,425,258,565,420,260,564,415,261,564,409,262,563,404,263,563,398,264,563,392,265,562,386,266,562,380,266,562,374,267,562,367,267,562,361,268,561,354,268,561,348,268,561,341,268,561,335,268,561,328,268,561,322,268,561,316,268,561,310,268,561,304,267,561,298,267,561,292,267,561,287,267,561,283,267,561,278,266,561,274,266,561,270,266,561,267,266,561,264,265,561,261,265,561,259,265,561,257,264,561,255,264,561,254,264,561,252,263,561,251,263,561,249,262,561,248,261,561,247,260,560,245,259,560,244,258,560,242,257,560,240,256,560,238,254,560,236,253,560,234,251,559,232,249,559,229,247,559,227,245,559,225,243,558,222,241,558,219,238,558,217,236,557,214,234,557,212,232,556,209,229,556,207,227,555,205,225,555,202,222,554,200,220,553,198,218,552,196,216,550,194,214,549,193,211,547,191,209,545,190,207,543,189,205,541,187,203,538,186,202,535,185,200,531,185,198,528,184,196,524,183,195,520,182,193,516,182,191,511,181,190,507,181,188,502,180,187,498,180,186,493,180,184,489,179,183,485,179,182,481,179,181,478,178,180,475,178,179,472,178,179,469,178,178,467,178,177,465,177,177,463,177,177,461,177,176,460,177,176,459,177,176,458,177,176,458,177,176,457,177,176,457,177,176,456,177,177,456,177,177,456,177,178,456,177,178,456,177,179,456,177,180,455,177,181,455,177,182,455,177,183,455,178,184,455,178,186,455,178,187,454,178,189,454,178,191,454,178,193,454,178,195,454,178,197,453,178,199,453,178,202,453,178,204,453,179,206,453,179,209,452,179,211,452,179,214,452,179,217,452,179,219,452,179,222,451,179,225,451,179,227,451,179,230,451,180,232,451,180,235,451,180,238,451,180,240,451,180,243,451,180,245,451,180,248,451,180,250,451,180,253,451,180,255,451,180,258,451,180,260,451,180,262,451,180,265,451,180,267,451,180,270,452,180,272,452,180,274,452,180,277,452,180,279,453,180,282,453,180,284,453,180,286,454,180,289,454,180,291,455,180,293,455,180,296,456,180,298,457,180,300,458,180,302,459,180,304,460,180,306,461,180,308,462,180,310,464,180,312,466,180,314,468,181,316,470,181,318,473,181,320,476,181,322,479,181,323,482,182,325,486,182,327,490,182,328,494,182,330,498,183,331,502,183,332,506,183,334,510,184,335,514,184,336,517,184,337,521,184,338,524,185,338,527,185,339,529,185,340,531,185,340,533,185,341,535,186,341,536,186,341,537,186,342,538,186,342,539,186,342,539,186,342,540,186,343,540,187,343,541,187,344,541,187,344,542,187,345,542,188,345,543,188,346,544,189,347,544,189,348,545,190,349,546,191,351,547,191,352,548,192,354,549,193,355,551,194,357,552,195,359,553,197,1,554,198,3,555,199,6,557,201,8,558,202,10,559,204,12,560,206,15,561,207,17,562,209,19,563,211,22,563,213,24,564,215,26,565,217,29,565,219,31,565,222,33,566,224,35,566,227,38,566,229,40,567,232,42,567,235,44,567,237,46,567,240,48,567,243,51,567,247,53,567,250,55,567,253,57,567,257,59,567,261,61,567,264,62,567,268,64,567,272,66,567,276,67,567,280,69,567,284,71,567,289,72,567,293,73,567,298,74,567,302,76,567,307,77,567,312,78,567,317,78,568,322,79,568,328,80,568,333,81,568,339,81,568,345,82,568,351,82,569,357,83,569,363,83,569,369,84,570,376,84,570,382,85,570,389,85,571,396,85,571,402,86,572,409,86,572,416,86,573,423,86,574,430,87,575,437,87,576,444,87,577,451,87,578,458,88,579,465,88,580,472,88,582,479,88,583,486,88,585,493,88,587,501,88,589,508,89,591,515,89,593,521,89,595,528,89,598,535,89,600,541,89,602,547,89,604,553,89,606,559,89,609,564,90,610,569,90,612,574,90,614,578,90,616,581,90,617,585,90,619,588,90,620,591,90,621,593,90,622,595,90,623,598,90,624,600,90,625,602,90,626,604,90,627,606,90,629,609,90,630,611,91,632,614,91,633,617,91,635,621,91,637,625,91,639,629,91,641,633,92,644,637,92,646,642,92,649,647,92,651,652,93,654,656,93,656,661,93,659,666,93,661,670,93,663,674,94,665,678,94,667,682,94,669,685,94,671,688,94,672,691,94,673,693,95,674,695,95,675,696,95,676,698,95,676,699,95,677,700,95,677,700,95,677,701,95,677,701,95,678,701,96,678,702,96,678,702,96,678,702,97,678,702,97,678,702,98,677,702,98,677,702,99,677,702,100,677,702,101,677,701,102,677,701,103,676,701,105,676,701,106,676,701,108,675,701,110,675,700,112,674,700,114,674,700,116,673,700,118,673,699,120,672,699,122,672,699,125,671,698,127,670,698,129,669,697,131,668,697,134,667,696,136,666,695,138,665,694,140,663,694,142,661,692,144,660,691,146,658,690,148,655,688,150,653,687,152,650,685,153,647,683,155,644,681,157,641,679,158,638,677,160,634,674,162,630,672,163,626,669,165,622,666,166,618,664,167,613,661,169,608,658,170,604,655,171,599,653,172,594,650,173,589,647,174,583,645,174,578,642,175,573,640,176,567,637,176,562,635,177,556,633,177,550,630,178,544,628,178,538,626,178,532,624,179,526,622,179,520,621,179,513,619,179,507,618,179,500,616,179,494,615,179,487,614,179,480,613,179,474,612,179,467,612,179,460,611,179,453,611,179,447,610,179,440,610,178,433,610,178,427,610,178,421,610,177,414,610,177,408,610,176,403,611,176,397,611,175,392,612,174,387,612,173,382,613,172,377,614,171,373,615,170,368,616,169,364,618,167,361,619,166,357,621,164,354,622,163,351,624,161,348,626,159,346,627,158,344,629,156,342,631,155,340,632,154,338,634,152,337,635,151,335,636,150,334,637,149,333,638,148,333,639,148,332,640,147,331,641,146,331,641,146,331,642,145,330,643,145,330,643,145,330,644,144,330,645,144,329,646,143,329,647,143,329,649,142,328,650,142,328,652,141,328,654,140,327,656,139,327,659,138,326,662,137,326,665,136,325,668,134,325,671,133,324,675,132,324,679,130,323,683,129,323,687,127,322,691,125,322,696,124,321,700,122,321,705,120,320,709,119,320,714,117,320,719,115,320,724,114,319,728,112,319,733,110,319,738,109,319,743,107,319,748,106,319,752,104,319,757,103,319,762,101,319,766,100,319,771,99,319,775,97,320,780,96,320,784,95,320,788,94,320,791,93,320,795,92,320,798,91,320,801,90,320,803,89,321,806,89,321,808,88,321,810,88,321,811,87,321,813,86,321,814,86,321,816,85,321,817,85,321,819,84,321,820,83,321,821,83,321,823,82,322,825,81,322,827,80,322,829,79,322,831,77,322,833,76,322,836,75,322,838,73,323,840,72,323,843,70,323,845,69,323,847,68,323,850,66,323,852,65,323,854,64,323,855,63,324,857,62,324,858,61,324,859,61,324,860,60,324,861,60,324,862,59,324,862,59,324,863,59,324,863,58,324,863,58,324,863,58,324,864,58,324,864,57,324,864,57,324,864,56,324,863,56,323,863,55,323,863,55,323,863,54,323,863,53,323,862,52,322,862,51,322,862,50,322,861,49,321,861,47,321,861,45,321,860,44,320,859,42,320,859,40,319,858,38,319,858,36,318,857,33,318,856,31,318,855,29,317,854,26,317,854,24,316,853,21,316,852,19,315,851,16,315,850,13,315,849,11,314,847,8,314,846,6,314,845,3,314,844,1,313,842,358,313,841,356,313,840,353,313,838,351,313,836,348,313,835,346,313,833,344,313,831,341,313,829,339,314,826,337,314,824,335,314,822,332,314,819,330,314,816,328,315,814,326,315,811,324,315,808,321,315,805,319,316,801,317,316,798,315,316,795,313,316,791,311,316,787,309,316,784,307,317,780,305,317,776,304,317,772,302,316,767,300,316,763,298,316,758,297,316,754,295,315,749,294,315,744,292,314,739,291,314,734,289,313,729,288,312,724,287,311,719,285,310,714,284,309,708,283,307,703,282,306,698,281,304,693,280,302,688,279,300,683,278,297,679,278,295,674,277,292,670,276,289,666,276,285,662,275,282,658,275,278,654,274,274,650,274,269,646,274,265,643,273,260,639,273,255,636,273,250,632,273,245,628,273,240,625,272,234,621,272,229,617,272,225,613,272,220,609,272,215,605,272,211,600,271,207,596,271,203,591,271,199,586,271,196,581,271,193,576,271,190,570,272,188,565,272,186,560,272,184,555,272,182,550,272,181,545,273,180,540,273,179,536,273,178,532,274,177,528,274,176,525,275,176,522,275,176,520,276,176,517,276,175,515,277,175,514,278,175,512,279,176,511,280,176,510,281,176,509,282,177,508,284,177,507,285,177,507,287,178,506,289,179,505,291,179,505,293,180,504,295,181,503,297,182,502,299,183,502,302,184,501,304,185,500,306,187,499,309,188,498,311,190,498,313,191,497,315,193,496,318,196,495,320,198,495,322,201,494,324,203,493,325,206,493,327,210,492,329,213,492,330,217,491,331,221,491,333,225,490,334,230,490,335,234,489,336,238,489,337,242,488,338,246,488,339,250,488,339,254,487,340,257,487,340,260,487,341,263,487,341,265,487,342,268,487,342,269,486,342,271,486,343,272,486,343,273,486,343,274,486,343,274,486,344,275,486,344,275,486,344,275,486,345,276,486,346,276,486,346,276,486,347,276,486,348,276,486,349,276,486,350,276,486,352,276,486,353,276,486,355,276,486,357,276,486,359,276,486,2,276,486,4,276,486,6,276,486,9,276,486,12,276,486,15,276,486,18,276,486,21,276,486,24,276,486,27,276,486,31,276,486,34,276,486,38,276,486,41,276,486,44,276,486,48,276,486,51,276,486,55,276,486,58,275,486,61,275,486,65,275,486,68,275,486,71,274,487,75,274,487,78,273,487,81,273,487,85,272,487,88,272,487,92,271,487,95,270,488,98,269,488,102,268,488,105,267,488,109,266,489,112,265,489,115,264,489,119,262,489,122,261,490,126,259,490,129,258,490,132,256,490,136,254,490,139,252,491,142,250,491,145,248,491,148,246,491,151,243,491,155,241,491,157,238,491,160,235,491,163,232,491,166,229,491,169,225,491,171,222,491,174,219,491,176,216,491,178,212,490,181,209,490,183,206,490,184,203,490,186,201,490,188,198,490,189,196,490,191,194,489,192,193,489,193,191,489,194,190,489,195,189,489,196,188,489,198,187,489,199,187,489,200,186,488,201,186,488,203,185,488,204,185,488,206,185,488,208,184,487,210,184,487,212,184,487,214,184,487,216,183,486,219,183,486,221,183,486,224,182,485,226,182,485,229,181,484,231,181,484,234,181,483,236,180,482,239,180,482,241,179,481,244,179,480,246,178,479,248,178,478,251,177,476,253,176,475,254,176,473,256,175,471,258,174,469,259,174,467,261,173,464,262,172,461,263,171,458,264,170,455,265,170,451,266,169,448,266,168,444,267,167,441,267,167,437,268,166,434,268,165,430,269,164,427,269,164,424,269,163,421,269,163,418,269,162,415,270,161,412,270,161,409,270,160,407,270,159,403,270,159,400,270,158,397,270,157,393,270,157,390,270,156,386,270,155,382,270,154,378,270,154,373,270,153,369,270,152,364,270,151,359,270,151,355,270,150,350,270,149,345,270,149,340,270,148,336,270,148,331,270,148,326,270,147,322,270,147,317,270,147,313,270,147,309,270,146,304,270,146,300,270,146,296,270,146,291,270,146,287,270,146,283,270,146,279,270,146,274,270,146,270,270,146,266,270,146,261,270,146,257,270,146,252,270,146,248,270,146,243,270,146,239,270,146,235,271,146,230,271,146,226,271,146,222,271,146,218,271,146,214,271,146,211,271,146,207,271,146,204,271,146,201,271,146,199,272,146,197,272,146,195,272,146,193,272,146,191,272,146,190,272,146,189,272,145,189,273,145,188,273,145,187,273,145,187,273,145,187,274,145,187,274,145,187,275,145,186,275,145,186,276,145,186,277,145,187,278,145,187,279,145,187,280,145,187,281,145,187,282,145,187,284,145,187,285,145,187,287,145,187,288,145,188,290,145,188,292,145,188,293,145,188,295,145,188,297,145,188,299,145,189,301,145,189,304,145,189,306,145,189,308,145,190,310,145,190,313,145,190,315,145,190,317,145,191,320,145,191,322,145,191,325,145,192,327,145,192,330,145,192,332,145,193,335,145,193,337,145,193,340,145,194,342,145,194,345,145,194,347,145,195,350,145,195,352,145,196,354,145,196,357,145,196,359,145,197,2,145,197,4,145,198,6,145,198,9,145,199,11,145,200,14,145,200,16,145,201,18,145,202,21,145,203,23,145,203,26,145,204,29,145,205,31,145,206,34,145,207,36,145,209,39,145,210,42,145,211,44,145,212,47,146,214,50,146,215,52,146,217,55,146,218,57,146,220,60,146,222,62,146,223,64,146,225,66,146,227,68,146,229,70,146,231,72,146,233,74,146,235,76,146,238,77,146,240,79,146,243,80,146,245,81,146,248,82,146,251,83,146,254,84,146,258,85,146,261,85,146,265,86,146,269,87,146,273,87,146,278,87,146,282,88,146,287,88,146,292,88,147,298,88,147,303,89,147,309,89,147,315,89,147,321,89,148,327,89,148,333,89,148,339,89,148,345,89,149,351,90,149,357,90,150,363,90,150,369,90,151,375,90,151,381,90,152,387,90,153,393,90,153,399,90,154,405,90,155,410,90,156,416,90,157,422,90,158,427,90,159,433,90,161,438,90,162,444,90,163,449,90,164,455,90,165,460,90,166,466,90,168,471,90,169,477,90,170,482,90,171,488,90,172,493,90,173,499,90,174,504,90,175,510,90,176,515,90,178,521,90,179,526,90,180,532,90,181,537,90,183,542,90,184,547,90,186,552,90,188,557,90,191,562,90,193,567,90,196,571,90,199,576,90,202,580,90,205,585,90,209,589,90,212,593,90,216,597,90,220,600,90,224,604,90,228,608,90,232,611,90,236,614,90,240,617,90,244,619,90,247,622,90,250,624,90,253,626,90,256,628,90,258,629,90,261,630,90,262,632,90,264,632,90,265,633,90,266,634,90,267,634,90,268,635,90,268,635,90,269,635,90,269,636,90,269,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90,270,636,90],
+S=[[0,"현관문"],[42,"현관"],[87,"복도"],[106,"공용욕실"],[234,"침실1"],[395,"복도"],[438,"침실2"],[576,"알파룸"],[678,"식당"],[722,"주방"],[813,"주방 발코니"],[951,"주방"],[1024,"거실"],[1155,"안방"],[1236,"안방발코니"],[1409,"파우더룸"],[1438,"부부욕실"],[1530,"파우더룸"],[1571,"드레스룸"],[1800,"안방"]];
+// N: 장면 수, FPS: 영상 속도, PARTS: [파일, 장면 수], P: 장면마다 [x, y, 방향], S: [시작 장면, 공간 이름]
+const $=i=>document.getElementById('wa_'+i),app=$('app'),stage=$('stage'),pos=$('pos'),rooms=$('rooms'),map=$('map'),cap=$('cap');
+let at=0,goal=0,auto=0,raf=0,last=0,room=-1,shown=-1,loaded=0;
+pos.max=N-1;
+// 내 파일은 한 번 내려받아 메모리에 두고 쓴다 (영상은 blob 주소로만 재생할 수 있음)
+const blob=(f,onp)=>fetch(f).then(async r=>{if(!r.ok)throw r.status;const len=+r.headers.get('content-length')||0;if(!r.body||!onp)return r.blob();
+ const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp(got,len)}return new Blob(ch,{type:r.headers.get('content-type')||''})});
+for(const[id,f]of[['first','walk-84A/first.webp'],['plan','plans/84A.png']])blob(f).then(b=>{$(id).src=URL.createObjectURL(b)}).catch(()=>{});
+// 영상 조각: 모든 장면이 독립 화면(키프레임)이라 앞뒤 어느 쪽으로 옮겨도 바로 그려진다
+
+let start=0,live=null,visible=null,current=-1,dir=1;
+const parts=PARTS.map(([file,n,size],k)=>{let p={file,n,size,k,start};start+=n;return p});
+function discard(p){
+ p.controller?.abort();p.controller=null;
+ if(p.v){p.v.removeAttribute('src');p.v.load();p.v.remove();p.v=null}
+ if(p.url)URL.revokeObjectURL(p.url);
+ p.url=null;p.ready=p.busy=false;p.want=-1;
+}
+function status(){
+ const p=parts[current];cap.dataset.load=!p||p.ready?'':p.error?' · 다시 불러오는 중':' · 불러오는 중';label()
+}
+async function prepare(p){
+ if(!p||p.v||p.controller||p.retry)return;
+ const c=p.controller=new AbortController();
+ const error=()=>{if(p.controller!==c)return;discard(p);p.error=true;status();
+ p.retry=setTimeout(()=>{p.retry=null;if(p.k===current)prepare(p)},1800)};
+ try{
+ let b=p.cache;if(!b){const r=await fetch('walk-84A/'+p.file,{signal:c.signal,priority:p.k===current||p.k===current+dir?'high':'low'});
+ if(!r.ok)throw Error();b=await r.blob();
+ if(p.controller!==c)return;
+ if(b.size!==p.size)throw Error();p.cache=b;}
+ const v=p.v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true;
+ stage.insertBefore(v,cap);p.want=-1;
+ v.onerror=()=>{if(p.v===v){p.cache=null;error()}};
+ v.onseeked=()=>{if(p.v!==v)return;p.busy=false;if(p===live&&(auto||at!==goal))kick();if(p.want>=0){let w=p.want;p.want=-1;seek(p,w)}else if(p===live)reveal()};
+ v.onloadeddata=()=>{if(p.v!==v)return;p.ready=true;p.error=false;
+ if(p.k===current){shown=-1;status();draw();kick()}
+ if(Math.abs(current-p.k)<=2)warm()};
+ v.src=p.url=URL.createObjectURL(b);v.load();
+ }catch(e){if(e.name!=='AbortError')error()}
+}
+function warm(){
+ // Keep the next clip ahead of the finger; limit competing network reads.
+ let free=3-parts.filter(q=>q.controller&&!q.v).length;
+ for(const d of [dir,-dir,dir*2,dir*3,-dir*2]){
+  const q=parts[current+d];
+  if(!q||q.controller||q.v||q.retry)continue;
+  if(!q.cache){
+   if(free<=0)continue;
+   free--;
+  }
+  prepare(q)
+ }
+}
+function switchPart(p){
+ if(p.k===current)return;
+ dir=Math.abs(p.k-current)>1?1:p.k>=current?1:-1;current=p.k;live=p;
+ for(let q of parts)if(q!==visible&&Math.abs(q.k-current)>3&&(q.v||q.controller))discard(q);
+ prepare(p);status();warm()
+}
+function seek(p,local){
+ if(p.busy){p.want=local;return}
+ const time=(local+.5)/FPS;
+ if(Math.abs(p.v.currentTime-time)<.001){reveal();return}
+ p.busy=true;p.v.currentTime=time
+}
+const quick=document.createElement('video');
+quick.id='wa_quick';quick.muted=true;quick.playsInline=true;quick.preload='auto';
+stage.appendChild(quick);
+let requested=-1;
+function showStop(){
+ if(requested<0||quick.seeking||quick.readyState<2||Math.abs(quick.currentTime-(requested+.5)/FPS)>.005)return;
+ const frame=stops[requested][0];
+ if(Math.round(at)!==frame||Math.round(goal)!==frame||visible===live&&shown===frame&&!live.busy)return;
+ visible?.v?.classList.remove('on');quick.classList.add('on');
+ $('first').style.display='none';label()
+}
+function seekStop(){
+ if(requested<0||!quick.readyState)return;
+ const time=(requested+.5)/FPS;
+ if(Math.abs(quick.currentTime-time)>.005)quick.currentTime=time;
+ else showStop()
+}
+quick.onseeked=showStop;quick.onloadeddata=seekStop;
+fetch('walk-84A/rooms.mp4',{priority:'high'}).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{quick.src=URL.createObjectURL(b);quick.load()}).catch(()=>{requested=-1});
+function reveal(){
+ if(!live||live.busy||!live.ready||shown<live.start||shown>=live.start+live.n)return;
+ if(quick.classList.contains('on')||visible!==live){
+ quick.classList.remove('on');visible?.v?.classList.remove('on');live.v.classList.add('on');visible=live;label()
+ }
+ $('first').style.display='none'
+}
+function label(){const i=Math.round(at);const ld=quick.classList.contains('on')&&stops[requested]?.[0]===i?'':cap.dataset.load||'';cap.textContent=i<=0?ld.replace(' · ',''):roomName(i)+ld;cap.style.display=cap.textContent?'':'none'}
+const stops=S.filter(([frame,name])=>name!=='복도'&&![951,1409,1800].includes(frame));
+const roomName=i=>{let r=S[0][1];for(const s of S)if(s[0]<=i)r=s[1];return r};
+function draw(){
+ const i=Math.max(0,Math.min(N-1,Math.round(at))),f=Math.min(i,N-1);
+ {const p=parts.find(q=>f<q.start+q.n)||parts[parts.length-1];if(p!==live)shown=-1;switchPart(p);if(p.ready&&shown!==f){shown=f;seek(p,f-p.start)}}
+
+
+ $('me').setAttribute('transform',`translate(${P[f*3]} ${P[f*3+1]}) rotate(${P[f*3+2]})`);
+ pos.value=i;label();$('prev').disabled=i<=0;$('next').disabled=i>=N-1;
+ const r=i>=1409&&i<1438?-1:stops.findIndex(([,name])=>name===roomName(i));
+ if(r!==room){room=r;[...rooms.children].forEach((b,j)=>{b.setAttribute('aria-current',j===r);if(j===r)rooms.scrollTo({left:b.offsetLeft-rooms.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}
+}
+const lim=v=>Math.max(0,Math.min(N-1,v));
+function tick(t){raf=0;const dt=Math.min(50,t-last||16);last=t;
+ if(auto&&live?.ready){goal=lim(goal+dt*FPS/1000);if(goal>=N-1)setAuto(0)}
+ // Wait for the current picture before advancing across clip boundaries.
+ if(!live?.ready||live.busy)return;
+ const delta=goal-at;
+ if(delta||auto){
+  const step=Math.min(3,Math.max(1,dt*.145));
+  at+=Math.sign(delta)*Math.min(step,Math.abs(delta));
+ }
+ draw();if(auto||at!==goal)kick()}
+const RAF=location.hash==='#timer'?f=>setTimeout(()=>f(performance.now()),16):f=>requestAnimationFrame(f);
+function kick(){if(!raf)raf=RAF(tick)}
+function go(v,jump){goal=lim(v);if(jump){at=goal;draw()}if(!raf)last=performance.now();kick()}
+function setAuto(v){auto=v;$('play').setAttribute('aria-pressed',!!v);$('play').textContent=v?'멈춤':'자동 보기';if(v){if(goal>=N-1)go(0,1);go(goal)}}
+rooms.innerHTML=stops.map(s=>`<button type="button">${s[1]}</button>`).join('');
+[...rooms.children].forEach((b,j)=>b.onclick=()=>{setAuto(0);requested=j;go(stops[j][0],1);seekStop()});
+$('play').onclick=()=>{unlock();setAuto(!auto)};
+const STEP=FPS*2;
+$('prev').onclick=()=>{setAuto(0);go(goal-STEP)};$('next').onclick=()=>{setAuto(0);go(goal+STEP)};
+pos.oninput=()=>{setAuto(0);go(+pos.value,1)};
+// 일부 태블릿은 한 번 재생을 눌러야 멈춘 영상의 화면을 바꿔 그린다: 첫 터치 때 한 번만 재생했다 멈춘다
+let unlocked=0;function unlock(){if(unlocked)return;unlocked=1;for(const p of parts){if(!p.ready||p!==visible)continue;const v=p.v,r=v.play();if(r&&r.then)r.then(()=>v.pause()).catch(()=>{})}}
+// 화면 아무 곳이나 좌우로 밀면 움직인다. 화면 너비만큼 밀면 약 6초 분량
+let g=null;const perPx=()=>FPS*6/Math.max(320,stage.clientWidth);
+stage.onpointerdown=e=>{
+ if(g||!e.isPrimary||e.button)return;
+ unlock();setAuto(0);goal=at;
+ g={id:e.pointerId,mouse:e.pointerType==='mouse',touch:e.pointerType==='touch',x:e.clientX,y:e.clientY,s:at,on:false};
+ try{stage.setPointerCapture(e.pointerId)}catch{}
+};
+stage.onpointermove=e=>{
+ if(!g||g.id!==e.pointerId)return;
+ const dx=e.clientX-g.x;
+ if(!g.on){
+  if(Math.hypot(dx,e.clientY-g.y)<6)return;g.axisY=Math.abs(dx)<Math.abs(e.clientY-g.y);
+  g.on=true;stage.classList.add('drag')
+ }
+ const target=g.s+(g.mouse?1:-1)*(g.axisY?e.clientY-g.y:g.touch?-dx:dx)*perPx()*(g.touch?1.35:1);
+ // Limit outstanding motion to a short glide, even on a slow connection.
+ const next=lim(target);
+ const buffered=at+Math.max(-12,Math.min(12,next-at));
+ g.s+=buffered-next;
+ go(buffered);
+ if(target<0||target>N-1){g.s=goal;g.x=e.clientX;g.y=e.clientY}
+};
+function end(e){
+ if(!g||g.id!==e.pointerId)return;
+ if(e.type!=='pointerup')goal=at;g=null;stage.classList.remove('drag');kick()
+}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=end;
+stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();setAuto(0);go(goal+(Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX)*(e.deltaMode?30:1)*.12)},{passive:false});
+addEventListener('keydown',e=>{if(app.hidden||e.target===pos)return;const k={ArrowRight:FPS/2,ArrowLeft:-FPS/2,PageDown:FPS*4,PageUp:-FPS*4}[e.key];if(k){e.preventDefault();setAuto(0);go(goal+k)}else if(e.key==='Escape'&&app.classList.contains('full'))full(0)});
+function full(v){app.classList.toggle('full',!!v);$('full').setAttribute('aria-pressed',!!v);$('full').textContent=v?'전체화면 닫기':'전체화면';place();
+ try{if(v)document.documentElement.requestFullscreen?.()?.catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()}catch{}}
+$('full').onclick=()=>full(!app.classList.contains('full'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&app.classList.contains('full'))full(0)});
+const phone=matchMedia('(orientation:portrait) and (max-width:700px)');
+function place(){requestAnimationFrame(()=>{const b=rooms.children[room];if(b)rooms.scrollLeft=b.offsetLeft+(b.offsetWidth-rooms.clientWidth)/2});const t=phone.matches&&!app.classList.contains('full')?$('slot'):stage;if(map.parentNode!==t)t===stage?stage.insertBefore(map,cap):t.append(map);kick()}
+phone.addEventListener('change',place);
+place();status();draw();
+let hoarding=true;
+async function hoard(){
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ for(;;){
+  if(!hoarding){await wait(600);continue}
+  const order=parts.filter(p=>!p.cache).sort((a,b)=>Math.abs(a.k-current)-Math.abs(b.k-current)+(a.k<current?.5:0)-(b.k<current?.5:0));
+  const p=order.find(q=>!q.controller);
+  if(!order.length)return;
+  if(!p||parts.some(q=>q.controller&&!q.v)){await wait(250);continue}
+  try{const r=await fetch('walk-84A/'+p.file,{priority:'low'});if(r.ok){const b=await r.blob();if(b.size===p.size&&!p.cache)p.cache=b}}catch{}
+  await wait(p.cache?30:1500);
+ }
+}
+setTimeout(hoard,1200);
+walks['84A']={stop:()=>setAuto(0),shown:()=>{place();kick()},hoard:v=>{hoarding=v}};
+}
+};
+walkStart['84B']=function(){
+{
+const N=1806,FPS=15,PARTS=[["clips/1-00.mp4",30,788925],["clips/1-01.mp4",30,794179],["clips/1-02.mp4",30,852190],["clips/1-03.mp4",30,937260],["clips/1-04.mp4",30,932911],["clips/1-05.mp4",30,828620],["clips/1-06.mp4",30,915023],["clips/1-07.mp4",30,949406],["clips/1-08.mp4",30,883332],["clips/1-09.mp4",30,950265],["clips/1-10.mp4",30,1009814],["clips/1-11.mp4",30,1062169],["clips/1-12.mp4",30,1185432],["clips/1-13.mp4",30,1156334],["clips/1-14.mp4",30,836673],["clips/1-15.mp4",30,876668],["clips/1-16.mp4",30,959866],["clips/1-17.mp4",30,1071477],["clips/1-18.mp4",30,1177241],["clips/1-19.mp4",30,989479],["clips/1-20.mp4",2,77951],["clips/2-00.mp4",30,1206696],["clips/2-01.mp4",30,818943],["clips/2-02.mp4",30,632517],["clips/2-03.mp4",30,745923],["clips/2-04.mp4",30,727021],["clips/2-05.mp4",30,849868],["clips/2-06.mp4",30,1076412],["clips/2-07.mp4",30,968730],["clips/2-08.mp4",30,1001453],["clips/2-09.mp4",30,1050553],["clips/2-10.mp4",30,1476188],["clips/2-11.mp4",30,1289083],["clips/2-12.mp4",30,1114545],["clips/2-13.mp4",30,881838],["clips/2-14.mp4",30,883319],["clips/2-15.mp4",30,1115018],["clips/2-16.mp4",30,1208626],["clips/2-17.mp4",30,1265664],["clips/2-18.mp4",30,964651],["clips/2-19.mp4",30,949758],["clips/2-20.mp4",2,74440],["clips/3-00.mp4",30,1168881],["clips/3-01.mp4",30,1211155],["clips/3-02.mp4",30,962888],["clips/3-03.mp4",30,778829],["clips/3-04.mp4",30,916069],["clips/3-05.mp4",30,927858],["clips/3-06.mp4",30,914465],["clips/3-07.mp4",30,1033973],["clips/3-08.mp4",30,978932],["clips/3-09.mp4",30,998671],["clips/3-10.mp4",30,929500],["clips/3-11.mp4",30,1071351],["clips/3-12.mp4",30,957545],["clips/3-13.mp4",30,1041495],["clips/3-14.mp4",30,1219358],["clips/3-15.mp4",30,868674],["clips/3-16.mp4",30,907414],["clips/3-17.mp4",30,972128],["clips/3-18.mp4",30,950597],["clips/3-19.mp4",30,1348637],["clips/3-20.mp4",2,90263]],
+P=[1073,-90,90,1073,-89,90,1073,-87,90,1073,-84,90,1073,-80,90,1073,-74,90,1073,-68,90,1073,-61,90,1073,-54,90,1073,-46,90,1073,-37,90,1073,-29,90,1073,-20,90,1073,-11,90,1073,-2,90,1073,6,90,1073,14,90,1073,22,90,1073,29,90,1073,36,90,1073,41,90,1073,46,90,1073,50,90,1073,60,90,1073,68,90,1073,74,90,1073,78,90,1073,82,90,1073,85,90,1073,86,90,1073,86,90,1073,86,90,1073,87,90,1073,87,90,1073,88,90,1073,88,90,1073,88,90,1073,88,90,1073,89,90,1073,89,90,1073,89,90,1073,89,90,1073,89,90,1073,90,90,1073,90,90,1073,90,90,1073,90,90,1073,90,90,1073,90,90,1073,90,90,1073,91,90,1073,91,90,1073,91,90,1073,91,90,1073,91,90,1073,92,90,1073,92,90,1073,92,90,1073,92,90,1073,93,90,1073,93,90,1073,94,90,1073,94,90,1073,94,90,1073,95,90,1073,97,90,1073,99,90,1073,103,90,1073,107,90,1073,112,90,1073,118,90,1073,125,90,1073,132,90,1073,139,90,1073,147,90,1073,155,90,1073,163,90,1073,171,90,1073,179,90,1073,187,90,1073,194,90,1073,202,90,1073,209,90,1073,215,90,1073,221,90,1073,227,90,1073,233,90,1072,239,89,1072,245,89,1072,251,89,1071,257,88,1071,262,88,1071,268,87,1070,274,87,1070,280,86,1070,286,86,1069,292,85,1069,298,85,1069,304,85,1068,310,84,1068,317,84,1068,323,84,1068,330,84,1068,336,84,1068,342,84,1068,348,84,1068,355,84,1068,361,84,1068,368,84,1069,375,84,1069,382,85,1069,389,85,1069,395,85,1069,402,85,1070,409,85,1070,416,85,1070,423,85,1071,429,86,1071,436,86,1071,442,86,1072,448,86,1072,454,86,1072,460,86,1073,465,86,1073,470,86,1073,473,86,1074,477,86,1074,480,85,1074,484,84,1074,487,83,1074,491,82,1075,494,81,1075,497,80,1075,501,78,1075,504,77,1076,507,75,1076,510,73,1076,513,71,1076,516,69,1077,519,67,1077,522,65,1077,525,62,1078,527,60,1078,530,58,1078,532,55,1079,535,53,1079,537,51,1080,539,48,1080,540,46,1081,542,44,1081,543,42,1082,545,40,1082,546,37,1083,547,35,1084,547,34,1084,548,32,1085,548,30,1086,548,28,1087,548,27,1089,548,25,1091,548,23,1093,549,22,1096,549,20,1099,549,18,1102,549,17,1106,549,15,1109,549,13,1113,549,12,1117,549,10,1121,549,9,1125,549,7,1129,549,5,1133,550,4,1138,550,2,1142,550,1,1146,550,359,1151,550,357,1155,550,356,1159,550,354,1163,550,353,1167,550,351,1171,550,349,1175,550,348,1178,550,346,1182,550,345,1185,550,343,1187,550,342,1190,550,340,1193,550,338,1195,550,336,1198,550,334,1200,549,332,1202,549,330,1205,548,327,1207,548,325,1209,547,323,1211,546,320,1213,545,318,1215,545,316,1216,544,313,1218,542,311,1219,541,309,1221,540,307,1222,539,305,1224,537,303,1225,536,301,1226,534,299,1227,533,298,1228,531,296,1229,529,295,1230,528,294,1230,526,293,1231,524,293,1232,522,292,1232,520,292,1233,516,292,1233,511,292,1234,505,293,1235,499,293,1235,493,294,1235,486,295,1236,479,296,1236,472,296,1236,466,298,1237,460,299,1237,454,300,1237,449,301,1237,445,302,1238,442,304,1238,440,305,1238,439,307,1238,437,308,1239,436,310,1239,435,312,1239,434,314,1239,433,316,1239,432,318,1239,432,320,1239,431,322,1240,431,325,1240,430,327,1240,430,328,1240,430,330,1240,430,332,1240,431,333,1240,433,335,1240,436,336,1240,440,337,1240,445,338,1241,451,339,1241,458,340,1241,465,341,1241,472,342,1241,479,343,1241,486,344,1241,493,345,1241,500,346,1241,506,347,1242,512,348,1242,516,349,1242,520,350,1243,523,351,1244,525,352,1247,527,352,1251,529,353,1255,531,354,1260,533,355,1265,534,355,1271,535,356,1278,537,357,1284,538,358,1291,539,358,1298,540,359,1306,541,0,1313,542,1,1320,542,2,1327,543,3,1333,544,4,1339,545,5,1345,546,7,1350,547,8,1354,548,9,1357,548,10,1361,549,12,1364,550,13,1368,550,15,1371,550,16,1375,551,18,1378,551,19,1382,552,21,1385,552,23,1388,552,24,1391,552,26,1395,553,28,1398,553,30,1401,553,32,1404,554,33,1407,554,35,1410,555,37,1413,555,39,1417,556,40,1420,556,42,1423,557,44,1426,557,45,1429,558,47,1432,559,49,1435,560,50,1438,561,51,1441,563,53,1445,565,54,1448,567,56,1451,569,57,1454,572,58,1458,575,59,1461,578,61,1464,581,62,1468,585,63,1471,588,64,1474,592,66,1478,596,67,1481,600,68,1484,604,69,1487,608,71,1490,612,72,1492,616,73,1495,620,74,1498,624,76,1500,628,77,1502,632,78,1505,635,80,1507,639,81,1508,642,83,1510,645,84,1511,648,85,1513,651,87,1514,655,88,1515,658,90,1517,661,91,1518,665,93,1519,669,94,1520,672,95,1521,676,97,1522,679,98,1522,683,100,1523,686,101,1524,690,103,1524,693,104,1525,696,106,1526,699,107,1526,702,109,1527,704,111,1527,707,113,1528,709,115,1528,711,117,1528,712,119,1529,713,121,1529,714,123,1530,715,126,1530,715,128,1530,715,129,1530,715,131,1531,715,133,1531,715,135,1531,715,137,1531,715,139,1531,714,141,1532,714,143,1532,714,145,1532,714,147,1532,714,150,1532,713,152,1532,713,154,1533,713,157,1533,712,159,1533,712,162,1533,712,164,1533,711,167,1533,711,170,1533,710,172,1534,710,175,1534,709,177,1534,709,180,1534,708,182,1534,708,185,1534,707,187,1534,706,189,1534,706,192,1534,705,194,1534,704,196,1534,704,198,1535,703,200,1535,702,202,1535,701,204,1535,701,205,1535,700,207,1535,699,208,1535,698,210,1535,697,211,1535,696,212,1535,695,213,1535,694,214,1535,693,214,1535,692,215,1535,691,215,1535,690,215,1535,688,215,1534,686,215,1534,683,214,1533,680,214,1531,676,213,1530,672,212,1528,667,211,1526,663,210,1524,658,209,1522,652,208,1519,647,207,1516,641,205,1513,635,204,1510,630,203,1507,624,201,1503,618,200,1500,612,198,1496,606,197,1492,600,195,1488,595,194,1484,589,193,1480,584,191,1476,579,190,1471,574,189,1467,570,187,1462,566,186,1458,563,185,1453,560,184,1449,557,184,1444,555,183,1439,553,183,1435,552,182,1430,552,182,1425,552,182,1420,552,182,1415,552,182,1409,552,182,1403,552,182,1397,552,181,1391,552,181,1385,552,181,1379,552,181,1372,552,181,1366,553,181,1359,553,181,1352,553,181,1345,553,181,1338,553,181,1332,553,181,1325,553,181,1318,553,181,1311,553,181,1304,553,181,1297,554,181,1291,554,181,1284,554,181,1277,554,181,1271,554,181,1265,554,181,1258,554,180,1252,554,180,1246,555,180,1241,555,180,1235,555,180,1230,555,180,1225,555,180,1220,555,179,1215,555,179,1210,555,178,1206,556,178,1201,556,177,1196,556,176,1191,556,175,1186,556,174,1181,556,172,1177,556,171,1172,556,170,1167,556,168,1163,556,166,1158,557,165,1154,557,163,1150,557,161,1146,557,160,1142,557,158,1138,557,156,1134,557,154,1130,557,152,1127,558,150,1123,558,148,1120,558,146,1117,558,144,1114,558,142,1112,558,141,1109,559,139,1107,559,137,1105,559,135,1103,559,133,1101,560,132,1100,560,130,1099,560,128,1097,561,127,1096,562,125,1095,563,123,1094,565,122,1093,566,120,1092,568,118,1091,570,117,1090,572,115,1089,574,113,1088,577,111,1087,579,110,1086,582,108,1086,584,106,1085,587,104,1084,590,102,1084,593,101,1083,596,99,1082,599,97,1082,602,95,1081,605,93,1081,608,92,1080,611,90,1080,614,88,1080,617,86,1079,620,84,1079,623,83,1079,626,81,1078,629,79,1078,631,77,1078,634,75,1078,636,74,1078,638,72,1078,640,70,1078,642,68,1078,644,66,1078,646,64,1078,648,62,1078,650,60,1078,652,58,1078,654,56,1078,656,54,1078,657,52,1078,659,50,1078,661,48,1078,663,46,1078,665,44,1078,666,42,1078,668,40,1079,670,38,1079,671,36,1079,673,34,1079,675,32,1079,676,30,1079,677,28,1079,679,26,1079,680,25,1079,682,23,1079,683,21,1079,684,20,1079,685,18,1079,686,16,1080,687,15,1080,688,14,1080,689,12,1080,689,11,1080,690,10,1080,692,7,1081,693,4,1082,694,1,1082,695,358,1083,696,356,1084,697,355,1084,697,354,1085,698,353,1085,699,352,1085,700,352,1085,700,352,1085,701,353,1085,701,353,1085,702,354,1085,702,356,1085,703,357,1085,703,359,1084,704,1,1084,704,3,1084,704,5,1084,705,7,1084,705,9,1083,706,12,1083,706,14,1083,707,17,1083,707,19,1082,708,22,1082,709,24,1082,709,26,1081,710,29,1081,711,31,1080,711,33,1080,712,35,1080,713,37,1079,714,38,1078,715,40,1078,716,41,1077,717,43,1076,718,44,1075,720,45,1075,721,47,1074,722,48,1073,724,49,1072,725,51,1071,726,52,1071,728,53,1070,729,55,1069,730,57,1068,731,59,1068,732,61,1067,733,63,1067,734,66,1067,734,68,1066,735,71,1066,735,74,1066,735,78,1066,735,79,1066,735,81,1066,735,82,1066,735,83,1066,735,85,1066,735,87,1066,734,88,1066,734,90,1066,734,91,1066,734,93,1066,734,95,1066,733,97,1066,733,98,1066,733,100,1066,732,102,1066,732,104,1066,732,106,1066,731,108,1066,731,110,1066,730,112,1066,730,114,1067,730,116,1067,729,118,1067,729,120,1067,728,122,1067,728,124,1067,727,126,1067,727,129,1067,726,131,1067,725,133,1067,725,135,1067,724,137,1067,724,139,1067,723,142,1067,723,144,1067,722,146,1067,721,148,1067,721,150,1067,720,152,1068,719,155,1068,719,157,1068,718,159,1068,717,161,1068,717,163,1068,716,165,1068,715,167,1068,714,169,1068,714,172,1068,713,174,1068,712,176,1068,712,178,1069,711,180,1069,710,181,1069,709,183,1069,709,185,1069,708,187,1069,707,189,1069,707,191,1069,706,192,1069,705,194,1069,704,196,1069,704,197,1070,703,199,1070,702,201,1070,701,202,1070,701,204,1070,700,205,1070,699,208,1070,697,211,1071,696,213,1071,694,216,1071,693,219,1072,691,221,1072,689,224,1072,688,227,1073,686,229,1073,684,232,1074,683,234,1074,681,236,1074,679,239,1075,678,241,1075,676,243,1076,674,245,1076,672,247,1076,670,249,1077,668,251,1077,667,252,1078,665,254,1078,663,256,1078,661,257,1079,659,258,1079,657,259,1079,655,260,1079,653,261,1080,651,262,1080,649,263,1080,646,263,1080,644,264,1080,642,264,1080,640,264,1080,638,264,1080,637,264,1080,635,263,1080,633,263,1080,631,262,1079,629,261,1079,626,260,1079,624,259,1079,622,258,1078,619,257,1078,617,255,1078,615,254,1077,612,252,1077,610,250,1076,607,249,1076,605,247,1075,602,245,1075,600,243,1074,597,241,1073,595,238,1073,592,236,1072,590,234,1071,587,232,1071,585,229,1070,583,227,1069,580,225,1068,578,222,1067,576,220,1066,574,218,1065,572,215,1065,570,213,1064,568,211,1063,567,208,1062,565,206,1060,563,204,1059,562,202,1058,561,199,1057,560,197,1056,559,195,1055,558,193,1054,557,191,1052,557,189,1051,556,188,1050,556,186,1048,556,184,1047,556,182,1045,556,180,1043,555,178,1040,555,176,1038,555,174,1035,555,172,1033,555,170,1030,555,168,1027,555,166,1025,554,164,1022,554,162,1019,554,160,1016,554,158,1013,554,157,1010,554,155,1007,554,153,1004,554,151,1001,554,149,998,554,147,995,554,145,993,553,143,990,553,142,987,553,140,985,553,138,983,553,136,980,553,135,978,553,133,976,553,132,975,553,130,973,553,128,972,553,127,970,553,125,969,553,124,969,553,123,968,553,121,968,553,120,968,553,117,968,554,114,967,555,112,967,556,109,967,557,107,967,559,104,967,561,102,966,563,100,966,565,98,966,568,97,966,570,95,966,573,94,966,576,93,966,579,93,966,582,92,966,585,92,966,590,92,967,597,92,967,604,92,968,612,93,969,620,93,969,627,94,970,635,94,971,641,95,971,646,96,972,649,97,972,650,98,972,650,98,972,649,99,972,648,100,972,647,101,972,646,102,972,644,104,972,642,105,972,640,107,971,638,108,971,635,110,971,633,112,971,630,114,971,627,116,971,624,118,970,621,120,970,618,123,970,615,125,970,612,127,970,608,129,969,605,131,969,602,133,969,599,136,968,596,138,968,593,140,968,591,142,967,588,144,967,586,145,967,584,147,966,582,149,966,580,150,965,578,152,964,576,154,962,573,156,960,571,158,957,569,160,954,568,162,950,566,164,946,564,166,942,563,168,938,561,169,933,560,171,928,559,172,923,557,174,918,556,175,912,556,176,907,555,177,902,554,178,896,554,179,891,553,180,885,553,180,880,553,180,876,553,180,871,553,180,865,553,179,860,553,179,854,553,178,847,554,177,841,554,176,835,554,175,828,554,174,821,555,173,814,555,171,808,556,170,801,556,168,795,556,167,788,557,166,782,558,164,777,558,163,771,559,161,766,559,160,761,560,159,757,561,157,754,562,156,750,562,155,748,563,154,746,564,153,745,565,152,744,567,151,742,570,150,741,574,149,740,578,148,739,582,147,738,588,147,738,593,146,737,599,146,736,606,145,736,612,144,735,619,144,735,626,143,735,633,141,735,640,140,735,644,139,735,648,138,735,652,137,735,656,136,735,661,134,735,665,133,735,670,131,736,675,130,736,679,128,736,684,126,736,689,125,736,694,123,736,699,121,736,704,120,736,709,118,737,714,117,737,719,115,737,724,114,737,729,113,737,733,111,737,738,110,738,743,110,738,747,109,738,752,108,738,756,108,738,760,108,738,766,108,738,772,109,738,778,109,739,784,110,739,789,111,739,794,112,739,799,114,739,804,115,739,809,116,740,814,118,740,820,119,740,825,120,740,831,121,740,837,121,740,843,122,740,850,122,740,853,122,740,857,122,740,861,121,740,865,121,740,869,120,740,874,119,739,878,118,739,883,117,739,888,116,739,893,114,739,898,113,739,903,111,738,908,109,738,913,108,738,918,106,738,923,104,738,928,102,737,933,100,737,937,98,737,942,96,737,947,94,736,951,92,736,955,91,736,959,89,736,963,87,736,967,85,736,970,83,735,973,81,735,976,79,735,978,78,735,981,76,735,982,75,735,984,73,735,985,72,735,987,70,735,988,67,736,990,65,736,991,62,736,992,60,737,993,57,737,994,54,738,995,52,738,996,50,739,997,48,740,998,46,740,998,44,741,999,42,741,999,41,741,1000,40,742,1000,39,742,1000,38,742,1000,38,742,1000,38,742,1000,38,742,1000,39,742,1000,39,742,1000,40,742,1000,40,742,1000,41,742,1000,42,742,1000,43,741,1000,44,741,1000,45,741,1000,47,741,1000,48,741,1000,50,741,1000,51,741,1000,53,741,1000,55,740,1000,56,740,1000,58,740,1000,60,740,1000,62,740,1000,64,740,1000,66,739,1000,69,739,1000,71,739,1000,73,739,1000,75,739,1000,78,739,1000,80,738,1000,83,738,1000,85,738,1000,88,738,1000,90,738,1000,93,738,1000,95,737,1000,98,737,1000,100,737,1000,103,737,1000,105,737,1000,108,737,1000,110,736,1000,113,736,1000,115,736,1000,118,736,1000,120,736,1000,123,736,1000,125,736,1000,127,736,1000,130,735,1000,132,735,1000,134,735,1000,136,735,1000,138,735,1000,141,735,1000,143,735,1000,145,735,1000,146,735,1000,148,735,1000,150,735,1000,152,735,1000,154,735,1000,157,735,1000,159,735,1000,161,735,999,164,735,999,166,735,999,168,735,999,171,735,998,173,735,998,176,735,998,178,735,997,181,735,997,183,735,996,186,735,996,188,735,995,191,735,994,193,735,994,196,735,993,198,735,992,201,735,992,203,735,991,205,735,990,208,735,989,210,735,988,212,735,987,214,735,986,216,735,985,218,735,984,220,735,983,222,735,982,224,735,981,226,735,980,228,735,979,229,735,978,231,735,976,232,735,975,233,735,974,235,735,972,236,735,971,237,735,969,238,735,968,238,735,966,239,735,965,239,735,963,240,735,962,240,735,960,240,735,957,240,735,954,240,735,951,240,735,947,240,735,943,240,735,938,240,735,933,240,735,927,240,735,922,240,735,916,240,735,909,240,735,903,240,735,896,240,735,889,240,735,882,240,735,875,240,735,867,240,735,860,239,735,852,239,735,844,239,735,837,239,735,829,239,735,821,239,735,814,239,735,806,239,735,799,239,735,792,239,735,784,239,735,777,239,735,770,239,735,764,238,735,757,238,735,751,238,735,746,238,735,740,238,735,735,238,735,729,238,735,724,237,734,718,237,734,713,236,734,707,235,733,701,234,733,695,233,732,689,232,732,684,231,731,678,230,730,672,228,729,666,227,728,661,226,727,655,224,726,650,223,725,644,221,724,639,220,722,634,218,721,629,216,720,624,215,718,620,213,717,615,211,715,611,210,713,607,208,712,604,206,710,600,205,708,597,203,706,595,201,704,592,200,702,590,198,699,588,197,697,587,196,695,586,194,692,585,193,690,585,192,687,585,191,684,585,190,681,585,189,677,585,187,673,585,186,668,585,185,663,585,184,658,585,183,653,585,182,648,585,180,642,585,179,636,586,178,630,586,177,624,586,176,618,586,175,612,586,174,605,586,173,599,586,171,592,586,170,586,587,169,579,587,168,573,587,167,566,587,167,560,587,166,554,588,165,547,588,164,541,588,163,535,588,162,530,588,162,524,589,161,519,589,160,514,589,160,509,589,159,504,590,158,500,590,158,492,591,157,485,592,156,478,594,156,471,596,155,465,598,154,459,601,154,453,604,153,448,607,152,442,610,152,437,613,152,433,616,151,428,619,151,423,622,151,418,625,150,414,628,150,409,631,150,405,633,150,400,635,150,396,636,150,392,638,150,387,639,151,383,640,152,378,641,153,374,642,154,369,643,155,365,643,156,361,644,158,356,645,159,352,645,161,349,646,163,345,647,165,342,647,167,339,648,169,336,649,171,334,650,173,332,651,175,331,652,177,330,654,180,330,655,182,330,656,183,331,657,185,331,658,186,332,659,188,333,661,189,335,662,190,336,664,192,338,665,193,340,667,195,342,668,197,344,670,198,346,671,200,348,673,202,351,675,203,353,677,205,356,678,207,359,680,208,361,682,210,364,683,212,367,685,214,369,686,216,372,688,217,374,689,219,377,691,221,379,692,223,381,693,225,383,694,227,385,696,229,387,697,231,389,697,233,391,698,235,392,699,237,393,699,239,394,700,241,395,700,243,395,700,245,395,700,247,395,700,248,396,700,250,396,699,252,396,699,254,396,698,256,396,697,258,396,697,261,396,696,263,397,695,265,397,694,268,397,693,270,397,692,272,397,691,275,397,689,277,397,688,280,397,687,282,397,685,285,397,684,287,397,682,290,397,681,292,397,679,294,398,678,297,398,676,299,398,674,301,398,672,304,398,671,306,398,669,308,398,667,310,398,666,312,398,664,314,398,662,316,398,660,318,398,659,319,398,657,321,398,655,322,399,654,324,399,652,325,399,650,326,399,649,327,399,647,328,399,646,329,399,644,329,400,643,330,400,641,330,400,640,330,401,635,330,403,631,330,406,626,330,410,621,330,414,616,329,419,612,329,424,607,329,429,602,328,434,598,328,440,593,327,445,589,326,450,584,326,455,580,325,457,578,325,459,577,324,461,575,323,464,573,322,466,572,321,469,570,320,472,569,318,474,567,317,477,566,315,480,565,314,483,563,312,485,562,310,488,560,308,491,559,306,494,558,304,496,556,302,499,555,299,501,553,297,504,552,295,506,550,293,508,549,291,510,547,289,512,545,286,514,544,284,515,542,282,517,540,280,518,538,279,519,536,277,519,534,275,520,532,273,520,530,272,520,527,270,520,523,268,520,520,267,520,516,265,520,512,263,520,508,262,520,504,260,520,500,259,520,496,257,520,492,256,520,487,254,520,483,253,520,478,251,520,474,250,520,470,249,520,466,247,520,462,246,520,458,245,520,454,243,520,450,242,520,447,241,520,443,239,520,440,238,520,437,237,519,434,235,518,430,234,516,428,232,514,425,231,511,422,230,508,419,229,505,417,227,501,414,226,497,412,225,492,409,224,488,407,222,483,405,221,478,403,220,473,401,219,468,399,217,462,397,216,457,395,214,451,393,213,446,392,212,440,390,210,436,389,209,432,388,208,427,387,207,422,386,205,417,385,204,411,384,202,405,383,201,399,382,199,393,382,198,387,381,196,380,380,195,374,379,193,367,379,192,361,378,190,354,377,188,348,377,187,342,376,185,335,376,184,329,375,182,324,375,181,318,374,180,313,374,179,308,374,177,304,373,176,300,373,175,296,373,175,293,372,174,290,372,173,288,372,173,286,372,172,285,372,172,285,372,172,285,372,172,285,372,172,286,372,173,286,372,173,287,372,174,288,373,174,289,373,175,290,373,176,292,373,177,293,373,178,295,374,179,296,374,180,298,374,182,300,375,183,302,375,185,304,375,186,306,376,188,309,376,190,311,377,192,313,377,194,316,377,196,319,378,198,321,378,200,324,379,202,326,379,204,329,380,206,332,380,208,335,381,211,338,381,213,340,381,215,343,382,217,346,382,220,349,383,222,352,383,225,354,384,227,357,384,229,360,385,232,362,385,234,365,385,236,368,386,239,370,386,241,373,387,243,375,387,246,378,387,248,380,388,250,382,388,252,384,388,255,386,389,257,388,389,259,390,389,261,392,389,263,393,389,265,395,390,267,396,390,268,397,390,270,398,390,272,399,390,273,400,390,275,401,390,277,402,390,280,403,390,282,404,390,285,405,390,287,405,390,290,406,390,293,406,390,295,407,390,298,407,390,300,408,390,303,408,389,305,409,389,308,409,389,310,409,389,313,409,389,315,410,389,317,410,389,320,410,389,322,411,388,324,411,388,326,411,388,328,411,388,330,412,388,332,412,388,333,413,387,335,413,387,336,414,387,338,414,387,339,415,387,340,415,386,341,416,386,342,417,386,342,418,386,343,419,385,343,420,385,343,422,385,343,424,384,342,427,383,341,430,383,340,433,382,339,437,381,337,441,380,335,445,379,333,449,378,331,453,376,329,457,375,326,461,373,324,466,372,322,470,370,320,474,368,318,479,366,316,483,364,314,487,361,313,490,359,312,494,356,311,497,353,310,500,350,310,502,347,310,505,343,311,507,339,311,509,335,312,511,330,313,512,325,314,514,320,316,516,314,317,517,309,319,519,303,321,520,297,322,522,291,324,523,285,326,525,280,328,526,274,329,528,269,331,529,264,333,531,259,334,533,255,336,534,251,337,536,248,338,538,245,339,540,243,339,543,241,340,545,240,340,549,239,340,553,238,339,558,237,338,563,237,337,568,236,335,574,235,334,579,235,332,585,234,330,591,234,328,596,233,326,601,233,324,606,233,323,611,232,321,615,232,320,619,232,319,622,232,318,625,232,318,626,232,318,627,232,318,628,232,319,629,232,319,630,232,320,630,232,321,631,232,322,632,232,324,633,232,325,634,232,327,634,232,328,635,232,330,636,232,332,636,232,334,637,232,336,638,232,338,638,233,340,639,233,342,639,233,345,640,233,347,640,233,350,641,233,352,641,233,355,642,233,357,642,233,0,642,233,2,643,233,5,643,233,7,643,234,10,644,234,12,644,234,14,644,234,17,644,234,19,644,234,21,645,234,24,645,234,26,645,234,28,645,235,30,645,235,32,645,235,33,645,235,35,645,235,37,645,236,40,645,236,42,645,236,45,645,237,47,645,237,50,645,238,52,645,239,55,645,239,58,645,240,60,645,241,63,645,242,65,645,243,67,645,244,70,645,245,72,645,246,74,645,247,76,645,248,78,645,249,80,645,250,81,645,252,83,645,253,84,645,254,85,645,256,86,645,257,87,645,259,88,645,260,88,645,262,88,645,264,88,645,267,87,645,271,87,646,274,86,646,278,84,647,282,83,647,286,81,648,290,80,648,294,78,649,298,76,650,302,74,650,306,72,651,309,69,652,313,67,652,316,65,653,319,63,654,321,61,654,323,59,655,324,57,655,325,55,655,325,53,656,326,51,656,326,50,656,327,48,657,327,46,657,328,44,658,328,43,658,328,41,658,328,39,658,329,37,659,329,35,659,329,33,659,329,32,659,330,30,660,330,28,660,330,26,660,330,24,660,330,22,660,330,20,660,330,18,660,330,16,660,329,15,660,328,13,659,326,11,659,325,9,659,322,7,658,320,5,658,317,2,657,314,0,657,311,358,656,307,356,656,304,354,655,300,352,654,296,349,654,292,347,653,288,346,653,284,344,652,280,342,652,276,341,651,272,339,651,268,338,651,264,337,650,260,336,650,257,336,650,253,335,650,250,335,650,245,335,650,240,336,651,235,337,651,230,338,652,224,339,652,218,341,653,212,343,654,207,345,656,201,346,657,196,348,658,191,350,660,186,352,661,182,354,663,179,355,665,176,356,667,174,357,670,172,358,672,172,358,676,172,358,681,172,358,686,172,358,692,172,358,699,172,358,706,172,358,713,172,358,720,172,358,727,172,358,734,172,358,741,172,358,747,172,358,752,172,358,760,172,358,768,173,358,777,174,359,784,174,359,790,175,359,796,176,0,799,177,0,800,177,0],
+S=[[0,"현관문"],[54,"현관"],[156,"복도"],[195,"공용욕실"],[264,"침실2"],[453,"복도"],[498,"침실1"],[748,"복도"],[794,"알파룸"],[875,"복도"],[885,"식당"],[934,"주방"],[1003,"다용도실"],[1049,"주방"],[1194,"거실"],[1382,"안방"],[1495,"안방발코니"],[1509,"안방"],[1592,"파우더룸"],[1680,"부부욕실"],[1767,"드레스룸"]];
+// N: 장면 수, FPS: 영상 속도, PARTS: [파일, 장면 수, 파일 크기], P: 장면마다 [x, y, 방향], S: [시작 장면, 공간 이름]
+const $=i=>document.getElementById('wb_'+i),app=$('app'),stage=$('stage'),pos=$('pos'),rooms=$('rooms'),map=$('map'),cap=$('cap');
+let at=0,goal=0,auto=0,raf=0,last=0,room=-1,shown=-1,loaded=0;
+pos.max=N-1;
+// 내 파일은 한 번 내려받아 메모리에 두고 쓴다 (영상은 blob 주소로만 재생할 수 있음)
+const blob=(f,onp)=>fetch(f).then(async r=>{if(!r.ok)throw r.status;const len=+r.headers.get('content-length')||0;if(!r.body||!onp)return r.blob();
+ const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp(got,len)}return new Blob(ch,{type:r.headers.get('content-type')||''})});
+for(const[id,f]of[['first','walk-84B/first.webp'],['plan','plans/84B.png']])blob(f).then(b=>{$(id).src=URL.createObjectURL(b)}).catch(()=>{});
+// 영상 조각: 모든 장면이 독립 화면(키프레임)이라 앞뒤 어느 쪽으로 옮겨도 바로 그려진다
+
+let start=0,live=null,visible=null,current=-1,dir=1;
+const parts=PARTS.map(([file,n,size],k)=>{let p={file,n,size,k,start};start+=n;return p});
+function discard(p){
+ p.controller?.abort();p.controller=null;
+ if(p.v){p.v.removeAttribute('src');p.v.load();p.v.remove();p.v=null}
+ if(p.url)URL.revokeObjectURL(p.url);
+ p.url=null;p.ready=p.busy=false;p.want=-1;
+}
+function status(){
+ const p=parts[current];cap.dataset.load=!p||p.ready?'':p.error?' · 다시 불러오는 중':' · 불러오는 중';label()
+}
+async function prepare(p){
+ if(!p||p.v||p.controller||p.retry)return;
+ const c=p.controller=new AbortController();
+ const error=()=>{if(p.controller!==c)return;discard(p);p.error=true;status();
+ p.retry=setTimeout(()=>{p.retry=null;if(p.k===current)prepare(p)},1800)};
+ try{
+ let b=p.cache;if(!b){const r=await fetch('walk-84B/'+p.file,{signal:c.signal,priority:p.k===current||p.k===current+dir?'high':'low'});
+ if(!r.ok)throw Error();b=await r.blob();
+ if(p.controller!==c)return;
+ if(b.size!==p.size)throw Error();p.cache=b;}
+ const v=p.v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true;
+ stage.appendChild(v);p.want=-1;
+ v.onerror=()=>{if(p.v===v){p.cache=null;error()}};
+ v.onseeked=()=>{if(p.v!==v)return;p.busy=false;if(p===live&&(auto||at!==goal))kick();if(p.want>=0){let w=p.want;p.want=-1;seek(p,w)}else if(p===live)reveal()};
+ v.onloadeddata=()=>{if(p.v!==v)return;p.ready=true;p.error=false;
+ if(p.k===current){shown=-1;status();draw();kick()}
+ if(Math.abs(current-p.k)<=2)warm()};
+ v.src=p.url=URL.createObjectURL(b);v.load();
+ }catch(e){if(e.name!=='AbortError')error()}
+}
+function warm(){
+ // Keep the next clip ahead of the finger; limit competing network reads.
+ let free=3-parts.filter(q=>q.controller&&!q.v).length;
+ for(const d of [dir,-dir,dir*2,dir*3,-dir*2]){
+  const q=parts[current+d];
+  if(!q||q.controller||q.v||q.retry)continue;
+  if(!q.cache){
+   if(free<=0)continue;
+   free--;
+  }
+  prepare(q)
+ }
+}
+function switchPart(p){
+ if(p.k===current)return;
+ dir=Math.abs(p.k-current)>1?1:p.k>=current?1:-1;current=p.k;live=p;
+ for(let q of parts)if(q!==visible&&Math.abs(q.k-current)>3&&(q.v||q.controller))discard(q);
+ prepare(p);status();warm()
+}
+function seek(p,local){
+ if(p.busy){p.want=local;return}
+ const time=(local+.5)/FPS;
+ if(Math.abs(p.v.currentTime-time)<.001){reveal();return}
+ p.busy=true;p.v.currentTime=time
+}
+const quick=document.createElement('video');
+quick.id='wb_quick';quick.muted=true;quick.playsInline=true;quick.preload='auto';
+stage.appendChild(quick);
+let requested=-1;
+function showStop(){
+ if(requested<0||quick.seeking||quick.readyState<2||Math.abs(quick.currentTime-(requested+.5)/FPS)>.005)return;
+ const frame=stops[requested][0];
+ if(Math.round(at)!==frame||Math.round(goal)!==frame||visible===live&&shown===frame&&!live.busy)return;
+ visible?.v?.classList.remove('on');quick.classList.add('on');
+ $('first').style.display='none';label()
+}
+function seekStop(){
+ if(requested<0||!quick.readyState)return;
+ const time=(requested+.5)/FPS;
+ if(Math.abs(quick.currentTime-time)>.005)quick.currentTime=time;
+ else showStop()
+}
+quick.onseeked=showStop;quick.onloadeddata=seekStop;
+fetch('walk-84B/rooms.mp4',{priority:'high'}).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{quick.src=URL.createObjectURL(b);quick.load()}).catch(()=>{requested=-1});
+function reveal(){
+ if(!live||live.busy||!live.ready||shown<live.start||shown>=live.start+live.n)return;
+ if(quick.classList.contains('on')||visible!==live){
+ quick.classList.remove('on');visible?.v?.classList.remove('on');live.v.classList.add('on');visible=live;label()
+ }
+ $('first').style.display='none'
+}
+function label(){const i=Math.round(at);const ld=quick.classList.contains('on')&&stops[requested]?.[0]===i?'':cap.dataset.load||'';cap.textContent=i<=0?ld.replace(' · ',''):roomName(i)+ld;cap.style.display=cap.textContent?'':'none'}
+const stops=S.filter(([frame,name])=>name!=='복도'&&frame!==1049&&frame!==1509);
+const roomName=i=>{let r=S[0][1];for(const s of S)if(s[0]<=i)r=s[1];return r};
+function draw(){
+ const i=Math.max(0,Math.min(N-1,Math.round(at))),f=Math.min(i,N-1);
+ const p=parts.find(q=>f<q.start+q.n)||parts[parts.length-1];if(p!==live)shown=-1;switchPart(p);if(p.ready&&f!==shown){shown=f;seek(p,f-p.start)}
+ $('me').setAttribute('transform',`translate(${P[f*3]} ${Math.max(40,P[f*3+1]*.945)}) rotate(${P[f*3+2]})`);
+ pos.value=i;label();$('prev').disabled=i<=0;$('next').disabled=i>=N-1;
+ let r=0;stops.forEach((s,j)=>{if(s[0]<=i)r=j});if(i>=1049&&i<1194)r=stops.findIndex(s=>s[0]===934);if(i>=1509&&i<1592)r=stops.findIndex(s=>s[0]===1382);
+ if(r!==room){room=r;[...rooms.children].forEach((b,j)=>{b.setAttribute('aria-current',j===r);if(j===r)rooms.scrollTo({left:b.offsetLeft-rooms.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}
+}
+const lim=v=>Math.max(0,Math.min(N-1,v));
+function tick(t){raf=0;const dt=Math.min(50,t-last||16);last=t;
+ if(auto&&live?.ready){goal=lim(goal+dt*FPS/1000);if(goal>=N-1)setAuto(0)}
+
+ // Wait for the current picture before advancing across clip boundaries.
+ if(!live?.ready||live.busy)return;
+ const delta=goal-at;
+ if(delta||auto){
+  const step=Math.min(3,Math.max(1,dt*.145));
+  at+=Math.sign(delta)*Math.min(step,Math.abs(delta));
+ }
+ draw();if(auto||at!==goal)kick()}
+const RAF=location.hash==='#timer'?f=>setTimeout(()=>f(performance.now()),16):f=>requestAnimationFrame(f);
+function kick(){if(!raf)raf=RAF(tick)}
+function go(v,jump){goal=lim(v);if(jump){at=goal;draw()}if(!raf)last=performance.now();kick()}
+function setAuto(v){auto=v;$('play').setAttribute('aria-pressed',!!v);$('play').textContent=v?'멈춤':'자동 보기';if(v){if(goal>=N-1)go(0,1);go(goal)}}
+rooms.innerHTML=stops.map(s=>`<button type="button">${s[1]}</button>`).join('');
+[...rooms.children].forEach((b,j)=>b.onclick=()=>{setAuto(0);requested=j;go(stops[j][0],1);seekStop()});
+$('play').onclick=()=>{unlock();setAuto(!auto)};
+const STEP=FPS*2;
+$('prev').onclick=()=>{setAuto(0);go(goal-STEP)};$('next').onclick=()=>{setAuto(0);go(goal+STEP)};
+pos.oninput=()=>{setAuto(0);go(+pos.value,1)};
+// 일부 태블릿은 한 번 재생을 눌러야 멈춘 영상의 화면을 바꿔 그린다: 첫 터치 때 한 번만 재생했다 멈춘다
+let unlocked=0;function unlock(){if(unlocked)return;unlocked=1;for(const p of parts){if(!p.ready||p!==visible)continue;const v=p.v,r=v.play();if(r&&r.then)r.then(()=>v.pause()).catch(()=>{})}}
+// 화면 아무 곳이나 좌우로 밀면 움직인다. 화면 너비만큼 밀면 약 6초 분량
+let g=null;const perPx=()=>FPS*6/Math.max(320,stage.clientWidth);
+stage.onpointerdown=e=>{
+ if(g||!e.isPrimary||e.button)return;
+ unlock();setAuto(0);goal=at;
+ g={id:e.pointerId,mouse:e.pointerType==='mouse',touch:e.pointerType==='touch',x:e.clientX,y:e.clientY,s:at,on:false};
+ try{stage.setPointerCapture(e.pointerId)}catch{}
+};
+stage.onpointermove=e=>{
+ if(!g||g.id!==e.pointerId)return;
+ const dx=e.clientX-g.x;
+ if(!g.on){
+  if(Math.hypot(dx,e.clientY-g.y)<6)return;g.axisY=Math.abs(dx)<Math.abs(e.clientY-g.y);
+  g.on=true;stage.classList.add('drag')
+ }
+ const target=g.s+(g.mouse?1:-1)*(g.axisY?e.clientY-g.y:g.touch?-dx:dx)*perPx()*(g.touch?1.35:1);
+ // Limit outstanding motion to a short glide, even on a slow connection.
+ const next=lim(target);
+ const buffered=at+Math.max(-12,Math.min(12,next-at));
+ g.s+=buffered-next;
+ go(buffered);
+ if(target<0||target>N-1){g.s=goal;g.x=e.clientX;g.y=e.clientY}
+};
+function end(e){
+ if(!g||g.id!==e.pointerId)return;
+ if(e.type!=='pointerup')goal=at;g=null;stage.classList.remove('drag');kick()
+}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=end;
+stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();setAuto(0);go(goal+(Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX)*(e.deltaMode?30:1)*.12)},{passive:false});
+addEventListener('keydown',e=>{if(app.hidden||e.target===pos)return;const k={ArrowRight:FPS/2,ArrowLeft:-FPS/2,PageDown:FPS*4,PageUp:-FPS*4}[e.key];if(k){e.preventDefault();setAuto(0);go(goal+k)}else if(e.key==='Escape'&&app.classList.contains('full'))full(0)});
+function full(v){app.classList.toggle('full',!!v);$('full').setAttribute('aria-pressed',!!v);$('full').textContent=v?'전체화면 닫기':'전체화면';place();
+ try{if(v)document.documentElement.requestFullscreen?.()?.catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()}catch{}}
+$('full').onclick=()=>full(!app.classList.contains('full'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&app.classList.contains('full'))full(0)});
+const phone=matchMedia('(orientation:portrait) and (max-width:700px)');
+function place(){requestAnimationFrame(()=>{const b=rooms.children[room];if(b)rooms.scrollLeft=b.offsetLeft+(b.offsetWidth-rooms.clientWidth)/2});const t=phone.matches&&!app.classList.contains('full')?$('slot'):stage;if(map.parentNode!==t)t===stage?stage.insertBefore(map,cap):t.append(map);kick()}
+phone.addEventListener('change',place);
+place();status();draw();
+let hoarding=true;
+async function hoard(){
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ for(;;){
+  if(!hoarding){await wait(600);continue}
+  const order=parts.filter(p=>!p.cache).sort((a,b)=>Math.abs(a.k-current)-Math.abs(b.k-current)+(a.k<current?.5:0)-(b.k<current?.5:0));
+  const p=order.find(q=>!q.controller);
+  if(!order.length)return;
+  if(!p||parts.some(q=>q.controller&&!q.v)){await wait(250);continue}
+  try{const r=await fetch('walk-84B/'+p.file,{priority:'low'});if(r.ok){const b=await r.blob();if(b.size===p.size&&!p.cache)p.cache=b}}catch{}
+  await wait(p.cache?30:1500);
+ }
+}
+setTimeout(hoard,1200);
+walks['84B']={stop:()=>setAuto(0),shown:()=>{place();kick()},hoard:v=>{hoarding=v}};
+}
+};
+walkStart['102B']=function(){
+{
+const N=2112,FPS=15,PARTS=[["clips/1-00.mp4",30,914917],["clips/1-01.mp4",30,884134],["clips/1-02.mp4",30,913340],["clips/1-03.mp4",30,933946],["clips/1-04.mp4",30,1055484],["clips/1-05.mp4",30,1096859],["clips/1-06.mp4",30,1014410],["clips/1-07.mp4",30,974258],["clips/1-08.mp4",30,1034833],["clips/1-09.mp4",30,920504],["clips/1-10.mp4",30,878097],["clips/1-11.mp4",30,1060946],["clips/1-12.mp4",30,1453094],["clips/1-13.mp4",30,1477876],["clips/1-14.mp4",30,1407945],["clips/1-15.mp4",30,1461084],["clips/1-16.mp4",30,1437117],["clips/1-17.mp4",30,1368112],["clips/1-18.mp4",30,1298621],["clips/1-19.mp4",30,1135347],["clips/1-20.mp4",30,1218325],["clips/1-21.mp4",30,899003],["clips/1-22.mp4",15,399338],["clips/2-00.mp4",29,836573],["clips/2-01.mp4",30,1003786],["clips/2-02.mp4",30,1037341],["clips/2-03.mp4",30,1178371],["clips/2-04.mp4",30,1130127],["clips/2-05.mp4",30,941650],["clips/2-06.mp4",30,902423],["clips/2-07.mp4",30,898399],["clips/2-08.mp4",30,1195334],["clips/2-09.mp4",30,1409649],["clips/2-10.mp4",30,1136644],["clips/2-11.mp4",30,877661],["clips/2-12.mp4",30,930014],["clips/2-13.mp4",30,1049372],["clips/2-14.mp4",30,1185319],["clips/2-15.mp4",30,1350883],["clips/2-16.mp4",30,1200277],["clips/2-17.mp4",30,1186120],["clips/2-18.mp4",30,1124051],["clips/2-19.mp4",30,1124859],["clips/2-20.mp4",30,1187960],["clips/2-21.mp4",30,1066065],["clips/2-22.mp4",30,1281962],["clips/2-23.mp4",30,1201385],["clips/2-24.mp4",14,541316],["clips/3-00.mp4",30,1058496],["clips/3-01.mp4",30,1419290],["clips/3-02.mp4",30,1183644],["clips/3-03.mp4",30,1033172],["clips/3-04.mp4",30,1267900],["clips/3-05.mp4",30,1041146],["clips/3-06.mp4",30,1100076],["clips/3-07.mp4",30,1483636],["clips/3-08.mp4",30,1794366],["clips/3-09.mp4",30,1233392],["clips/3-10.mp4",30,1419417],["clips/3-11.mp4",30,1277506],["clips/3-12.mp4",30,1159596],["clips/3-13.mp4",30,1099536],["clips/3-14.mp4",30,933918],["clips/3-15.mp4",30,1252054],["clips/3-16.mp4",30,1421352],["clips/3-17.mp4",30,1636003],["clips/3-18.mp4",30,1417278],["clips/3-19.mp4",30,1193265],["clips/3-20.mp4",30,1221831],["clips/3-21.mp4",30,1283334],["clips/3-22.mp4",30,1434071],["clips/3-23.mp4",14,674768]],
+P=[1140,124,90,1140,125,90,1140,127,90,1140,130,90,1140,135,90,1140,140,90,1140,146,90,1140,153,90,1140,161,90,1140,169,90,1140,178,90,1140,186,90,1140,195,90,1140,204,90,1140,213,90,1140,221,90,1140,229,90,1140,237,90,1140,244,90,1140,250,90,1140,256,90,1140,260,90,1140,272,90,1140,281,90,1140,288,90,1140,293,90,1140,297,90,1140,300,90,1140,301,90,1140,301,90,1140,301,90,1140,302,90,1140,302,90,1140,303,90,1140,303,90,1140,303,90,1140,303,90,1140,304,90,1140,304,90,1140,304,90,1140,304,90,1140,304,90,1140,305,90,1140,305,90,1140,305,90,1140,305,90,1140,305,90,1140,305,90,1140,305,90,1140,306,90,1140,306,90,1140,306,90,1140,306,90,1140,306,90,1140,307,90,1140,307,90,1140,307,90,1140,307,90,1140,308,90,1140,308,90,1140,309,90,1140,309,90,1140,309,90,1140,310,90,1140,311,90,1140,314,90,1140,317,90,1140,321,90,1140,326,90,1140,332,90,1140,338,90,1140,344,90,1140,351,90,1140,359,90,1140,367,90,1140,374,90,1140,383,90,1140,391,90,1140,399,90,1140,407,90,1140,415,90,1140,423,90,1140,430,90,1140,437,90,1140,444,90,1140,450,90,1140,457,90,1140,463,90,1140,470,90,1140,477,90,1140,483,90,1140,490,89,1140,496,89,1140,503,89,1140,510,89,1140,516,89,1140,523,89,1140,529,89,1140,536,89,1140,542,88,1140,549,88,1140,555,88,1140,561,88,1140,568,88,1140,574,88,1140,580,88,1140,587,88,1140,593,88,1139,600,88,1139,606,88,1138,613,89,1137,619,89,1137,626,89,1136,632,90,1135,638,90,1134,644,90,1133,651,91,1131,657,91,1130,663,92,1129,669,92,1128,675,93,1127,681,93,1126,688,93,1125,694,94,1124,700,94,1123,707,94,1122,714,95,1121,721,95,1119,728,95,1118,735,96,1117,743,96,1115,750,96,1114,758,97,1113,765,97,1112,772,97,1110,779,98,1109,785,98,1108,791,98,1108,797,99,1107,803,99,1106,808,99,1106,812,100,1106,816,100,1106,826,101,1107,834,102,1109,840,103,1111,844,103,1112,847,104,1114,848,104,1114,848,104,1114,847,104,1115,847,103,1115,846,102,1115,845,102,1115,844,101,1116,842,99,1116,841,98,1116,839,97,1116,837,95,1116,835,93,1117,833,92,1117,831,90,1117,829,88,1117,827,86,1117,824,84,1118,822,81,1118,820,79,1118,817,77,1118,815,74,1118,813,72,1119,811,70,1119,808,67,1119,806,65,1120,804,62,1120,802,60,1120,801,57,1121,799,55,1121,797,53,1122,796,50,1122,795,48,1122,794,46,1123,793,44,1123,792,42,1124,792,40,1125,792,38,1126,792,37,1127,791,35,1128,791,33,1130,791,32,1132,791,30,1134,791,28,1137,791,27,1139,791,25,1142,791,23,1145,791,21,1149,790,19,1152,790,18,1155,790,16,1159,790,14,1163,790,12,1167,790,11,1171,790,9,1175,790,7,1179,790,5,1183,790,3,1187,790,2,1191,790,0,1196,790,358,1200,790,357,1204,790,355,1208,790,353,1212,790,351,1216,790,350,1220,789,348,1224,789,347,1228,789,345,1232,789,343,1235,789,342,1239,789,340,1242,789,339,1245,789,337,1248,789,336,1251,788,335,1254,788,333,1256,788,332,1260,788,330,1264,787,327,1267,786,325,1271,785,323,1274,784,320,1277,782,318,1280,781,316,1283,779,314,1286,777,311,1289,775,309,1291,773,307,1293,771,305,1295,769,304,1297,766,302,1299,764,300,1301,761,299,1303,759,298,1304,756,297,1306,754,296,1307,751,295,1308,749,294,1309,746,294,1310,744,294,1311,740,294,1313,734,295,1314,729,295,1314,723,296,1315,717,298,1316,710,299,1317,704,301,1317,698,302,1318,692,304,1318,687,306,1319,683,307,1319,680,309,1320,677,311,1320,676,312,1321,675,314,1321,675,316,1321,674,317,1322,674,319,1322,673,321,1322,673,323,1322,673,325,1322,672,327,1323,672,329,1323,672,330,1324,672,332,1324,673,333,1325,675,334,1325,679,335,1326,684,336,1326,691,337,1327,697,338,1327,705,339,1327,713,340,1328,722,341,1329,730,342,1329,738,343,1330,746,344,1331,753,344,1332,760,345,1333,766,345,1334,771,346,1335,774,346,1336,776,346,1338,777,346,1340,778,346,1344,778,346,1348,779,346,1353,780,346,1359,780,346,1365,781,346,1371,781,346,1379,781,346,1386,782,346,1394,782,346,1402,782,346,1410,783,346,1418,783,346,1426,783,346,1434,784,346,1442,784,346,1449,784,346,1457,785,346,1464,785,346,1470,786,346,1475,787,346,1480,787,346,1485,788,345,1491,789,345,1496,789,344,1501,790,343,1506,791,342,1511,792,341,1516,793,340,1521,794,339,1526,794,337,1531,795,336,1537,796,335,1541,797,333,1546,798,332,1551,798,330,1556,799,328,1561,800,327,1566,800,325,1571,801,324,1576,801,322,1580,802,320,1585,802,319,1589,802,317,1594,802,316,1598,802,315,1602,802,313,1607,801,312,1611,801,310,1615,800,309,1619,800,307,1624,799,305,1628,798,304,1632,797,302,1636,796,300,1640,795,298,1644,793,297,1649,792,295,1652,791,293,1656,789,292,1660,788,290,1664,786,288,1668,784,287,1671,783,285,1675,781,284,1678,779,282,1681,777,281,1685,776,280,1688,774,279,1691,772,278,1693,770,277,1696,768,276,1701,764,275,1705,759,274,1709,753,273,1712,748,272,1715,742,272,1717,736,271,1719,730,271,1721,724,270,1723,718,270,1725,713,269,1727,708,268,1729,703,267,1732,700,266,1733,699,265,1735,697,264,1736,696,263,1738,695,262,1740,694,261,1741,692,259,1743,691,258,1745,690,256,1747,689,255,1748,689,253,1750,688,252,1752,687,250,1754,686,248,1755,686,247,1757,685,245,1758,684,244,1760,684,242,1761,683,241,1763,683,240,1764,682,238,1765,682,237,1766,682,236,1767,681,236,1767,681,235,1768,681,234,1768,680,234,1768,680,234,1768,680,234,1768,680,234,1768,679,235,1768,679,235,1768,679,235,1767,679,236,1767,679,237,1767,679,238,1767,679,238,1766,679,239,1766,679,240,1766,679,242,1765,678,243,1765,678,244,1764,678,245,1764,678,247,1763,678,248,1763,678,250,1762,678,251,1762,678,253,1761,678,254,1761,678,256,1760,678,258,1759,678,259,1758,678,261,1758,678,263,1757,678,265,1756,678,266,1756,678,268,1755,677,270,1754,677,272,1753,677,274,1752,677,275,1751,677,277,1751,677,279,1750,677,280,1749,677,282,1748,677,284,1747,677,285,1746,676,287,1745,676,289,1744,676,290,1743,676,291,1742,676,292,1741,675,294,1740,675,295,1739,675,296,1738,674,297,1737,674,299,1735,674,300,1734,673,301,1733,673,303,1731,672,304,1730,672,305,1728,671,306,1727,671,308,1725,670,309,1724,670,310,1722,669,312,1721,669,313,1719,668,314,1718,667,316,1716,667,317,1715,666,318,1713,665,320,1711,664,321,1710,664,322,1708,663,324,1707,662,325,1705,662,327,1704,661,328,1702,660,329,1701,659,331,1700,658,332,1698,658,333,1697,657,335,1696,656,336,1695,655,337,1694,654,339,1693,654,340,1692,653,341,1691,652,343,1690,651,344,1689,650,345,1688,650,347,1688,649,348,1687,648,349,1687,647,351,1686,646,352,1686,646,353,1686,645,355,1686,644,356,1686,643,357,1686,642,359,1686,641,0,1686,641,1,1686,640,3,1686,639,4,1686,638,5,1687,637,7,1687,635,8,1687,634,10,1687,633,11,1687,632,12,1687,631,14,1688,630,15,1688,629,17,1688,627,18,1688,626,19,1688,625,21,1689,624,22,1689,623,24,1689,621,25,1690,620,26,1690,619,28,1690,618,29,1691,617,31,1691,616,32,1691,614,33,1692,613,35,1692,612,36,1692,611,37,1693,610,39,1693,609,40,1693,608,41,1694,607,43,1694,607,44,1695,606,45,1695,605,46,1695,604,48,1696,603,49,1696,603,50,1697,602,51,1697,602,52,1697,601,53,1698,601,55,1698,601,56,1699,600,57,1699,600,58,1700,600,59,1700,600,60,1701,600,62,1702,600,64,1703,601,66,1704,601,67,1705,602,69,1706,603,71,1708,604,73,1709,605,74,1710,607,76,1712,608,78,1713,609,79,1715,611,81,1716,613,83,1717,615,84,1719,617,85,1720,619,87,1721,621,88,1722,623,89,1723,625,90,1724,627,91,1725,630,92,1726,632,93,1727,634,94,1727,637,95,1728,639,95,1728,642,96,1728,644,96,1728,649,97,1728,654,97,1728,659,97,1728,665,98,1727,671,98,1727,677,98,1727,684,98,1727,690,99,1726,697,99,1726,704,99,1726,710,99,1725,718,99,1725,725,100,1724,732,100,1723,737,100,1722,743,100,1721,749,101,1719,755,101,1716,761,101,1714,768,101,1711,775,101,1708,781,101,1705,788,101,1702,795,102,1698,801,102,1695,808,102,1691,814,102,1688,820,102,1685,826,102,1682,831,103,1679,836,103,1676,840,103,1674,845,104,1672,848,104,1670,851,105,1669,854,105,1668,857,106,1666,860,108,1666,862,109,1665,864,111,1664,866,112,1663,868,114,1663,870,116,1662,872,118,1661,874,121,1661,875,123,1660,876,125,1659,877,127,1658,878,130,1658,879,132,1656,879,134,1655,880,136,1654,880,138,1652,880,140,1651,880,142,1649,879,143,1648,878,145,1646,876,147,1645,874,149,1643,871,151,1642,868,153,1640,865,155,1638,862,157,1637,858,159,1635,854,161,1633,850,163,1631,847,165,1629,843,167,1627,839,168,1624,835,170,1622,831,172,1619,827,173,1616,824,174,1614,820,175,1610,817,176,1607,814,177,1604,812,178,1600,810,178,1595,808,178,1590,806,179,1585,804,179,1580,802,179,1574,800,179,1569,799,180,1563,797,180,1556,796,180,1550,795,180,1544,794,180,1537,792,180,1530,792,181,1523,791,181,1516,790,181,1509,789,181,1501,789,181,1493,788,181,1486,788,181,1478,788,181,1470,788,181,1465,788,181,1459,788,181,1453,788,181,1447,788,181,1440,788,181,1434,788,181,1427,788,180,1421,788,180,1414,788,180,1407,788,180,1400,789,180,1393,789,179,1386,789,179,1379,789,179,1372,789,178,1365,789,178,1358,789,177,1351,789,177,1344,790,177,1337,790,176,1331,790,176,1324,790,175,1318,790,175,1312,791,174,1306,791,173,1300,791,173,1295,791,172,1289,791,171,1285,792,171,1280,792,170,1277,792,169,1273,792,169,1270,793,168,1267,793,167,1264,794,165,1261,794,164,1258,794,163,1255,795,161,1252,796,160,1249,796,158,1247,797,156,1244,797,154,1242,798,152,1239,799,150,1237,800,148,1235,801,146,1233,801,144,1230,802,142,1228,803,140,1226,804,137,1225,805,135,1223,806,133,1221,807,131,1219,809,128,1218,810,126,1216,811,124,1215,812,122,1213,813,120,1212,815,117,1211,816,115,1210,818,113,1209,819,111,1208,820,110,1207,822,108,1206,824,106,1206,825,104,1205,827,103,1204,828,101,1204,830,100,1203,833,98,1203,837,96,1202,840,94,1202,844,92,1201,849,91,1201,853,89,1200,858,88,1200,862,87,1199,867,85,1199,872,84,1199,877,83,1198,882,82,1198,887,81,1198,892,80,1198,896,79,1197,901,78,1197,905,77,1197,910,76,1197,914,74,1197,917,73,1196,921,72,1196,924,70,1196,927,68,1195,930,67,1195,932,65,1195,935,63,1195,938,62,1195,940,60,1194,942,58,1194,944,56,1194,946,54,1194,948,52,1194,950,51,1194,952,49,1193,953,47,1193,955,45,1193,956,43,1193,957,41,1193,958,39,1193,959,37,1193,959,36,1192,960,34,1192,960,32,1192,960,30,1192,960,28,1192,960,26,1191,960,25,1191,960,23,1191,960,21,1191,960,20,1190,960,18,1190,959,17,1190,959,15,1190,959,13,1189,959,12,1189,959,10,1189,958,8,1189,958,6,1189,958,4,1188,958,2,1188,957,0,1188,957,358,1188,957,355,1188,956,353,1188,956,350,1188,956,349,1188,955,347,1188,955,346,1188,954,344,1188,953,343,1189,953,341,1189,952,340,1189,951,338,1189,949,336,1190,948,335,1190,947,333,1190,945,331,1191,944,329,1191,942,328,1191,940,326,1192,939,324,1192,937,322,1192,935,320,1193,933,319,1193,931,317,1194,929,315,1194,927,313,1194,925,311,1195,923,309,1195,921,307,1196,918,305,1196,916,303,1196,914,301,1197,912,299,1197,909,297,1197,907,295,1198,905,293,1198,903,291,1198,901,289,1199,898,287,1199,896,285,1199,894,283,1199,892,282,1200,890,280,1200,888,278,1200,886,276,1200,884,274,1200,882,272,1200,880,270,1200,878,268,1200,877,266,1200,875,265,1200,873,263,1200,871,261,1200,869,259,1199,867,257,1199,865,254,1199,862,252,1199,860,250,1198,858,248,1198,856,246,1198,854,243,1197,851,241,1197,849,239,1197,847,237,1196,844,234,1196,842,232,1195,840,230,1195,837,228,1194,835,225,1194,833,223,1193,831,221,1192,828,219,1192,826,216,1191,824,214,1191,822,212,1190,820,210,1189,818,208,1188,816,206,1187,814,204,1187,812,203,1186,811,201,1185,809,199,1184,807,197,1183,806,196,1182,805,194,1181,803,193,1180,802,192,1179,801,190,1178,800,189,1177,799,188,1176,798,187,1175,797,186,1174,797,186,1172,796,185,1171,796,184,1170,796,184,1168,796,184,1165,796,183,1162,796,183,1158,796,182,1153,795,182,1148,795,182,1143,795,182,1137,795,181,1131,795,181,1125,795,181,1118,795,181,1111,795,181,1103,795,180,1096,795,180,1088,795,180,1080,795,180,1072,794,180,1064,794,180,1056,794,180,1048,794,180,1040,794,179,1032,794,179,1024,794,179,1017,794,179,1009,794,179,1002,794,178,995,794,178,988,794,178,982,794,178,976,794,177,970,794,177,965,794,176,960,794,176,953,794,175,946,794,174,939,794,173,933,795,172,926,795,171,921,795,169,915,796,168,910,797,166,905,797,165,900,798,163,896,799,162,892,800,160,888,801,158,885,802,157,882,803,155,879,804,154,877,806,152,875,807,151,873,808,149,872,810,148,871,812,147,870,814,146,869,817,145,868,820,144,868,823,143,867,828,142,866,832,141,865,837,140,865,842,139,864,848,138,864,854,137,863,860,136,863,866,135,862,872,134,862,879,133,861,886,132,861,893,131,861,899,130,861,906,129,860,913,128,860,920,127,860,927,126,860,933,125,860,940,124,860,945,123,860,950,122,860,956,122,860,961,121,860,967,120,860,972,119,860,978,118,860,984,118,860,990,117,860,996,116,860,1002,115,860,1008,114,860,1014,114,860,1020,113,860,1027,112,860,1033,111,860,1039,110,860,1045,110,860,1051,109,860,1057,108,860,1063,107,860,1069,106,860,1075,105,860,1081,104,860,1087,104,860,1093,103,860,1099,102,860,1104,101,860,1110,100,860,1115,99,860,1120,98,860,1126,97,860,1131,96,860,1137,94,860,1143,93,859,1149,92,859,1155,90,859,1161,88,858,1167,87,858,1173,85,857,1179,84,857,1185,82,856,1191,80,856,1196,79,855,1202,77,855,1207,76,854,1212,74,854,1217,73,853,1222,71,852,1227,70,852,1231,69,851,1235,68,851,1239,67,850,1243,66,850,1246,65,849,1249,65,849,1252,64,848,1254,64,848,1256,64,847,1259,64,847,1261,65,847,1263,65,846,1265,66,846,1266,68,845,1268,69,845,1269,71,845,1270,72,844,1271,74,844,1272,77,844,1273,79,843,1274,81,843,1275,84,842,1276,87,842,1277,89,841,1278,92,841,1279,95,840,1280,98,840,1281,99,839,1281,101,839,1282,103,838,1283,104,838,1283,106,838,1284,108,837,1285,110,836,1285,112,836,1286,115,835,1287,117,835,1287,119,834,1288,121,834,1289,124,833,1290,126,833,1290,128,832,1291,131,831,1292,133,831,1292,135,830,1293,138,830,1294,140,829,1294,142,829,1295,144,828,1296,147,828,1296,149,827,1297,151,827,1297,153,826,1298,155,826,1298,157,825,1298,158,825,1299,160,825,1299,161,825,1299,163,824,1300,164,824,1300,165,824,1300,166,824,1300,167,824,1300,168,824,1300,169,825,1298,170,825,1296,171,826,1293,172,828,1290,173,829,1286,174,831,1281,175,832,1275,176,834,1270,176,836,1263,177,838,1256,178,840,1249,178,842,1242,179,844,1234,179,845,1226,179,847,1218,180,849,1209,180,850,1201,180,851,1193,180,852,1184,180,852,1179,180,853,1174,180,853,1168,180,854,1163,180,854,1157,180,855,1151,180,855,1145,180,855,1139,180,856,1132,180,856,1126,180,856,1119,180,857,1112,180,857,1105,180,857,1098,180,857,1091,180,858,1084,180,858,1077,180,858,1070,180,858,1063,180,859,1056,180,859,1049,180,859,1042,180,859,1035,180,859,1028,180,859,1021,180,859,1015,180,860,1008,180,860,1001,180,860,995,180,860,989,180,860,983,180,860,977,180,860,971,180,860,965,180,860,960,180,860,952,180,860,944,180,859,936,180,858,928,180,857,920,180,856,912,180,855,903,179,853,895,179,852,887,179,850,880,179,847,872,179,845,865,178,842,858,178,840,852,178,837,845,178,833,840,178,830,835,178,826,830,177,822,826,177,818,822,177,814,820,177,810,818,177,805,816,177,800,816,177,796,816,177,791,816,177,785,816,177,780,816,177,774,817,177,768,817,177,761,817,177,755,818,177,748,818,177,741,819,177,734,819,177,727,820,177,720,820,177,712,821,177,705,822,177,698,823,177,690,823,177,683,824,177,676,825,177,669,826,177,662,827,177,655,828,177,649,829,177,642,831,177,636,832,177,631,833,177,625,835,177,620,836,177,614,838,177,608,841,177,603,844,177,597,848,177,593,852,177,588,856,177,583,861,177,579,866,177,575,872,177,571,877,177,567,883,178,563,888,178,559,894,178,556,900,178,552,906,178,548,911,178,544,917,178,541,922,178,537,927,179,533,932,179,528,936,179,524,940,179,520,944,179,515,947,179,511,951,179,506,955,180,502,958,180,497,962,180,493,965,180,488,969,180,483,972,180,479,976,180,474,979,181,470,982,181,465,985,181,461,987,181,456,990,181,452,992,182,448,994,182,443,996,182,439,997,182,435,998,183,431,999,183,428,1000,184,424,1000,184,422,1000,184,421,1000,185,419,1000,185,418,1000,185,417,1000,186,415,999,186,414,999,187,412,999,188,411,999,189,410,999,189,409,998,190,407,998,191,406,998,192,405,997,193,404,997,194,403,996,196,402,996,197,400,996,198,399,995,199,398,995,201,397,994,202,396,994,203,395,993,205,394,993,206,393,992,208,392,992,209,391,991,211,390,990,212,389,990,214,387,989,215,386,989,217,385,988,218,384,987,220,383,987,222,382,986,223,381,986,225,380,985,227,379,984,228,377,984,230,376,983,232,375,982,233,374,982,235,373,981,236,371,981,238,370,980,240,369,979,241,367,979,243,366,978,244,364,978,246,363,977,247,362,977,249,360,976,250,358,975,252,356,975,253,354,974,255,352,974,257,350,973,259,347,972,260,345,972,262,342,971,264,340,970,266,337,970,268,334,969,270,332,969,271,329,968,273,326,967,275,323,967,277,320,966,279,318,965,281,315,965,283,312,964,285,309,963,287,306,963,289,303,962,291,301,961,293,298,961,295,295,960,297,293,959,299,290,959,300,288,958,302,285,957,304,283,956,306,281,956,308,279,955,310,277,954,311,275,953,313,273,953,315,271,952,317,270,951,318,269,950,320,267,949,321,266,948,323,266,948,324,265,947,326,264,946,327,264,945,329,264,944,330,264,942,333,264,940,335,265,938,338,265,936,341,266,933,343,266,931,346,267,929,348,268,926,350,269,924,352,270,921,354,272,919,356,273,916,358,275,914,0,276,911,1,278,909,2,280,906,3,282,903,4,285,900,5,287,898,6,289,895,6,292,892,6,294,890,6,296,889,6,299,887,6,302,886,6,305,884,5,310,882,5,314,881,5,319,879,5,324,877,4,330,875,4,336,873,3,342,872,3,348,870,3,355,868,2,362,866,1,369,864,1,376,862,0,383,860,0,391,858,359,398,856,358,406,855,358,413,853,357,421,851,356,428,849,355,436,847,354,443,845,354,450,844,353,457,842,352,464,840,351,471,839,350,478,837,349,484,835,348,490,834,347,496,832,346,502,831,345,507,829,344,512,828,343,516,827,342,520,825,341,524,824,340,528,823,339,532,821,337,536,820,336,539,819,334,543,818,333,546,817,331,550,816,329,553,816,327,556,815,326,559,814,324,562,814,322,564,813,320,567,813,318,569,812,316,572,812,314,574,811,312,576,811,310,578,810,308,580,810,306,581,809,304,583,809,302,584,808,300,586,807,298,587,807,296,588,806,294,589,805,293,590,804,291,590,803,289,591,802,288,591,800,286,592,799,285,592,798,283,592,796,282,592,793,280,592,790,279,592,785,277,592,781,276,592,775,275,592,769,274,592,763,273,591,757,272,591,750,272,591,743,271,591,736,270,591,729,269,590,722,269,590,715,268,590,708,267,590,702,267,590,696,266,589,690,265,589,685,264,589,680,263,589,676,262,588,673,261,588,670,260,588,668,259,587,665,257,587,663,255,587,662,254,587,660,252,586,658,250,586,657,249,586,656,247,586,654,245,585,653,243,585,652,241,585,651,239,584,651,237,584,650,236,584,649,234,583,648,232,583,647,230,582,647,228,581,646,226,581,645,224,580,644,222,579,643,221,578,643,219,576,642,218,574,642,217,571,641,215,568,641,214,565,640,213,561,640,211,557,639,210,552,639,208,547,639,207,542,638,205,537,638,204,532,637,202,526,637,201,520,637,200,515,636,198,509,636,197,503,636,195,497,635,194,490,635,193,484,635,191,478,634,190,472,634,189,466,634,187,461,634,186,455,633,185,450,633,184,444,633,183,439,633,182,435,632,181,430,632,180,423,632,179,417,631,177,410,631,176,403,631,175,396,630,174,389,630,173,382,630,172,376,630,171,369,629,171,362,629,170,356,629,169,349,629,169,343,629,168,337,628,168,331,628,167,325,628,167,320,628,167,315,628,166,309,628,166,305,628,166,300,628,166,290,628,166,282,628,166,275,628,166,268,629,167,263,629,167,258,629,168,253,629,168,248,630,169,244,630,170,242,630,170,240,630,171,239,630,172,237,631,173,235,631,174,234,631,175,232,631,176,230,631,178,229,632,179,228,632,181,226,632,182,225,632,184,224,632,186,223,633,188,222,633,190,221,633,191,220,633,193,220,633,195,219,634,197,219,634,199,218,634,200,218,634,202,218,634,203,218,634,204,218,634,205,218,634,207,217,634,208,217,634,209,217,634,210,217,635,212,217,635,213,217,635,214,217,635,216,217,635,217,217,635,218,217,635,220,217,635,221,216,635,222,216,635,224,216,635,225,216,635,226,216,635,228,216,635,229,216,635,230,216,635,232,216,635,233,216,635,234,216,635,235,216,635,236,216,636,238,216,636,239,216,636,240,216,636,241,216,636,242,216,636,244,216,636,245,217,637,247,217,637,248,218,637,250,219,637,251,220,637,253,222,638,255,223,638,256,225,638,257,227,638,259,229,639,260,231,639,261,234,639,263,236,640,264,239,640,265,242,640,266,245,641,266,249,641,267,252,642,268,256,642,268,260,642,268,265,643,269,270,644,269,276,644,269,282,645,269,289,646,269,296,647,270,304,648,270,311,649,270,319,649,270,327,650,270,335,651,270,343,652,270,350,653,270,358,653,270,365,654,271,372,655,271,379,655,271,385,655,271,391,656,271,396,656,272,400,656,272,407,656,273,412,656,274,416,655,276,419,654,278,421,654,280,423,652,282,425,651,284,428,650,286,432,648,287,437,646,288,444,644,288,447,643,288,450,642,288,453,640,288,457,637,288,461,634,288,465,631,288,470,627,288,474,623,288,479,619,288,484,614,288,489,610,287,494,604,287,499,599,287,504,593,287,509,588,287,514,582,287,519,576,287,524,569,287,529,563,287,534,557,287,538,550,287,543,544,287,547,538,286,551,531,286,555,525,286,559,519,286,562,513,286,566,507,286,568,501,286,571,495,286,573,490,286,575,485,286,576,480,286,577,473,286,579,466,286,580,460,286,581,453,286,582,446,286,583,439,286,584,433,286,584,426,286,585,419,287,586,413,287,586,406,287,587,400,287,587,393,287,588,387,287,588,380,288,589,374,288,589,367,288,590,361,288,591,355,289,591,348,289,592,342,289,593,336,290,594,330,290,595,326,290,595,322,291,596,318,291,597,313,292,597,309,293,598,304,294,598,300,296,599,295,297,600,291,299,600,286,300,601,281,302,601,276,304,602,272,305,603,267,307,603,262,309,604,258,311,605,253,313,605,249,316,606,245,318,607,240,320,608,236,322,608,232,324,609,229,326,610,225,328,611,222,330,612,218,332,613,215,334,614,213,335,615,210,337,616,208,339,617,206,340,619,204,342,620,203,343,621,201,344,623,201,345,624,200,346,627,199,347,630,199,348,633,198,349,637,198,350,642,197,351,646,197,351,650,197,352,655,196,352,660,196,352,664,196,353,669,195,353,673,195,354,678,195,354,682,195,354,686,194,355,689,194,355,692,194,356,695,194,357,697,194,358,699,194,359,700,194,0,700,194,1,701,194,2,701,194,3,702,194,4,702,195,5,702,195,6,703,195,7,703,196,9,704,196,10,704,196,11,704,197,13,704,197,14,705,198,16,705,199,17,705,199,19,706,200,20,706,200,22,706,201,24,706,202,25,706,203,27,707,203,28,707,204,30,707,205,31,707,206,33,707,207,34,707,207,36,708,208,37,708,209,39,708,210,40,708,211,41,708,212,43,708,213,44,708,213,45,708,214,46,708,215,47,708,216,48,708,219,51,708,223,54,708,226,56,708,230,58,708,234,60,708,238,61,708,242,63,708,246,63,708,251,64,708,256,64,708,262,64,708,270,64,709,279,64,709,288,64,709,296,64,709,304,64,710,310,64,710,314,64,710,316,64,710,316,64,710,316,65,710,315,66,710,315,67,710,314,69,710,313,71,709,313,73,709,311,75,709,310,78,709,309,80,709,307,83,708,306,85,708,304,88,708,303,89,708,301,91,707,299,92,707,297,94,707,295,95,707,292,97,706,289,98,706,285,100,706,282,102,705,278,103,705,274,105,705,270,107,704,267,108,704,263,110,704,258,112,703,254,114,703,251,115,702,247,117,702,243,119,702,239,121,701,236,123,701,232,125,701,229,126,700,227,128,700,224,130,700,222,132,699,220,134,699,217,136,699,216,138,699,214,140,698,212,142,698,210,145,698,208,147,698,207,150,698,205,152,697,204,154,697,202,157,697,201,159,697,199,161,697,198,164,696,197,166,696,195,168,696,194,170,695,193,171,695,191,173,695,190,174,694,189,175,694,188,176,693,187,177,693,185,178,692,184,178,691,182,178,688,180,178,685,179,179,680,177,179,675,175,179,669,173,179,663,172,179,655,170,179,648,168,179,640,167,180,632,165,180,624,164,180,616,162,180,607,161,180,599,160,180,591,159,180,584,159,180,577,158,180,570,158,180,566,158,180,561,158,180,557,158,180,553,157,180,549,157,180,545,157,180,541,157,180,536,157,180,532,157,180,528,157,180,524,157,180,520,157,180,516,157,180,512,156,180,508,156,180,503,156,180,499,156,180,495,156,180,491,156,180,486,156,180,482,156,180,478,156,180,473,156,180,469,156,180,464,156,180,459,156,180,455,156,180,450,156,180,446,156,180,442,156,180,438,156,180,433,156,180,429,156,180,424,156,180,420,156,180,415,156,180,410,156,180,405,156,180,401,156,180,396,156,180,391,156,180,386,156,180,381,156,180,376,156,180,371,156,180,366,156,180,362,156,180,357,156,180,352,156,180,348,156,180,343,156,180,338,156,180,334,156,180,330,156,180,326,156,180,321,156,180,318,156,180,314,156,180,310,156,180,307,156,180,303,156,180,300,156,180,293,156,180,287,156,180,282,156,180,277,156,180,272,156,180,268,156,181,264,156,181,261,156,181,258,156,181,255,156,182,252,156,182,249,156,183,246,156,183,243,156,183,240,156,184,239,156,184,238,156,185,237,156,185,236,156,185,235,156,186,234,156,187,233,156,187,232,156,188,231,157,189,231,157,190,230,157,191,229,157,192,228,157,193,227,157,194,227,157,195,226,157,197,225,158,198,225,158,199,224,158,201,223,158,202,222,158,204,222,159,205,221,159,206,221,159,208,220,159,210,219,159,211,219,160,213,218,160,214,217,160,216,217,160,217,216,160,219,215,160,221,215,161,222,214,161,224,213,161,225,213,161,227,212,161,229,211,161,230,210,162,232,210,162,233,209,162,235,208,162,236,207,162,237,207,162,238,206,162,239,205,162,241,205,162,242,204,163,243,204,163,244,203,163,245,202,163,247,202,163,248,201,163,249,200,163,250,200,163,252,199,163,253,199,163,254,198,164,256,197,164,257,197,164,258,196,164,259,195,164,261,195,164,262,194,164,263,194,164,265,193,164,266,192,164,267,192,165,269,191,165,270,190,165,271,190,165,273,189,165,274,188,165,275,188,165,277,187,165,278,186,165,279,186,165,281,185,165,282,184,165,283,184,165,285,183,166,286,182,166,287,182,166,289,181,166,290,180,166,291,179,166,292,179,166,294,178,166,295,177,166,296,177,166,297,176,166,298,175,166,299,174,166,301,174,166,302,173,166,303,172,166,304,171,166,305,170,166,307,169,166,309,168,166,310,166,166,312,165,166,313,164,166,315,163,166,316,161,166,318,160,166,320,159,165,321,157,165,323,156,165,324,155,165,326,153,165,327,152,165,329,151,165,330,149,165,332,148,165,333,147,164,335,145,164,336,144,164,338,143,164,339,141,164,340,140,164,342,139,164,343,138,163,344,136,163,345,135,163,346,134,163,347,133,163,348,132,163,349,131,163,350,130,163,351,129,162,352,128,162,352,127,162,353,126,162,353,125,162,354,124,162,354,117,161,357,112,161,358,109,160,0,108,160,0],
+S=[[0,"현관문"],[74,"현관"],[142,"팬트리"],[183,"복도"],[247,"공용욕실"],[311,"침실2"],[376,"침실2 드레스룸"],[595,"침실2"],[750,"침실1"],[871,"복도"],[928,"주방·식당"],[1165,"거실"],[1429,"안방"],[1520,"안방발코니"],[1621,"안방"],[1747,"파우더룸"],[1802,"부부욕실"],[1837,"파우더룸"],[1875,"드레스룸"]];
+// N: 장면 수, FPS: 영상 속도, PARTS: [파일, 장면 수, 파일 크기], P: 장면마다 [x, y, 방향], S: [시작 장면, 공간 이름]
+const $=i=>document.getElementById('wc_'+i),app=$('app'),stage=$('stage'),pos=$('pos'),rooms=$('rooms'),map=$('map'),cap=$('cap');
+let at=0,goal=0,auto=0,raf=0,last=0,room=-1,shown=-1,loaded=0;
+pos.max=N-1;
+// 내 파일은 한 번 내려받아 메모리에 두고 쓴다 (영상은 blob 주소로만 재생할 수 있음)
+const blob=(f,onp)=>fetch(f).then(async r=>{if(!r.ok)throw r.status;const len=+r.headers.get('content-length')||0;if(!r.body||!onp)return r.blob();
+ const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp(got,len)}return new Blob(ch,{type:r.headers.get('content-type')||''})});
+for(const[id,f]of[['first','walk-102B/first.webp'],['plan','plans/102B.png']])blob(f).then(b=>{$(id).src=URL.createObjectURL(b)}).catch(()=>{});
+// 영상 조각: 모든 장면이 독립 화면(키프레임)이라 앞뒤 어느 쪽으로 옮겨도 바로 그려진다
+
+let start=0,live=null,visible=null,current=-1,dir=1;
+const parts=PARTS.map(([file,n,size],k)=>{let p={file,n,size,k,start};start+=n;return p});
+function discard(p){
+ p.controller?.abort();p.controller=null;
+ if(p.v){p.v.removeAttribute('src');p.v.load();p.v.remove();p.v=null}
+ if(p.url)URL.revokeObjectURL(p.url);
+ p.url=null;p.ready=p.busy=false;p.want=-1;
+}
+function status(){
+ const p=parts[current];cap.dataset.load=!p||p.ready?'':p.error?' · 다시 불러오는 중':' · 불러오는 중';label()
+}
+async function prepare(p){
+ if(!p||p.v||p.controller||p.retry)return;
+ const c=p.controller=new AbortController();
+ const error=()=>{if(p.controller!==c)return;discard(p);p.error=true;status();
+ p.retry=setTimeout(()=>{p.retry=null;if(p.k===current)prepare(p)},1800)};
+ try{
+ let b=p.cache;if(!b){const r=await fetch('walk-102B/'+p.file,{signal:c.signal,priority:p.k===current||p.k===current+dir?'high':'low'});
+ if(!r.ok)throw Error();b=await r.blob();
+ if(p.controller!==c)return;
+ if(b.size!==p.size)throw Error();p.cache=b;}
+ const v=p.v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true;
+ stage.appendChild(v);p.want=-1;
+ v.onerror=()=>{if(p.v===v){p.cache=null;error()}};
+ v.onseeked=()=>{if(p.v!==v)return;p.busy=false;if(p===live&&(auto||at!==goal))kick();if(p.want>=0){let w=p.want;p.want=-1;seek(p,w)}else if(p===live)reveal()};
+ v.onloadeddata=()=>{if(p.v!==v)return;p.ready=true;p.error=false;
+ if(p.k===current){shown=-1;status();draw();kick()}
+ if(Math.abs(current-p.k)<=2)warm()};
+ v.src=p.url=URL.createObjectURL(b);v.load();
+ }catch(e){if(e.name!=='AbortError')error()}
+}
+function warm(){
+ // Keep the next clip ahead of the finger; limit competing network reads.
+ let free=3-parts.filter(q=>q.controller&&!q.v).length;
+ for(const d of [dir,-dir,dir*2,dir*3,-dir*2]){
+  const q=parts[current+d];
+  if(!q||q.controller||q.v||q.retry)continue;
+  if(!q.cache){
+   if(free<=0)continue;
+   free--;
+  }
+  prepare(q)
+ }
+}
+function switchPart(p){
+ if(p.k===current)return;
+ dir=Math.abs(p.k-current)>1?1:p.k>=current?1:-1;current=p.k;live=p;
+ for(let q of parts)if(q!==visible&&Math.abs(q.k-current)>3&&(q.v||q.controller))discard(q);
+ prepare(p);status();warm()
+}
+function seek(p,local){
+ if(p.busy){p.want=local;return}
+ const time=(local+.5)/FPS;
+ if(Math.abs(p.v.currentTime-time)<.001){reveal();return}
+ p.busy=true;p.v.currentTime=time
+}
+const quick=document.createElement('video');
+quick.id='wc_quick';quick.muted=true;quick.playsInline=true;quick.preload='auto';
+stage.appendChild(quick);
+let requested=-1;
+function showStop(){
+ if(requested<0||quick.seeking||quick.readyState<2||Math.abs(quick.currentTime-(requested+.5)/FPS)>.005)return;
+ const frame=stops[requested][0];
+ if(Math.round(at)!==frame||Math.round(goal)!==frame||visible===live&&shown===frame&&!live.busy)return;
+ visible?.v?.classList.remove('on');quick.classList.add('on');
+ $('first').style.display='none';label()
+}
+function seekStop(){
+ if(requested<0||!quick.readyState)return;
+ const time=(requested+.5)/FPS;
+ if(Math.abs(quick.currentTime-time)>.005)quick.currentTime=time;
+ else showStop()
+}
+quick.onseeked=showStop;quick.onloadeddata=seekStop;
+fetch('walk-102B/rooms.mp4',{priority:'high'}).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{quick.src=URL.createObjectURL(b);quick.load()}).catch(()=>{requested=-1});
+function reveal(){
+ if(!live||live.busy||!live.ready||shown<live.start||shown>=live.start+live.n)return;
+ if(quick.classList.contains('on')||visible!==live){
+ quick.classList.remove('on');visible?.v?.classList.remove('on');live.v.classList.add('on');visible=live;label()
+ }
+ $('first').style.display='none'
+}
+function label(){const i=Math.round(at);const ld=quick.classList.contains('on')&&stops[requested]?.[0]===i?'':cap.dataset.load||'';cap.textContent=i<=0?ld.replace(' · ',''):roomName(i)+ld;cap.style.display=cap.textContent?'':'none'}
+const stops=S.filter(([frame,name])=>name!=='복도'&&![595,1621,1837].includes(frame));
+const roomName=i=>{let r=S[0][1];for(const s of S)if(s[0]<=i)r=s[1];return r};
+function draw(){
+ const i=Math.max(0,Math.min(N-1,Math.round(at))),f=Math.min(i,N-1);
+ const p=parts.find(q=>f<q.start+q.n)||parts[parts.length-1];if(p!==live)shown=-1;switchPart(p);if(p.ready&&f!==shown){shown=f;seek(p,f-p.start)}
+ $('me').setAttribute('transform',`translate(${P[f*3]} ${Math.max(40,P[f*3+1])}) rotate(${P[f*3+2]})`);
+ pos.value=i;label();$('prev').disabled=i<=0;$('next').disabled=i>=N-1;
+ const r=stops.findIndex(([,name])=>name===roomName(i));
+ if(r!==room){room=r;[...rooms.children].forEach((b,j)=>{b.setAttribute('aria-current',j===r);if(j===r)rooms.scrollTo({left:b.offsetLeft-rooms.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}
+}
+const lim=v=>Math.max(0,Math.min(N-1,v));
+function tick(t){raf=0;const dt=Math.min(50,t-last||16);last=t;
+ if(auto&&live?.ready){goal=lim(goal+dt*FPS/1000);if(goal>=N-1)setAuto(0)}
+
+ // Wait for the current picture before advancing across clip boundaries.
+ if(!live?.ready||live.busy)return;
+ const delta=goal-at;
+ if(delta||auto){
+  const step=Math.min(3,Math.max(1,dt*.145));
+  at+=Math.sign(delta)*Math.min(step,Math.abs(delta));
+ }
+ draw();if(auto||at!==goal)kick()}
+const RAF=location.hash==='#timer'?f=>setTimeout(()=>f(performance.now()),16):f=>requestAnimationFrame(f);
+function kick(){if(!raf)raf=RAF(tick)}
+function go(v,jump){goal=lim(v);if(jump){at=goal;draw()}if(!raf)last=performance.now();kick()}
+function setAuto(v){auto=v;$('play').setAttribute('aria-pressed',!!v);$('play').textContent=v?'멈춤':'자동 보기';if(v){if(goal>=N-1)go(0,1);go(goal)}}
+rooms.innerHTML=stops.map(s=>`<button type="button">${s[1]}</button>`).join('');
+[...rooms.children].forEach((b,j)=>b.onclick=()=>{setAuto(0);requested=j;go(stops[j][0],1);seekStop()});
+$('play').onclick=()=>{unlock();setAuto(!auto)};
+const STEP=FPS*2;
+$('prev').onclick=()=>{setAuto(0);go(goal-STEP)};$('next').onclick=()=>{setAuto(0);go(goal+STEP)};
+pos.oninput=()=>{setAuto(0);go(+pos.value,1)};
+// 일부 태블릿은 한 번 재생을 눌러야 멈춘 영상의 화면을 바꿔 그린다: 첫 터치 때 한 번만 재생했다 멈춘다
+let unlocked=0;function unlock(){if(unlocked)return;unlocked=1;for(const p of parts){if(!p.ready||p!==visible)continue;const v=p.v,r=v.play();if(r&&r.then)r.then(()=>v.pause()).catch(()=>{})}}
+// 화면 아무 곳이나 좌우로 밀면 움직인다. 화면 너비만큼 밀면 약 6초 분량
+let g=null;const perPx=()=>FPS*6/Math.max(320,stage.clientWidth);
+stage.onpointerdown=e=>{
+ if(g||!e.isPrimary||e.button)return;
+ unlock();setAuto(0);goal=at;
+ g={id:e.pointerId,mouse:e.pointerType==='mouse',touch:e.pointerType==='touch',x:e.clientX,y:e.clientY,s:at,on:false};
+ try{stage.setPointerCapture(e.pointerId)}catch{}
+};
+stage.onpointermove=e=>{
+ if(!g||g.id!==e.pointerId)return;
+ const dx=e.clientX-g.x;
+ if(!g.on){
+  if(Math.hypot(dx,e.clientY-g.y)<6)return;g.axisY=Math.abs(dx)<Math.abs(e.clientY-g.y);
+  g.on=true;stage.classList.add('drag')
+ }
+ const target=g.s+(g.mouse?1:-1)*(g.axisY?e.clientY-g.y:g.touch?-dx:dx)*perPx()*(g.touch?1.35:1);
+ // Limit outstanding motion to a short glide, even on a slow connection.
+ const next=lim(target);
+ const buffered=at+Math.max(-12,Math.min(12,next-at));
+ g.s+=buffered-next;
+ go(buffered);
+ if(target<0||target>N-1){g.s=goal;g.x=e.clientX;g.y=e.clientY}
+};
+function end(e){
+ if(!g||g.id!==e.pointerId)return;
+ if(e.type!=='pointerup')goal=at;g=null;stage.classList.remove('drag');kick()
+}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=end;
+stage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();setAuto(0);go(goal+(Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX)*(e.deltaMode?30:1)*.12)},{passive:false});
+addEventListener('keydown',e=>{if(app.hidden||e.target===pos)return;const k={ArrowRight:FPS/2,ArrowLeft:-FPS/2,PageDown:FPS*4,PageUp:-FPS*4}[e.key];if(k){e.preventDefault();setAuto(0);go(goal+k)}else if(e.key==='Escape'&&app.classList.contains('full'))full(0)});
+function full(v){app.classList.toggle('full',!!v);$('full').setAttribute('aria-pressed',!!v);$('full').textContent=v?'전체화면 닫기':'전체화면';place();
+ try{if(v)document.documentElement.requestFullscreen?.()?.catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()}catch{}}
+$('full').onclick=()=>full(!app.classList.contains('full'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&app.classList.contains('full'))full(0)});
+const phone=matchMedia('(orientation:portrait) and (max-width:700px)');
+function place(){requestAnimationFrame(()=>{const b=rooms.children[room];if(b)rooms.scrollLeft=b.offsetLeft+(b.offsetWidth-rooms.clientWidth)/2});const t=phone.matches&&!app.classList.contains('full')?$('slot'):stage;if(map.parentNode!==t)t===stage?stage.insertBefore(map,cap):t.append(map);kick()}
+phone.addEventListener('change',place);
+place();status();draw();
+let hoarding=true;
+async function hoard(){
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ for(;;){
+  if(!hoarding){await wait(600);continue}
+  const order=parts.filter(p=>!p.cache).sort((a,b)=>Math.abs(a.k-current)-Math.abs(b.k-current)+(a.k<current?.5:0)-(b.k<current?.5:0));
+  const p=order.find(q=>!q.controller);
+  if(!order.length)return;
+  if(!p||parts.some(q=>q.controller&&!q.v)){await wait(250);continue}
+  try{const r=await fetch('walk-102B/'+p.file,{priority:'low'});if(r.ok){const b=await r.blob();if(b.size===p.size&&!p.cache)p.cache=b}}catch{}
+  await wait(p.cache?30:1500);
+ }
+}
+setTimeout(hoard,1200);
+walks['102B']={stop:()=>setAuto(0),shown:()=>{place();kick()},hoard:v=>{hoarding=v}};
+}
+};
+// 가상공간 열고 닫기: 다른 문서로 옮겨 가지 않고 같은 문서 안에서 바꾼다
+let walkOpen=null,walkTimer=0;
+function loadWalk(t){
+  if(!walks[t])walkStart[t]();
+  for(const k in walks)walks[k].hoard(k===t);   // 보고 있는 타입의 영상만 미리 받는다
+}
+function openWalk(t){
+  if(document.fullscreenElement)try{document.exitFullscreen()}catch{}
+  document.getElementById('detail').classList.remove('wide');
+  document.documentElement.classList.add('walk');
+  document.getElementById(walkPre[t]+'app').hidden=false;walkOpen=t;
+  loadWalk(t);walks[t].shown();
+  scrollTo(0,0);document.getElementById(walkPre[t]+'stage').focus({preventScroll:true});
+}
+function closeWalk(go){
+  const t=walkOpen;if(!t)return;walkOpen=null;
+  walks[t].stop();
+  const app=document.getElementById(walkPre[t]+'app');
+  if(app.classList.contains('full'))document.getElementById(walkPre[t]+'full').click();
+  app.hidden=true;document.documentElement.classList.remove('walk');
+  if(go==='list'){window.listView=true;render(true)}
+  else if(go){window.listView=false;if(!selectedType)render();(go==='model'?modelButton:planButton).click()}
+}
+for(const a of document.querySelectorAll('[data-go]'))a.onclick=e=>{e.preventDefault();closeWalk(a.dataset.go)};
+// 타입 화면(설계도면)이 뜬 뒤 한가할 때 그 타입의 가상공간 첫 장면과 영상 조각을 미리 받아 둔다
+window.onTypeShown=t=>{clearTimeout(walkTimer);walkTimer=setTimeout(()=>loadWalk(t),location.hash==='#timer'?0:900)};
+addEventListener('hashchange',()=>{const t=hashType();if(!t)return;closeWalk();window.curType=t;window.listView=false;render(true)});
+</script></body>
+</html>
+
+
+
+
+
+
+
