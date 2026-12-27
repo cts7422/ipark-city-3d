@@ -1441,8 +1441,10 @@ float s=max(dot(v,normalize(sun)),0.);c+=vec3(1.,.92,.75)*(pow(s,700.)*1.6+pow(s
 export const PF = { t: {}, frames: [] }; const mk = n => { PF.t[n] = Math.round(performance.now()); try { performance.mark('ipark:' + n) } catch { } }; if (typeof window !== 'undefined') window.__perf = PF
 export async function build(scene, load, step, late) {
   mk('build 시작')
+  let GB = null; if (!location.search.includes('bake=1')) fetch('ground.bin?c=186fc3b4').then(r => r.ok ? r.arrayBuffer() : null).then(b => { GB = b }).catch(() => { })
   mats()
-  const [mid, far, p4, p3, p5, p6, p1, p2, ds, p1k, nmap, emap, emap2, smap, lkp, hnp, gb] = await Promise.all(['mid.webp', 'far.webp', 'p4.webp', 'p3.webp', 'p5.webp', 'p6.webp', 'p1.webp', 'p2.webp', 'ds.webp', 'p1k.webp', 'nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)).concat(location.search.includes('bake=1') ? null : fetch('ground.bin?c=50335598').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)))
+  const [mid, far, p4, p3, p5, p6, p1, p2, ds, p1k, nmap, emap, emap2, smap, lkp, hnp] = await Promise.all(['mid.webp', 'far.webp', 'p4.webp', 'p3.webp', 'p5.webp', 'p6.webp', 'p1.webp', 'p2.webp', 'ds.webp', 'p1k.webp', 'nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)))
+  const gb = GB // 땅 높이 파일은 그림이 다 왔을 때 이미 와 있으면 쓰고, 아직이면 기다리지 않고 계산한다
   mk('파일 다 받음'); const G = {}; const next = async t => { step(t); await new Promise(r => setTimeout(r)) }
   await next('땅과 도로'); if (gb) { const n = new Uint32Array(gb, 0, 1)[0]; GM = { n, h: new Float64Array(gb, 8, n), x: new Float32Array(gb, 8 + n * 8, n), z: new Float32Array(gb, 8 + n * 12, n) }; gi = 0 } else if (location.search.includes('bake=1')) GREC = []
   scene.add(terrain({ mid, far, p4, p3, p5, p6, p1, p2 })); GM = null
