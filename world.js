@@ -104,7 +104,10 @@ function lamps() {
 }
 
 /* ---------- 외벽 그림 ---------- */
-function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d', w * h > 3e6 ? { willReadFrequently: true } : undefined), w, h); return c } // 큰 지도 그림은 픽셀을 읽어 색을 바꾸므로(calm) 읽기가 빠른 방식으로
+const NOPAINT = new Set(['fill', 'stroke', 'fillRect', 'strokeRect', 'drawImage', 'fillText', 'strokeText', 'clearRect'])
+// 구운 그림(calm0~3.webp)을 얹을 그림판이면, calm() 앞의 칠하기는 어차피 덮이므로 건너뛴다(선 모양·색 같은 상태와 난수 순서는 그대로 흘러가게 두고 칠하는 호출만 뺌)
+function skipPaint(x) { let on = false; const p = new Proxy(x, { get(t, k) { if (k === '__real') { on = true; return t } const v = t[k]; return typeof v === 'function' ? (!on && NOPAINT.has(k) ? () => { } : v.bind(t)) : v }, set(t, k, v) { t[k] = v; return true } }); return p }
+function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const bk = CB && CB[ci], x = c.getContext('2d', w * h > 3e6 ? { willReadFrequently: true } : undefined); draw(bk && bk.width === w && bk.height === h ? skipPaint(x) : x, w, h); return c } // 큰 지도 그림은 픽셀을 읽어 색을 바꾸므로(calm) 읽기가 빠른 방식으로
 function tex(c, srgb = true, rep = true) { const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t }
 // 한 칸 = 세대 하나 너비 x 4개 층. kind: g 큰 창, s 작은 창, w 흰 벽, b 갈색 벽, d 짙은 벽
 function facade(cells, frame = '#ecece8', dark = '#46484d') {
@@ -625,7 +628,13 @@ function terrain(T_) {
 }
 const CR = pts => new T.CatmullRomCurve3(pts.map(p => V(p[0], p[2] ?? 0, p[1])))
 // 공식 전체 조감도처럼 주변 땅을 차분한 짙은 녹색 한 가지로: 밝은 땅·논·밭은 녹색, 길은 회색, 공원은 조금 밝은 녹색, 물은 그대로
+let CB = null, ci = 0, CREC = null // 로딩 줄이기: 색을 바꾼 결과 그림을 미리 구워 둔 것(calm0~3.webp, 무손실)이 있으면 계산하지 않고 그대로 얹는다. 주변 지도 그림(nmap·emap·emap2·smap)이나 이 함수, 그 앞의 그리기를 고치면 ?bake=1 로 다시 구울 것
 function calm(c) {
+  const w = c.canvas.width, h = c.canvas.height, bk = CB && CB[ci++]
+  if (bk && bk.width === w && bk.height === h) { c = c.__real || c; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'copy'; c.drawImage(bk, 0, 0); c.restore(); return }
+  calm0(c); if (CREC) CREC.push(c.canvas.toDataURL('image/png'))
+}
+function calm0(c) {
   const w = c.canvas.width, h = c.canvas.height, im = c.getImageData(0, 0, w, h), d = im.data
   // 로딩 줄이기: 지도 그림은 같은 색이 길게 이어지므로, 바로 앞 픽셀과 색이 같으면 색 고르기를 다시 하지 않는다(결과는 전과 같다)
   const u = new Uint32Array(d.buffer, d.byteOffset, d.length >> 2); let last = -1, keep = true, R = 0, G = 0, B = 0
@@ -1447,21 +1456,21 @@ export async function build(scene, load, step, late) {
   // 첫 접속 줄이기: 그림을 다 받을 때까지 기다리지 않고, 받는 동안 땅·아파트·도로를 먼저 세운다. 그림은 오는 대로 끼워지고, 다 온 뒤에 첫 장면 그림을 걷는다.
   // 픽셀을 읽어 쓰는 작은 그림(far, 지도 4장, 호수, 하나로)은 먼저 청하고 필요한 자리에서만 기다린다
   const sw = typeof navigator !== 'undefined' && navigator.serviceWorker && navigator.serviceWorker.controller, bake = location.search.includes('bake=1')
-  const gbP = sw && !bake ? fetch('ground.bin?c=16d37db6').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null) : null // 땅 높이 파일: 기기에 저장돼 있을 때(두 번째 접속부터)만 쓴다
+  const gbP = !bake ? fetch('ground.bin?c=cbee2c62').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null) : null // 땅 높이 파일: 첫 접속에도 미리 받아 두고(index.html preload), 땅을 세울 때 와 있으면 쓴다
+  const calmP = bake ? null : Promise.all([0, 1, 2, 3].map(i => load('calm' + i + '.webp').then(t => t.image))).catch(() => null)
   const farP = load.lazy('far.webp'), restP = Promise.all(['nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)))
   const [p4, mid, p3, p5, p6, p1, p2, p1k] = [['p4.webp'], ['mid.webp', 'mid_t.webp'], ['p3.webp', 'p3_t.webp'], ['p5.webp', 'p5_t.webp'], ['p6.webp', 'p6_t.webp'], ['p1.webp', 'p1_t.webp'], ['p2.webp', 'p2_t.webp'], ['p1k.webp']].map(([n, s]) => load.lazy(n, s)) // 메인인 4단지 그림만 처음부터 선명하게, 나머지는 작은 그림 먼저
-  const far = farP, gb = gbP ? await Promise.race([gbP, new Promise(r => setTimeout(r, 300))]) : null
+  const far = farP, gb = gbP ? await Promise.race([gbP, new Promise(r => setTimeout(r, sw ? 300 : 150))]) : null
   mk('먼저 필요한 파일 받음'); const G = {}; const next = async t => { step(t); await new Promise(r => setTimeout(r)) }
-  await next('땅과 도로'); if (gb) { const n = new Uint32Array(gb, 0, 1)[0]; GM = { n, h: new Float64Array(gb, 8, n), x: new Float32Array(gb, 8 + n * 8, n), z: new Float32Array(gb, 8 + n * 12, n) }; gi = 0 } else if (location.search.includes('bake=1')) GREC = []
-  scene.add(terrain({ mid, far, p4, p3, p5, p6, p1, p2 })); GM = null
+  await next('땅과 도로'); if (gb) { const n = new Uint32Array(gb, 0, 1)[0]; GM = { n, h: new Float64Array(gb, 8, n), x: new Float32Array(gb, 8 + n * 8, n), z: new Float32Array(gb, 8 + n * 12, n) }; gi = 0 } else if (location.search.includes('bake=1')) { GREC = []; CREC = [] }
+  scene.add(terrain({ mid, far, p4, p3, p5, p6, p1, p2 })); GM = null; if (GREC) GREC.done = GREC.slice() // 땅 높이 파일은 땅까지만(도로까지 넣으면 파일이 1MB 가까이 커지고 얻는 것은 0.1초)
   mk('땅')
-  if (GREC) { const n = GREC.length / 3, b = new ArrayBuffer(8 + n * 16), h = new Float64Array(b, 8, n), X = new Float32Array(b, 8 + n * 8, n), Z = new Float32Array(b, 8 + n * 12, n); new Uint32Array(b, 0, 1)[0] = n; for (let i = 0; i < n; i++) { X[i] = GREC[i * 3]; Z[i] = GREC[i * 3 + 1]; h[i] = GREC[i * 3 + 2] } window.__groundBake = b; GREC = null }
   scene.add(city()); scene.add(lamps()); scene.add(sharp(p1k, [[-294, 687], [-112, 687], [-112, 719], [-294, 719]], [-294, 687, -112, 719])); 
   mk('주변 건물·가로등'); await next('4단지'); G[4] = new T.Group(); for (let b = 401; b <= 408; b++) G[4].add(tower(b)); scene.add(G[4])
   await next('주변 단지'); G[3] = new T.Group(); for (let b = 301; b <= 307; b++) G[3].add(tower(b)); G[5] = block(5); G[6] = block(6); G[1] = block(1); G[2] = block(2); for (const k of [1, 2, 3, 5, 6]) { G[k].visible = false; scene.add(G[k]) }
   mk('아파트'); await next('부성역과 나무'); const rg = roads(); mk('도로'); const sg = station(); scene.add(rg, sg); mk('역')
   // 로딩 줄이기: 아파트·도로·역이 먼저 보이고, 주변 시설·호수·나무·차·사람·동물은 첫 화면이 뜬 바로 뒤에 채운다(late가 없으면 예전처럼 한 번에)
-  const rest = async () => { const [nmap, emap, emap2, smap, lkp, hnp] = await restP; mk('나머지 시작'); const fg = facilities(nmap.image, emap.image, emap2.image, smap.image, lkp.image, hnp); mk('주변 시설·호수'); traffic(fg, TR.bc); mk('차·사람·동물'); scene.add(trees(), fg); mk('나무'); moveTrains(8); await Promise.all([p4, mid, p3, p5, p6, p1, p2, p1k, far].map(t => t.ready)); mk('파일 다 받음'); if (late) late(); for (const t of [mid, p3, p5, p6, p2, p1]) if (t.later) await t.later(); mk('선명한 그림으로 바꿈'); if (!sw && !bake) fetch('ground.bin?c=16d37db6').catch(() => { }) }
+  const rest = async () => { const [nmap, emap, emap2, smap, lkp, hnp] = await restP; CB = calmP ? await Promise.race([calmP, new Promise(r => setTimeout(r, 40))]) || null : null; ci = 0; /* 구운 그림이 아직 안 왔으면 기다리지 않고 계산 */ mk('나머지 시작'); const fg = facilities(nmap.image, emap.image, emap2.image, smap.image, lkp.image, hnp); mk('주변 시설·호수'); traffic(fg, TR.bc); mk('차·사람·동물'); scene.add(trees(), fg); mk('나무'); GM = CB = null; if (GREC) { GREC = GREC.done; const n = GREC.length / 3, b = new ArrayBuffer(8 + n * 16), h = new Float64Array(b, 8, n), X = new Float32Array(b, 8 + n * 8, n), Z = new Float32Array(b, 8 + n * 12, n); new Uint32Array(b, 0, 1)[0] = n; for (let i = 0; i < n; i++) { X[i] = GREC[i * 3]; Z[i] = GREC[i * 3 + 1]; h[i] = GREC[i * 3 + 2] } window.__groundBake = b; window.__calmBake = CREC; GREC = CREC = null } moveTrains(8); await Promise.all([p4, mid, p3, p5, p6, p1, p2, p1k, far].map(t => t.ready)); mk('파일 다 받음'); if (late) late(); for (const t of [mid, p3, p5, p6, p2, p1]) if (t.later) await t.later(); mk('선명한 그림으로 바꿈'); if (!sw && !bake) fetch('ground.bin?c=cbee2c62').catch(() => { }) }
   if (late) setTimeout(() => rest().catch(e => { console.error(e); late() }), 30); else await rest()
   return G
 }
