@@ -1,7 +1,7 @@
 // 4단지 상담용 3D 조감도: 화면 조작, 동·호 선택, 거실 뷰, 햇빛
 import * as T from './three.js?a=bd518892'
 import D from './data.js?a=bd518892'
-import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=15948756'
+import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=16d37db6'
 const $ = i => document.getElementById(i), V = (x, y, z) => new T.Vector3(x, y, z), cl = (v, a, b) => Math.min(b, Math.max(a, v)), RM = matchMedia('(prefers-reduced-motion:reduce)').matches
 // 손가락으로 쓰는 기기(태블릿·휴대폰)는 그래픽이 약하므로 첫 그리기를 가볍게: 그림자 판 2048, 주변 지도 그림은 2/3 크기(mid_s.webp). 컴퓨터는 그대로
 const AV = {"ds.webp":"bd518892","emap.webp":"bd518892","emap2.webp":"bd518892","far.webp":"bd518892","hn.webp":"bd518892","lk.webp":"bd518892","mid.webp":"bd518892","mid_s.webp":"bd518892","mid_t.webp":"1ba2c0ef","nmap.webp":"bd518892","p1.webp":"bd518892","p1_t.webp":"9a29b0ea","p1k.webp":"bd518892","p2.webp":"bd518892","p2_t.webp":"bbb486d5","p3.webp":"bd518892","p3_t.webp":"8443e109","p4.webp":"bd518892","p5.webp":"bd518892","p5_t.webp":"6e45fa84","p6.webp":"bd518892","p6_t.webp":"304ca20c","poster.webp":"bd518892","smap.webp":"bd518892"}
@@ -385,7 +385,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); note('화면�
     for (const [k, x, z] of [[4, -90, 0], [3, -122, 317], [2, 177, 595]]) tag('부출입구', 'x', V(x, PADY[k] + 12, z), () => mode === 'sky' && G[k].visible && view.d < 520)
     for (const k in MID) tag(k + '단지', 'x', V(MID[k][0], 45, MID[k][1]), () => mode === 'sky' && !G[k].visible)
     for (const t of Object.values(towers)) if (t.b < 400 || t.b > 500) { const g = tag(t.b + '동', 'n', V(t.c[0], t.top + 2, t.c[1]), () => { const k = Math.floor(t.b / 100); return G[k].visible && !(cur && cur.b === t.b) }); g.b = t.b }
-    setSun(); list(); types(); bar(90); PF.t['화면 준비(글자표 등)'] = Math.round(performance.now())
+    setSun(); list(); types(); bar(90); place(); try { R.compile(S, cam) } catch (e) { console.error(e) } PF.t['화면 준비(글자표 등)'] = Math.round(performance.now()) // 셰이더를 미리 만들기 시작해 둔다(주변 시설을 세우는 동안 그래픽 쪽에서 준비)
     Object.assign(window, { __app: { view, look, at, spot: () => spot, frame, draw, showDong, setUnit, moveTrains, LIFE, tags, dong: () => dong, towers, units, enter, leave, step, types, lit, G, facts, place, to, PRE, setSun, cam, R, S, hit, win, set: o => { if (o.day) day = o.day; if (o.hour) hour = o.hour; setSun() }, land: () => { if (fly) { Object.assign(view, fly.e); fly = null } dirty = true; frame(performance.now()) } } })
   } catch (e) { console.error(e); $('lt').textContent = '화면을 불러오지 못했습니다. 새로고침해 주세요.' }
 })()
