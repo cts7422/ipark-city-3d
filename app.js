@@ -1,9 +1,10 @@
 // 4단지 상담용 3D 조감도: 화면 조작, 동·호 선택, 거실 뷰, 햇빛
 import * as T from './three.js?a=bd518892'
 import D from './data.js?a=bd518892'
-import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=186fc3b4'
+import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=f7e269a2'
 const $ = i => document.getElementById(i), V = (x, y, z) => new T.Vector3(x, y, z), cl = (v, a, b) => Math.min(b, Math.max(a, v)), RM = matchMedia('(prefers-reduced-motion:reduce)').matches
 // 손가락으로 쓰는 기기(태블릿·휴대폰)는 그래픽이 약하므로 첫 그리기를 가볍게: 그림자 판 2048, 주변 지도 그림은 2/3 크기(mid_s.webp). 컴퓨터는 그대로
+const AV = {"ds.webp":"bd518892","emap.webp":"bd518892","emap2.webp":"bd518892","far.webp":"bd518892","hn.webp":"bd518892","lk.webp":"bd518892","mid.webp":"bd518892","mid_s.webp":"bd518892","mid_t.webp":"1ba2c0ef","nmap.webp":"bd518892","p1.webp":"bd518892","p1_t.webp":"9a29b0ea","p1k.webp":"bd518892","p2.webp":"bd518892","p2_t.webp":"bbb486d5","p3.webp":"bd518892","p3_t.webp":"8443e109","p4.webp":"bd518892","p5.webp":"bd518892","p5_t.webp":"6e45fa84","p6.webp":"bd518892","p6_t.webp":"304ca20c","poster.webp":"bd518892","smap.webp":"bd518892"}
 const WEAK = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('lite'), SHADOW = WEAK ? 2048 : 4096
 const R = new T.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' })
 R.setPixelRatio(Math.min(devicePixelRatio, 1.75)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.02
@@ -367,8 +368,10 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); note('화면�
 
 ;(async () => {
   try {
-    size(); let done = 0; const bar = p => $('lb').style.width = p + '%'
-    const tl = new T.TextureLoader(), load = n => new Promise((ok, no) => tl.load((WEAK && n === 'mid.webp' ? 'mid_s.webp' : n) + '?a=bd518892', t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); bar(5 + ++done * 13); const im = t.image; (im.decode ? im.decode().catch(() => { }) : Promise.resolve()).then(() => ok(t)) }, undefined, no)) // 그림은 미리 풀어 둔다(첫 그리기 때 한꺼번에 풀면 화면이 멈춤)
+    size(); let done = 0; const bar = p => { const b = $('lb'); if (b) b.style.width = Math.min(100, p) + '%' }
+    const tl = new T.TextureLoader(), load = n => new Promise((ok, no) => tl.load((m => m + '?a=' + AV[m])(WEAK && n === 'mid.webp' ? 'mid_s.webp' : n), t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); bar(5 + ++done * 13); const im = t.image; (im.decode ? im.decode().catch(() => { }) : Promise.resolve()).then(() => ok(t)) }, undefined, no)) // 그림은 미리 풀어 둔다(첫 그리기 때 한꺼번에 풀면 화면이 멈춤)
+    // 그림이 오기 전에 먼저 쓸 수 있는 빈 그림판. s(작은 그림)가 있으면 그것부터 끼우고, 3D가 뜬 뒤 t.later()로 선명한 그림을 받아 바꾼다(크기가 달라지므로 dispose 뒤 교체)
+    load.lazy = (n, s) => { const t = new T.Texture(); t.colorSpace = T.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); const kids = []; t.clone = function () { const c = T.Texture.prototype.clone.call(this); kids.push(c); return c }; const put = l => { t.dispose(); t.image = l.image; t.needsUpdate = true; for (const c of kids) { c.dispose(); c.needsUpdate = true } draw() }, full = () => load(n).then(put).catch(e => console.error(e)); t.ready = s ? load(s).then(l => { put(l); t.later = full }).catch(() => full()) : full(); return t }
     let n = 0; G = await build(S, load, () => bar(58 + n++ * 8), () => { PF.t['화면 준비(글자표 등)'] ??= Math.round(performance.now()); setSun(); shadow(); frame(performance.now()); R.getContext().finish(); PF.t['첫 그리기 끝'] = Math.round(performance.now()); if (!window.__test) requestAnimationFrame(loop); window.__late = performance.now(); const L = $('load'); if (L) { L.style.opacity = 0; L.style.pointerEvents = 'none'; setTimeout(() => L.remove(), 500) } }) // 첫 장면 그림(poster.webp)은 주변까지 다 채워진 뒤에 걷는다
     const pmr = new T.PMREMGenerator(R), es = new T.Scene(), s2 = sky(); s2.material.uniforms.sun.value.set(.4, .6, .7); es.add(s2); S.environment = pmr.fromScene(es, 0, 1, 9000).texture; 
     for (let b = 401; b <= 408; b++) { const t = towers[b]; const g = tag(b + '동', '', V(t.c[0], t.top + 3, t.c[1]), () => mode === 'home' ? cur.b !== b : G[4].visible && !(cur && cur.b === b)); g.b = b }
