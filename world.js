@@ -508,7 +508,8 @@ function terrain(T_) {
   { const n = 24, mz = 16, P = [], U = [], C = [], I = []; for (let j = 0; j <= mz; j++) for (let i = 0; i <= n; i++) { const v = q(i / n * fw, j / mz * fh); P.push(v.x, v.y, v.z); U.push(i / n, 1 - j / mz); C.push(1, 1, 1, i && j && i < n && j < mz ? 1 : 0) } for (let j = 0; j < mz; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; I.push(a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2) }
     const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); fg.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); fg.setAttribute('color', new T.Float32BufferAttribute(C, 4)); fg.setIndex(I); fg.computeVertexNormals(); g.add(new T.Mesh(fg, new T.MeshStandardMaterial({ map: T_.far, roughness: 1, vertexColors: true, transparent: true }))) }
   // 사진이 끝나는 바깥: 빈 땅 대신 같은 사진을 흐리게 이어 붙여 끝까지 땅 모습이 나오게 한다 (실제 지형은 아님)
-  const soft = new T.CanvasTexture(canvas(192, 124, (c, w, h) => { c.drawImage(T_.far.image, 0, 0, w, h) })); soft.colorSpace = T.SRGBColorSpace; soft.wrapS = soft.wrapT = T.MirroredRepeatWrapping; soft.generateMipmaps = true
+  const soft = new T.CanvasTexture(canvas(192, 124, () => { })); T_.far.ready = T_.far.ready.then(() => { soft.image.getContext('2d').drawImage(T_.far.image, 0, 0, 192, 124); soft.needsUpdate = true }).catch(e => console.error(e)); // 먼 바탕 그림은 오는 대로 그린다(기다리지 않음)
+  soft.colorSpace = T.SRGBColorSpace; soft.wrapS = soft.wrapT = T.MirroredRepeatWrapping; soft.generateMipmaps = true
   const R9 = 9000, bg = new T.BufferGeometry().setFromPoints([V(-R9, -4, -R9), V(-R9, -4, R9), V(R9, -4, R9), V(R9, -4, -R9)]), uvOf = (x, z) => [(x - F[0][2]) / (F[0][0] * fw), 1 - (z - F[1][2]) / (F[1][1] * fh)]
   bg.setAttribute('uv', new T.Float32BufferAttribute([...uvOf(-R9, -R9), ...uvOf(-R9, R9), ...uvOf(R9, R9), ...uvOf(R9, -R9)], 2)); bg.setIndex([0, 1, 2, 0, 2, 3]); bg.computeVertexNormals(); const big = new T.Mesh(bg, new T.MeshStandardMaterial({ map: soft, roughness: 1 })); big.receiveShadow = false; g.add(big)
   // 호수: 꺾인 윤곽을 둥글게(모서리 깎기 3번)
@@ -979,19 +980,20 @@ function roads() {
   for (const [name, lanes, cw, pts] of ROADS) {
     const c = new T.CatmullRomCurve3(pts.map(([x, z]) => V(x, 0, z)), false, 'centripetal'), L = c.getLength(), n = Math.round(L), sp = c.getSpacedPoints(n), P = []
     for (let i = 0; i <= n; i++) { const a = sp[Math.max(0, i - 1)], b = sp[Math.min(n, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; P.push({ x: sp[i].x, z: sp[i].z, tx: (b.x - a.x) / l, tz: (b.z - a.z) / l }) }
-    RD.push({ name, lanes, cw, P, L, step: L / n })
+    let bx0 = 1e9, bx1 = -1e9, bz0 = 1e9, bz1 = -1e9; for (const p of P) { if (p.x < bx0) bx0 = p.x; if (p.x > bx1) bx1 = p.x; if (p.z < bz0) bz0 = p.z; if (p.z > bz1) bz1 = p.z }
+    RD.push({ name, lanes, cw, P, L, step: L / n, B: [bx0, bx1, bz0, bz1] }) // B: 길이 놓인 범위(멀리 떨어진 길끼리는 점 하나하나 견주지 않게, 결과는 같다)
   }
   const yOf = (x, z) => Math.max(ground(x, z), 1.9) + .3
   const up = RD.find(r => r.name === '남쪽 30m 도로'), un = up.P.length - 1
   // 다른 도로와 만나는 구간(교차로)은 인도와 차선을 끊는다
   for (const r of RD) for (const p of r.P) {
     p.y = Math.max(...[-1, -.5, 0, .5, 1].map(k => yOf(p.x - p.tz * k * (r.cw / 2 + 4.4), p.z + p.tx * k * (r.cw / 2 + 4.4)))) + (p.x > -96 && p.x < 290 && p.z > 560 ? 1 : p.z < -110 ? .95 : 0); p.cut = false; // 남쪽 바닥 덮개(높이 +.9) 위로 if (r === up) { const k = Math.max(0, 1 - (un - r.P.indexOf(p)) / 80), e = k * k * (3 - 2 * k); p.y += (9.7 - p.y) * e }
-    for (const o of RD) if (o !== r) { const lim = (o.cw / 2 + SW + 1) ** 2; for (let j = 0; j < o.P.length; j += 2) { const q = o.P[j]; if ((q.x - p.x) ** 2 + (q.z - p.z) ** 2 < lim) { p.cut = true; break } } if (p.cut) break }
+    for (const o of RD) if (o !== r) { const l1 = o.cw / 2 + SW + 1, lim = l1 ** 2; if (p.x < o.B[0] - l1 || p.x > o.B[1] + l1 || p.z < o.B[2] - l1 || p.z > o.B[3] + l1) continue; for (let j = 0; j < o.P.length; j += 2) { const q = o.P[j]; if ((q.x - p.x) ** 2 + (q.z - p.z) ** 2 < lim) { p.cut = true; break } } if (p.cut) break }
   }
   // 네거리: 만나는 길들의 실제 가장자리에서 모서리 곡선을 만들어 차도·자전거길·인도를 한 외곽선으로 잇는다
   const HUBS = []
   { // 길이 만나는 자리를 모두 찾는다(중심선이 4m 안으로 가까워지는 곳), 가까운 것끼리는 하나로
-    for (let i = 0; i < RD.length; i++) for (let j = i + 1; j < RD.length; j++) { const A = RD[i].P, B = RD[j].P; let best = 16, bx = 0, bz = 0; for (let a = 0; a < A.length; a += 3) for (let b = 0; b < B.length; b += 3) { const d = (A[a].x - B[b].x) ** 2 + (A[a].z - B[b].z) ** 2; if (d < best) { best = d; bx = (A[a].x + B[b].x) / 2; bz = (A[a].z + B[b].z) / 2 } else if (d > 40000) b += 60 } if (best < 16 && !JX.some(([x, z]) => (x - bx) ** 2 + (z - bz) ** 2 < 1600)) JX.push([bx, bz]) }
+    for (let i = 0; i < RD.length; i++) for (let j = i + 1; j < RD.length; j++) { const A = RD[i].P, B = RD[j].P, Ba = RD[i].B, Bb = RD[j].B; if (Ba[0] > Bb[1] + 4 || Bb[0] > Ba[1] + 4 || Ba[2] > Bb[3] + 4 || Bb[2] > Ba[3] + 4) continue; let best = 16, bx = 0, bz = 0; for (let a = 0; a < A.length; a += 3) for (let b = 0; b < B.length; b += 3) { const d = (A[a].x - B[b].x) ** 2 + (A[a].z - B[b].z) ** 2; if (d < best) { best = d; bx = (A[a].x + B[b].x) / 2; bz = (A[a].z + B[b].z) / 2 } else if (d > 40000) b += 60 } if (best < 16 && !JX.some(([x, z]) => (x - bx) ** 2 + (z - bz) ** 2 < 1600)) JX.push([bx, bz]) }
   }
   for (const [cx, cz] of JX) {
     const arms = []
@@ -1445,10 +1447,10 @@ export async function build(scene, load, step, late) {
   // 첫 접속 줄이기: 그림을 다 받을 때까지 기다리지 않고, 받는 동안 땅·아파트·도로를 먼저 세운다. 그림은 오는 대로 끼워지고, 다 온 뒤에 첫 장면 그림을 걷는다.
   // 픽셀을 읽어 쓰는 작은 그림(far, 지도 4장, 호수, 하나로)은 먼저 청하고 필요한 자리에서만 기다린다
   const sw = typeof navigator !== 'undefined' && navigator.serviceWorker && navigator.serviceWorker.controller, bake = location.search.includes('bake=1')
-  const gbP = sw && !bake ? fetch('ground.bin?c=f7e269a2').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null) : null // 땅 높이 파일: 기기에 저장돼 있을 때(두 번째 접속부터)만 쓴다
-  const farP = load('far.webp'), restP = Promise.all(['nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)))
+  const gbP = sw && !bake ? fetch('ground.bin?c=15948756').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null) : null // 땅 높이 파일: 기기에 저장돼 있을 때(두 번째 접속부터)만 쓴다
+  const farP = load.lazy('far.webp'), restP = Promise.all(['nmap.webp', 'emap.webp', 'emap2.webp', 'smap.webp', 'lk.webp', 'hn.webp'].map(n => load(n)))
   const [p4, mid, p3, p5, p6, p1, p2, p1k] = [['p4.webp'], ['mid.webp', 'mid_t.webp'], ['p3.webp', 'p3_t.webp'], ['p5.webp', 'p5_t.webp'], ['p6.webp', 'p6_t.webp'], ['p1.webp', 'p1_t.webp'], ['p2.webp', 'p2_t.webp'], ['p1k.webp']].map(([n, s]) => load.lazy(n, s)) // 메인인 4단지 그림만 처음부터 선명하게, 나머지는 작은 그림 먼저
-  const far = await farP, gb = gbP ? await Promise.race([gbP, new Promise(r => setTimeout(r, 300))]) : null
+  const far = farP, gb = gbP ? await Promise.race([gbP, new Promise(r => setTimeout(r, 300))]) : null
   mk('먼저 필요한 파일 받음'); const G = {}; const next = async t => { step(t); await new Promise(r => setTimeout(r)) }
   await next('땅과 도로'); if (gb) { const n = new Uint32Array(gb, 0, 1)[0]; GM = { n, h: new Float64Array(gb, 8, n), x: new Float32Array(gb, 8 + n * 8, n), z: new Float32Array(gb, 8 + n * 12, n) }; gi = 0 } else if (location.search.includes('bake=1')) GREC = []
   scene.add(terrain({ mid, far, p4, p3, p5, p6, p1, p2 })); GM = null
@@ -1459,7 +1461,7 @@ export async function build(scene, load, step, late) {
   await next('주변 단지'); G[3] = new T.Group(); for (let b = 301; b <= 307; b++) G[3].add(tower(b)); G[5] = block(5); G[6] = block(6); G[1] = block(1); G[2] = block(2); for (const k of [1, 2, 3, 5, 6]) { G[k].visible = false; scene.add(G[k]) }
   mk('아파트'); await next('부성역과 나무'); const rg = roads(); mk('도로'); const sg = station(); scene.add(rg, sg); mk('역')
   // 로딩 줄이기: 아파트·도로·역이 먼저 보이고, 주변 시설·호수·나무·차·사람·동물은 첫 화면이 뜬 바로 뒤에 채운다(late가 없으면 예전처럼 한 번에)
-  const rest = async () => { const [nmap, emap, emap2, smap, lkp, hnp] = await restP; mk('나머지 시작'); const fg = facilities(nmap.image, emap.image, emap2.image, smap.image, lkp.image, hnp); mk('주변 시설·호수'); traffic(fg, TR.bc); mk('차·사람·동물'); scene.add(trees(), fg); mk('나무'); moveTrains(8); await Promise.all([p4, mid, p3, p5, p6, p1, p2, p1k].map(t => t.ready)); mk('파일 다 받음'); if (late) late(); for (const t of [mid, p3, p5, p6, p2, p1]) if (t.later) await t.later(); mk('선명한 그림으로 바꿈'); if (!sw && !bake) fetch('ground.bin?c=f7e269a2').catch(() => { }) }
+  const rest = async () => { const [nmap, emap, emap2, smap, lkp, hnp] = await restP; mk('나머지 시작'); const fg = facilities(nmap.image, emap.image, emap2.image, smap.image, lkp.image, hnp); mk('주변 시설·호수'); traffic(fg, TR.bc); mk('차·사람·동물'); scene.add(trees(), fg); mk('나무'); moveTrains(8); await Promise.all([p4, mid, p3, p5, p6, p1, p2, p1k, far].map(t => t.ready)); mk('파일 다 받음'); if (late) late(); for (const t of [mid, p3, p5, p6, p2, p1]) if (t.later) await t.later(); mk('선명한 그림으로 바꿈'); if (!sw && !bake) fetch('ground.bin?c=15948756').catch(() => { }) }
   if (late) setTimeout(() => rest().catch(e => { console.error(e); late() }), 30); else await rest()
   return G
 }
