@@ -1,7 +1,7 @@
 // 4단지 상담용 3D 조감도: 화면 조작, 동·호 선택, 거실 뷰, 햇빛
 import * as T from './three.js?a=bd518892'
 import D from './data.js?a=bd518892'
-import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=cbee2c62'
+import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=e60c7393'
 const $ = i => document.getElementById(i), V = (x, y, z) => new T.Vector3(x, y, z), cl = (v, a, b) => Math.min(b, Math.max(a, v)), RM = matchMedia('(prefers-reduced-motion:reduce)').matches
 // 손가락으로 쓰는 기기(태블릿·휴대폰)는 그래픽이 약하므로 첫 그리기를 가볍게: 그림자 판 2048, 주변 지도 그림은 2/3 크기(mid_s.webp). 컴퓨터는 그대로
 const AV = {"calm0.webp":"a92f62b3","calm1.webp":"81a58a38","calm2.webp":"9e8058aa","calm3.webp":"80157708","ds.webp":"bd518892","emap.webp":"bd518892","emap2.webp":"bd518892","far.webp":"bd518892","hn.webp":"bd518892","lk.webp":"bd518892","mid.webp":"bd518892","mid_s.webp":"bd518892","mid_t.webp":"1ba2c0ef","nmap.webp":"bd518892","p1.webp":"bd518892","p1_t.webp":"9a29b0ea","p1k.webp":"bd518892","p2.webp":"bd518892","p2_t.webp":"bbb486d5","p3.webp":"bd518892","p3_t.webp":"8443e109","p4.webp":"bd518892","p5.webp":"bd518892","p5_t.webp":"6e45fa84","p6.webp":"bd518892","p6_t.webp":"304ca20c","poster.webp":"bd518892","smap.webp":"bd518892"}
@@ -76,6 +76,9 @@ const CLIP = [0, 1, 2, 3, 4, 5].map(() => new T.Plane(new T.Vector3(0, 1, 0), 1e
 const look = { yaw: 0, tilt: 0 }; let cur = null, floor = 15, spot = 'in', base = null
 // 거실에서 서 있는 자리: back 창에서 물러난 거리, lat 창 앞 좌우, z 확대
 const at = { back: 2.3, lat: 0, z: 1 }; let walk = null
+// 창밖: 지금 보는 창(정면이든 옆 창이든)의 유리 밖으로 몸을 내민 자리. 벽과 창틀에 가리지 않고 좌우로 거의 180도, 아래까지 볼 수 있다(팀장님 1/1: 양창 호실의 옆 창에서 바깥을 더 넓게)
+let outv = false; const OUT = -1.5
+function setOut(on) { outv = on; const b = $('outv'); if (b) b.classList.toggle('on', on); if (on) { settle(); walk = { s: { ...at, ...look }, e: { back: OUT, lat: cl(at.lat, -winW() / 2 + .35, winW() / 2 - .35), z: 1, yaw: look.yaw, tilt: look.tilt }, t: performance.now() }; draw() } }
 const roomW = () => { const p = PLAN[cur.t]; return p ? (spot === 'side' ? p.side : p.room) : cur.t.startsWith('84') ? 4.5 : 4.9 }, winW = () => { const p = PLAN[cur.t]; return p ? (spot === 'side' ? p.swin : p.win) : roomW() - .48 }, DOWN = -.13, SPOTS = { in: [2.3, 0, 0, DOWN], left: [.3, -1, -.45, 0], mid: [.3, 0, 0, 0], right: [.3, 1, .45, 0], side: [2.3, 0, 0, DOWN] }
 function stand(jump) { const [b0, s, yaw, tilt] = SPOTS[spot], inn = b0 > 1, back = inn ? b0 * roomW() / 4.5 : b0, z = inn ? .7 : 1, e = { // 안쪽에서는 창 전체와 벽, 천장, 바닥이 함께 보이게 (팀장님 사진 기준)
     back, lat: s * winW() / 3, z, yaw, tilt }
@@ -91,7 +94,7 @@ function place() {
     cam.setViewOffset(W, H, cur ? Math.min(90, W * .08) : Math.min(40, W * .05), 0, W, H)
   } else {
     S.fog.near = 700; S.fog.far = 3100
-    cam.clearViewOffset(); cam.fov = 360 / Math.PI * Math.atan(Math.tan((port ? 39 : 30) * Math.PI / 180) / at.z); cam.near = .08; const n = base.n; cam.position.set(base.p.x - n[0] * at.back - n[1] * at.lat, base.p.y + 1.52, base.p.z - n[1] * at.back + n[0] * at.lat); const a = Math.atan2(n[1], n[0]) + look.yaw; cam.up.set(0, 1, 0); cam.lookAt(cam.position.x + Math.cos(a) * Math.cos(look.tilt), cam.position.y + Math.sin(look.tilt), cam.position.z + Math.sin(a) * Math.cos(look.tilt))
+    cam.clearViewOffset(); cam.fov = 360 / Math.PI * Math.atan(Math.tan((port ? 39 : 30) * Math.PI / 180) / at.z); cam.near = .08; room.visible = at.back > -.05; /* 창밖으로 나가면 방(벽·창틀)은 그리지 않는다 */ const n = base.n; cam.position.set(base.p.x - n[0] * at.back - n[1] * at.lat, base.p.y + 1.52, base.p.z - n[1] * at.back + n[0] * at.lat); const a = Math.atan2(n[1], n[0]) + look.yaw; cam.up.set(0, 1, 0); cam.lookAt(cam.position.x + Math.cos(a) * Math.cos(look.tilt), cam.position.y + Math.sin(look.tilt), cam.position.z + Math.sin(a) * Math.cos(look.tilt))
   } cam.aspect = W / H; cam.updateProjectionMatrix(); cam.updateMatrixWorld()
 }
 
@@ -220,7 +223,7 @@ const mem = {}; function enter(move) {
   for (const t of Object.values(towers)) if (t.det) t.det.visible = t.b !== cur.b; pick.visible = false; if (fresh) stand(true); else if (move) stand(was.n !== base.n && (was.n[0] !== base.n[0] || was.n[1] !== base.n[1]))
   if (fresh) lightTypes(lit, false); document.querySelector('[data-p=side]').hidden = !w.s; for (const b of $('pos').children) b.classList.toggle('on', b.dataset.p === spot); makeRoom(cur); room.visible = true; $('in84').hidden = !(APPT.includes(cur.t) && danji(cur.b) === 4); info(); draw()
 }
-function leave() { mode = 'sky'; CLIP[0].set(new T.Vector3(0, 1, 0), 1e9); room.visible = false; pick.visible = true; document.body.classList.remove('in'); $('out').hidden = $('pos').hidden = $('map').hidden = true; for (const k in mem) G[k].visible = mem[k]; for (const t of Object.values(towers)) if (t.det) t.det.visible = true; spot = 'in'; setSun(); types(); setUnit(cur, floor) }
+function leave() { setOut(false); mode = 'sky'; CLIP[0].set(new T.Vector3(0, 1, 0), 1e9); room.visible = false; pick.visible = true; document.body.classList.remove('in'); $('out').hidden = $('pos').hidden = $('map').hidden = true; for (const k in mem) G[k].visible = mem[k]; for (const t of Object.values(towers)) if (t.det) t.det.visible = true; spot = 'in'; setSun(); types(); setUnit(cur, floor) }
 let nt; function note(t) { $('note').textContent = t; $('note').classList.add('on'); clearTimeout(nt); nt = setTimeout(() => $('note').classList.remove('on'), 2600) }
 
 /* 작은 지도 */
@@ -238,7 +241,7 @@ cv.addEventListener('contextmenu', e => e.preventDefault())
 const pan = (dx, dy) => { const k = 2 * view.d * Math.tan(cam.fov * Math.PI / 360) / H, s = Math.sin(view.yaw), c = Math.cos(view.yaw), v = dy / Math.max(Math.cos(view.tilt), .45); view.x = cl(view.x - (dx * c + v * s) * k, -900, 520); view.z = cl(view.z + (dx * s - v * c) * k, -450, 850) }
 const turn = (dx, dy) => { view.yaw -= dx * .0055; view.tilt = cl(view.tilt - dy * .0045, .02, 1.5) }
 const zoom = k => { if (mode === 'sky') view.d = cl(view.d * k, 60, 2000); else at.z = cl(at.z / k, .55, 6) }
-const gaze = (dx, dy) => { const k = cam.fov / 60 * .0026; look.yaw = cl(look.yaw - dx * k, -1.25, 1.25); look.tilt = cl(look.tilt + dy * k, -.75, .5) }
+const gaze = (dx, dy) => { const k = cam.fov / 60 * .0026, ym = outv ? 1.52 : 1.25; look.yaw = cl(look.yaw - dx * k, -ym, ym); look.tilt = cl(look.tilt + dy * k, outv ? -1.25 : -.75, .5) }
 const one = (dx, dy) => mode === 'home' ? gaze(dx, dy) : turn(dx, dy)
 // 손가락은 매번 화면에 실제로 닿아 있는 것만 센다. 떼어진 손가락이 남아 확대로 바뀌는 일이 없다.
 let prevT = null, most = 0, act = ''
@@ -272,6 +275,7 @@ const ray = new T.Raycaster()
 const settle = () => { if (walk) { const { yaw, tilt, ...p } = walk.e; Object.assign(at, p); look.yaw = yaw; look.tilt = tilt; walk = null } }
 // 거실에서 누른 곳으로: 안쪽에서는 누른 창 칸 앞으로, 창가에서는 화면 왼쪽·가운데·오른쪽으로
 function step(x, y) {
+  if (outv) { setOut(false); stand(); return } // 창밖에서 화면을 누르면 다시 안으로
   ray.setFromCamera({ x: x / W * 2 - 1, y: 1 - y / H * 2 }, cam); const n = base.n, d = ray.ray.direction, f = d.x * n[0] + d.z * n[1], w = roomW()
   // 바닥을 누르면 누른 자리까지 걸어간다
   if (d.y < -.04) { const t = 1.52 / -d.y, b = at.back - f * t, l = at.lat + (d.z * n[0] - d.x * n[1]) * t; if (b > .2 && b < 5.4 && Math.abs(l) < w / 2) { const back = cl(b, .4, 5), k = cl((back - .5) / 1.8, 0, 1); if (spot !== 'side') spot = 'free'; for (const q of $('pos').children) q.classList.toggle('on', q.dataset.p === spot); walk = { s: { ...at, ...look }, e: { back, lat: cl(l, -w / 2 + .45, w / 2 - .45), z: 1 - .3 * k, yaw: look.yaw * k, tilt: DOWN * k }, t: performance.now() }; draw(); return } }
@@ -299,7 +303,7 @@ const FS = document.documentElement; if (!FS.requestFullscreen || !document.full
 $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : FS.requestFullscreen()).catch(() => { $('full').hidden = true })
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? '화면 줄이기' : '전체화면' })
 $('go').onclick = () => { spot = 'in'; enter(true) }; $('out').onclick = leave;
-$('pos').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.p) { spot = b.dataset.p; enter(true) } }
+$('pos').onclick = e => { const b = e.target.closest('button'); if (b && b.id === 'outv') { if (outv) { setOut(false); stand() } else setOut(true) } else if (b && b.dataset.p) { setOut(false); spot = b.dataset.p; enter(true) } }
 // 타입 버튼: 켜진 단지에 있는 타입만 보여 주고, 누르면 그 타입 라인에만 색 불이 켜진다
 const ORDER = ['84A', '84B', '84C', '102', '102A', '102B', '116', '118', '120'], lit = new Set()
 function types() {

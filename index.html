@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="poster.webp?a=bd518892" fetchpriority="high">
-<link rel="modulepreload" href="app.js?c=cbee2c62">
-<link rel="modulepreload" href="world.js?c=cbee2c62">
+<link rel="modulepreload" href="app.js?c=e60c7393">
+<link rel="modulepreload" href="world.js?c=e60c7393">
 <link rel="modulepreload" href="three.js?a=bd518892">
 <link rel="modulepreload" href="data.js?a=bd518892">
-<link rel="preload" as="fetch" href="ground.bin?c=cbee2c62" crossorigin>
+<link rel="preload" as="fetch" href="ground.bin?c=e60c7393" crossorigin>
 <link rel="preload" as="image" href="p4.webp?a=bd518892" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="far.webp?a=bd518892" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="nmap.webp?a=bd518892" crossorigin fetchpriority="low">
@@ -30,7 +30,7 @@
 <link rel="preload" as="image" href="calm2.webp?a=9e8058aa" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="calm3.webp?a=80157708" crossorigin fetchpriority="low">
 <style>#load{position:fixed;inset:0;z-index:9;background:#2f4a2a url(data:image/webp;base64,UklGRgQCAABXRUJQVlA4IPgBAAAQCQCdASpAAB0APrVKoUqnJCMhrBVcyOAWiWIAuzO6KS9DnvN2Qy7QipooYjFwceHD+AadACzFgELzl1QjK0HK5jaHEMkHQ0wKuoBCCiRyvBAA/s3+RvfMiCuGj4FkCqdumkpoTwvCCeZni9OxZh/8x91szwBfCoG6Q/V5v/4zeDZ8108+c3bHBsQtO5GF+/jlv7gJ6yMZKV7Punstwnubvzr0oSS6Ou/ce/WEvTAIkMYSpnwYFZ707vhLyFdqeLkb0Fd+hWJ64kRqZWMj2Tcmm15cU9O8vcbugbmqtIJwuMbzMgOzcuSQO46NencTwnJbgEMVr0Bo4o7MR2dsPN4W1kDUCvBzCgDhKS5vIn0917YjvKVctq0Nlnv1VZbAjpXuSPJQud24jLgIeyRcRWpPJNFsI8f0xJnrjCnvNksg3lBcffr3AqpSxr5+DLnlT8EmoABYs9jdns9ZGZukgH1WGCDNeWNqGcfg0lcREmbChrSu/EF366qwIa8v89lzYh0q6B+0xUdPj0tMLjL6aAY1D2Kh/NYr+6eGokTpycOLfejH5vtiF8mJ3hcrFh4p3Yqy/Ne2xe4MQYl8cmT3/TRlKcQk49g1/flYW3ICIqogdubw4Guyvcn1OeJmcMh/ivbJRf8mPKEcmKx4fvSTkwxAqV4Bb1AAAAA=) center/auto 100% no-repeat;color:#fff;overflow:hidden}#poster{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(calc(-50% - 40px + 3.7037vh))}#lp{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.7);font:15px sans-serif}</style>
-<link rel="stylesheet" href="style.css?c=cbee2c62">
+<link rel="stylesheet" href="style.css?c=e60c7393">
 </head><body>
 <canvas id="cv" aria-label="4단지 3D 조감도"></canvas>
 <div id="tags" aria-hidden="true"></div>
@@ -54,7 +54,7 @@
 
 <div id="bar" class="ui">
   <div id="cams" role="group" aria-label="보는 방향"><button data-c="all">처음</button><button data-c="top">위에서</button><button data-c="south">남쪽</button><button data-c="west">서쪽</button><button data-c="north">북쪽</button><button data-c="sta">부성역</button><button id="app0" class="lnk">3D 실내</button><button class="lnk ap" data-a="84A" hidden>84A</button><button class="lnk ap" data-a="84B" hidden>84B</button><button class="lnk ap" data-a="102B" hidden>102B</button></div>
-  <div id="pos" role="group" aria-label="서 있는 곳" hidden><button data-p="in">거실</button><button data-p="left">창가 왼쪽</button><button data-p="mid">중앙</button><button data-p="right">오른쪽</button><button data-p="side">옆 창</button><button id="in84" class="lnk" hidden>3D 실내</button></div>
+  <div id="pos" role="group" aria-label="서 있는 곳" hidden><button data-p="in">거실</button><button data-p="left">창가 왼쪽</button><button data-p="mid">중앙</button><button data-p="right">오른쪽</button><button data-p="side">옆 창</button><button id="outv">창밖</button><button id="in84" class="lnk" hidden>3D 실내</button></div>
   <div id="season" role="group" aria-label="계절"><button data-d="80">봄</button><button data-d="172">여름</button><button data-d="266">가을</button><button data-d="355" class="on">겨울</button></div>
   <label id="time"><input id="tm" type="range" min="0" max="24" step="0.25" value="14" aria-label="햇빛 시간"><output id="hh">오후 2시</output><span id="by">제작자 이서진 팀장</span></label>
 </div>
@@ -62,6 +62,6 @@
 <div id="note" role="status"></div>
 <div id="app" hidden><button id="appx">← 조감도</button></div>
 <div id="load"><img id="poster" src="poster.webp?a=bd518892" alt="" fetchpriority="high" decoding="async" onload="window.__poster=performance.now()" onerror="this.remove()"><div id="lp"><p id="lt">3D 화면 준비 중</p><i><u id="lb"></u></i></div></div>
-<script type="module" src="app.js?c=cbee2c62"></script>
+<script type="module" src="app.js?c=e60c7393"></script>
 <script>if('serviceWorker'in navigator&&top===self&&location.protocol==='https:'||location.hostname==='localhost')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
