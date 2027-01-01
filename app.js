@@ -1,7 +1,7 @@
 // 4단지 상담용 3D 조감도: 화면 조작, 동·호 선택, 거실 뷰, 햇빛
 import * as T from './three.js?a=bd518892'
 import D from './data.js?a=bd518892'
-import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=c51d6f9b'
+import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=6c70ec2b'
 const $ = i => document.getElementById(i), V = (x, y, z) => new T.Vector3(x, y, z), cl = (v, a, b) => Math.min(b, Math.max(a, v)), RM = matchMedia('(prefers-reduced-motion:reduce)').matches
 // 손가락으로 쓰는 기기(태블릿·휴대폰)는 그래픽이 약하므로 첫 그리기를 가볍게: 그림자 판 2048, 주변 지도 그림은 2/3 크기(mid_s.webp). 컴퓨터는 그대로
 const AV = {"calm0.webp":"a92f62b3","calm1.webp":"81a58a38","calm2.webp":"9e8058aa","calm3.webp":"80157708","ds.webp":"bd518892","emap.webp":"bd518892","emap2.webp":"bd518892","far.webp":"bd518892","hn.webp":"bd518892","lk.webp":"bd518892","mid.webp":"bd518892","mid_s.webp":"bd518892","mid_t.webp":"1ba2c0ef","nmap.webp":"bd518892","p1.webp":"bd518892","p1_t.webp":"9a29b0ea","p1k.webp":"bd518892","p2.webp":"bd518892","p2_t.webp":"bbb486d5","p3.webp":"bd518892","p3_t.webp":"8443e109","p4.webp":"bd518892","p5.webp":"bd518892","p5_t.webp":"6e45fa84","p6.webp":"bd518892","p6_t.webp":"304ca20c","poster.webp":"bd518892","smap.webp":"bd518892"}
@@ -78,7 +78,8 @@ const look = { yaw: 0, tilt: 0 }; let cur = null, floor = 15, spot = 'in', base 
 const at = { back: 2.3, lat: 0, z: 1 }; let walk = null
 // 창밖: 지금 보는 창(정면이든 옆 창이든)의 유리 밖으로 몸을 내민 자리. 벽과 창틀에 가리지 않고 좌우로 거의 180도, 아래까지 볼 수 있다(팀장님 1/1: 양창 호실의 옆 창에서 바깥을 더 넓게)
 let outv = false; const OUT = -1.5
-function setOut(on) { outv = on; const b = $('outv'); if (b) b.classList.toggle('on', on); if (on) { settle(); walk = { s: { ...at, ...look }, e: { back: OUT, lat: cl(at.lat, -winW() / 2 + .35, winW() / 2 - .35), z: 1, yaw: look.yaw, tilt: look.tilt }, t: performance.now() }; draw() } }
+function setOut(on, now) { outv = on; push = 0; const b = $('outv'); if (b) b.classList.toggle('on', on); if (on) { settle(); const e = { back: OUT, lat: cl(at.lat, -winW() / 2 + .35, winW() / 2 - .35), z: 1 }; if (now) Object.assign(at, e); /* 끌다가 나갈 때는 바로(걷는 동안에는 손가락이 안 먹으므로) */ else walk = { s: { ...at, ...look }, e: { ...e, yaw: look.yaw, tilt: look.tilt }, t: performance.now() }; draw() } }
+let push = 0
 const roomW = () => { const p = PLAN[cur.t]; return p ? (spot === 'side' ? p.side : p.room) : cur.t.startsWith('84') ? 4.5 : 4.9 }, winW = () => { const p = PLAN[cur.t]; return p ? (spot === 'side' ? p.swin : p.win) : roomW() - .48 }, DOWN = -.13, SPOTS = { in: [2.3, 0, 0, DOWN], left: [.3, -1, -.45, 0], mid: [.3, 0, 0, 0], right: [.3, 1, .45, 0], side: [2.3, 0, 0, DOWN] }
 function stand(jump) { const [b0, s, yaw, tilt] = SPOTS[spot], inn = b0 > 1, back = inn ? b0 * roomW() / 4.5 : b0, z = inn ? .7 : 1, e = { // 안쪽에서는 창 전체와 벽, 천장, 바닥이 함께 보이게 (팀장님 사진 기준)
     back, lat: s * winW() / 3, z, yaw, tilt }
@@ -241,7 +242,8 @@ cv.addEventListener('contextmenu', e => e.preventDefault())
 const pan = (dx, dy) => { const k = 2 * view.d * Math.tan(cam.fov * Math.PI / 360) / H, s = Math.sin(view.yaw), c = Math.cos(view.yaw), v = dy / Math.max(Math.cos(view.tilt), .45); view.x = cl(view.x - (dx * c + v * s) * k, -900, 520); view.z = cl(view.z + (dx * s - v * c) * k, -450, 850) }
 const turn = (dx, dy) => { view.yaw -= dx * .0055; view.tilt = cl(view.tilt - dy * .0045, .02, 1.5) }
 const zoom = k => { if (mode === 'sky') view.d = cl(view.d * k, 60, 2000); else at.z = cl(at.z / k, .55, 6) }
-const gaze = (dx, dy) => { const k = cam.fov / 60 * .0026, ym = outv ? 1.52 : 1.25; look.yaw = cl(look.yaw - dx * k, -ym, ym); look.tilt = cl(look.tilt + dy * k, outv ? -1.25 : -.75, .5) }
+// 방 안에서는 좌우 72도까지. 그 끝에서 같은 쪽으로 더 밀면(약 15도 분량) 창밖으로 나가서 이어서 돌아간다. 창밖에서는 좌우 120도씩, 아래까지(팀장님 1/1: 손가락으로 돌릴 때 각도가 안 나온다)
+const gaze = (dx, dy) => { const k = cam.fov / 60 * .0026, ym = outv ? 2.1 : 1.25, ny = look.yaw - dx * k; if (!outv && Math.abs(ny) > ym) { push += Math.abs(ny) - ym; if (push > .26) { setOut(true, true); look.yaw = cl(ny, -2.1, 2.1); return } } else if (!outv) push = 0; look.yaw = cl(ny, -ym, ym); look.tilt = cl(look.tilt + dy * k, outv ? -1.25 : -.75, .5) }
 const one = (dx, dy) => mode === 'home' ? gaze(dx, dy) : turn(dx, dy)
 // 손가락은 매번 화면에 실제로 닿아 있는 것만 센다. 떼어진 손가락이 남아 확대로 바뀌는 일이 없다.
 let prevT = null, most = 0, act = ''
@@ -279,6 +281,8 @@ function step(x, y) {
   ray.setFromCamera({ x: x / W * 2 - 1, y: 1 - y / H * 2 }, cam); const n = base.n, d = ray.ray.direction, f = d.x * n[0] + d.z * n[1], w = roomW()
   // 바닥을 누르면 누른 자리까지 걸어간다
   if (d.y < -.04) { const t = 1.52 / -d.y, b = at.back - f * t, l = at.lat + (d.z * n[0] - d.x * n[1]) * t; if (b > .2 && b < 5.4 && Math.abs(l) < w / 2) { const back = cl(b, .4, 5), k = cl((back - .5) / 1.8, 0, 1); if (spot !== 'side') spot = 'free'; for (const q of $('pos').children) q.classList.toggle('on', q.dataset.p === spot); walk = { s: { ...at, ...look }, e: { back, lat: cl(l, -w / 2 + .45, w / 2 - .45), z: 1 - .3 * k, yaw: look.yaw * k, tilt: DOWN * k }, t: performance.now() }; draw(); return } }
+  // 양창 호실: 옆벽에 난 다른 창을 누르면 그 창 앞으로 간다(정면 창 ↔ 옆 창)
+  if (cur.corner && PLAN[cur.t]) { const o = spot === 'side' ? cur.e : cur.nr, sx = -n[1] * o[0] + n[0] * o[1] > 0 ? 1 : -1, dl = d.z * n[0] - d.x * n[1]; if (dl * sx > 1e-3) { const t = (sx * w / 2 - at.lat) / dl, b = at.back - f * t, y = 1.52 + d.y * t; const pl = PLAN[cur.t], sd = spot === 'side', ow = sd ? pl.win : pl.swin, z0 = ((sd ? pl.room : pl.side) - ow) / 2 + .1; if (t > 0 && b > z0 - .25 && b < z0 + ow + .25 && y > .1 && y < 2.6) { if (spot === 'side') spot = 'mid'; else { spot = 'side'; SPOTS.side[0] = .3; SPOTS.side[3] = 0 } enter(true); return } } }
   // 창을 누르면 창가로, 창가에서 창을 한 번 더 누르면 창밖으로(팀장님 1/1: 손가락 터치로도 창밖으로)
   if (spot === 'side') { if (at.back > 1) { SPOTS.side[0] = .3; SPOTS.side[3] = 0; stand() } else setOut(true); return }
   let s = x / W * 3 - 1.5
