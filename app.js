@@ -26,6 +26,7 @@ export function sunAt(day, hour) {
 const OTH = [1, 2, 3, 5, 6], ALL = [1, 2, 3, 4, 5, 6]
 let day = 355, hour = 14
 function setSun() {
+  updateDaylight()
   const d = sunAt(day, hour), up = Math.max(d.y, .02), w = cl(1 - up / .32, 0, 1); d.normalize()
   const wide = OTH.some(k => G[k]?.visible), r = wide ? 430 : 260, c = wide ? V(-60, 0, 120) : V(0, 0, 10)
   sun.position.copy(c).addScaledVector(V(d.x, Math.max(d.y, .06), d.z), 1100); sun.target.position.copy(c); Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 200, far: 2100 }); sun.shadow.camera.updateProjectionMatrix()
@@ -81,11 +82,19 @@ let outv = false; const OUT = -1.5
 function setOut(on, now) { outv = on; push = 0; const b = $('outv'); if (b) b.classList.toggle('on', on); if (on) { settle(); const e = { back: OUT, lat: cl(at.lat, -winW() / 2 + .35, winW() / 2 - .35), z: 1 }; if (now) Object.assign(at, e); /* 끌다가 나갈 때는 바로(걷는 동안에는 손가락이 안 먹으므로) */ else walk = { s: { ...at, ...look }, e: { ...e, yaw: look.yaw, tilt: look.tilt }, t: performance.now() }; draw() } }
 let push = 0
 const roomW = () => { const p = PLAN[cur.t]; return p ? (spot === 'side' ? p.side : p.room) : cur.t.startsWith('84') ? 4.5 : 4.9 }, winW = () => { const p = PLAN[cur.t]; return p ? (spot === 'side' ? p.swin : p.win) : roomW() - .48 }, DOWN = -.13, SPOTS = { in: [2.3, 0, 0, DOWN], left: [.3, -1, -.45, 0], mid: [.3, 0, 0, 0], right: [.3, 1, .45, 0], side: [2.3, 0, 0, DOWN] }
+const dualLiving = u => u && u.corner && ((u.b === 401 && u.n === 2 && u.t === '84B') || (u.b === 404 && u.n === 3 && u.t === '102B'))
 function stand(jump) { const [b0, s, yaw, tilt] = SPOTS[spot], inn = b0 > 1, back = inn ? b0 * roomW() / 4.5 : b0, z = inn ? .7 : 1, e = { // 안쪽에서는 창 전체와 벽, 천장, 바닥이 함께 보이게 (팀장님 사진 기준)
     back, lat: s * winW() / 3, z, yaw, tilt }
   // 84B·102B(거실 2면 개방): 처음 설 때 정면 창과 옆 창이 한 화면에 함께 보이게 뒤로 물러나 옆 창 쪽으로 조금 돌아선다
-  if (spot === 'in' && cur.corner && PLAN[cur.t]) { const n = cur.e, o = cur.nr, sg = -n[1] * o[0] + n[0] * o[1] > 0 ? 1 : -1; e.back = 4.5; e.lat = -sg * roomW() * .24; e.yaw = sg * .46; e.z = .62 }
-  if (jump || RM) { walk = null; look.yaw = e.yaw; look.tilt = tilt; Object.assign(at, { back: e.back, lat: e.lat, z: e.z }) } else walk = { s: { ...at, ...look }, e, t: performance.now() }; draw() }
+  if (spot === 'in' && cur.corner && PLAN[cur.t]) { const n = cur.e, o = cur.nr, sg = -n[1] * o[0] + n[0] * o[1] > 0 ? 1 : -1; e.back = 4.5; e.lat = -sg * roomW() * .24; e.yaw = sg * .46; e.z = .62
+    if (dualLiving(cur)) {
+      e.back = 5.12
+      e.lat = -sg * roomW() * .30
+      e.yaw = sg * (cur.t === '102B' ? .484 : .448)
+      e.tilt = -.065
+    }
+  }
+  if (jump || RM) { walk = null; look.yaw = e.yaw; look.tilt = e.tilt; Object.assign(at, { back: e.back, lat: e.lat, z: e.z }) } else walk = { s: { ...at, ...look }, e, t: performance.now() }; draw() }
 function place() {
   const port = W < H
   if (mode === 'sky') {
@@ -95,7 +104,14 @@ function place() {
     cam.setViewOffset(W, H, cur ? Math.min(90, W * .08) : Math.min(40, W * .05), 0, W, H)
   } else {
     S.fog.near = 700; S.fog.far = 3100
-    cam.clearViewOffset(); cam.fov = 360 / Math.PI * Math.atan(Math.tan((port ? 39 : 30) * Math.PI / 180) / at.z); cam.near = .08; room.visible = at.back > -.05; /* 창밖으로 나가면 방(벽·창틀)은 그리지 않는다 */ const n = base.n; cam.position.set(base.p.x - n[0] * at.back - n[1] * at.lat, base.p.y + 1.52, base.p.z - n[1] * at.back + n[0] * at.lat); const a = Math.atan2(n[1], n[0]) + look.yaw; cam.up.set(0, 1, 0); cam.lookAt(cam.position.x + Math.cos(a) * Math.cos(look.tilt), cam.position.y + Math.sin(look.tilt), cam.position.z + Math.sin(a) * Math.cos(look.tilt))
+    cam.clearViewOffset()
+    let lens = Math.tan((port ? 39 : 30) * Math.PI / 180)
+    if (dualLiving(cur) && !outv && at.back > 1) {
+      // 두 창 끝까지 보이는 수평 화각을 유지하고 창가로 갈 때 기존 화각으로 복귀한다.
+      const fit = cl(.62 * Math.tan(cur.t === '102B' ? .624 : .59) * H / W, .437, 1.13)
+      lens += (fit - lens) * cl((at.back - 1) / 4.12, 0, 1)
+    }
+    cam.fov = 360 / Math.PI * Math.atan(lens / at.z); cam.near = .08; room.visible = at.back > -.05; /* 창밖으로 나가면 방(벽·창틀)은 그리지 않는다 */ const n = base.n; cam.position.set(base.p.x - n[0] * at.back - n[1] * at.lat, base.p.y + 1.52, base.p.z - n[1] * at.back + n[0] * at.lat); const a = Math.atan2(n[1], n[0]) + look.yaw; cam.up.set(0, 1, 0); cam.lookAt(cam.position.x + Math.cos(a) * Math.cos(look.tilt), cam.position.y + Math.sin(look.tilt), cam.position.z + Math.sin(a) * Math.cos(look.tilt))
   } cam.aspect = W / H; cam.updateProjectionMatrix(); cam.updateMatrixWorld()
 }
 
@@ -130,11 +146,33 @@ function label() {
 const FRAME = 0x3b4046 /* 창틀 색: 짙은 색 (은색은 0xb4bac0) */
 const bm = c => new T.MeshBasicMaterial({ color: c, side: T.DoubleSide, fog: false, toneMapped: false })
 const floorMat = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); let s = 5; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 4; i++)for (let j = 0; j < 4; j++) { const v = 214 + r() * 9; x.fillStyle = `rgb(${v},${v - 5},${v - 12})`; x.fillRect(i * 128, j * 128, 128, 128); x.strokeStyle = 'rgba(150,140,125,.28)'; for (let k = 0; k < 3; k++) { x.beginPath(); x.moveTo(i * 128 + r() * 128, j * 128); x.lineTo(i * 128 + r() * 128, j * 128 + 127); x.lineWidth = .6 + r() * 1.6; x.stroke() } x.strokeStyle = 'rgba(140,130,118,.7)'; x.lineWidth = 2; x.strokeRect(i * 128, j * 128, 128, 128) } const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(70,58,45,.30)'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return new T.MeshBasicMaterial({ map: t, side: T.DoubleSide, fog: false, toneMapped: false }) })()
+// 두 면에서 들어오는 확산광. 실내 시각화에만 사용한다.
+const dualFloor = floorMat.clone()
+dualFloor.vertexColors = true
+function updateDaylight() {
+  if (mode !== 'home' || !dualLiving(cur)) return
+  const floor = room.children[0]
+  if (floor?.material !== dualFloor) return
+  const d = sunAt(day, hour).normalize(), exposure = cl(d.y * 5, 0, 1)
+  const light = n => exposure * (.12 + .21 * Math.max(0, d.x*n[0] + d.z*n[1]))
+  const front = spot === 'side' ? cur.nr : cur.e, side = spot === 'side' ? cur.e : cur.nr
+  const sign = Math.sign(front[0]*side[1] - front[1]*side[0])
+  const color = floor.geometry.attributes.color
+  for (let i=0;i<4;i++) {
+    const value = .52 + .26*exposure + (i<2 ? light(front) : 0) + ((i%2 ? 1 : -1) === sign ? light(side) : 0)
+    color.setXYZ(i, value, value, value*(1.04-.06*exposure))
+  }
+  color.needsUpdate = true
+}
 function makeRoom(u) {
   room.clear(); const w = roomW(), h = 2.4, d = 5.6, fr = bm(FRAME), wall = bm(0xeeebe4), P = (W_, H_, m, x, y, z, ry = 0, rx = 0) => { const q = new T.Mesh(new T.PlaneGeometry(W_, H_), m); q.position.set(x, y, z); q.rotation.set(rx, ry, 0, 'YXZ'); room.add(q) }, B = (a, b, c, x, y, z, m = fr) => { const q = new T.Mesh(new T.BoxGeometry(a, b, c), m); q.position.set(x, y, z); room.add(q) }
   const grad = (a, b) => { const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 8, 128); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return new T.MeshBasicMaterial({ map: t, side: T.DoubleSide, fog: false, toneMapped: false }) }
   // 방 안쪽 = +z, 창 = z 0
-  P(w, d, floorMat, 0, 0, d / 2, 0, -Math.PI / 2); { // 우물천장: 가장자리는 낮고 가운데는 12cm 올라가며, 턱 안쪽에 간접조명. 매입등과 천장 에어컨, 창 쪽 커튼박스
+  P(w, d, dualLiving(u) ? dualFloor : floorMat, 0, 0, d / 2, 0, -Math.PI / 2)
+  if (dualLiving(u)) {
+    room.children[0].geometry.setAttribute('color', new T.BufferAttribute(new Float32Array(12), 3))
+    updateDaylight()
+  } { // 우물천장: 가장자리는 낮고 가운데는 12cm 올라가며, 턱 안쪽에 간접조명. 매입등과 천장 에어컨, 창 쪽 커튼박스
     const up = .12, bx = .5, bz0 = .62, bz1 = .5, cw = w - bx * 2, cd = d - bz0 - bz1, cz = bz0 + cd / 2, sof = bm(0xf3f1ec), warm = new T.MeshBasicMaterial({ color: 0xfff0cf, toneMapped: false, fog: false, side: T.DoubleSide })
     const ct = document.createElement('canvas'); ct.width = 512; ct.height = 512; const x = ct.getContext('2d'); x.fillStyle = '#f6f4f0'; x.fillRect(0, 0, 512, 512)
     for (const [a, b, c2, d2, g0, g1] of [[0, 0, 0, 70, 0, 70], [0, 512, 0, 442, 512, 442], [0, 0, 70, 0, 0, 0], [512, 0, 442, 0, 512, 0]]) { const g = x.createLinearGradient(a, b, c2, d2); g.addColorStop(0, 'rgba(255,236,196,.95)'); g.addColorStop(1, 'rgba(255,236,196,0)'); x.fillStyle = g; x.fillRect(0, 0, 512, 512) }
