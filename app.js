@@ -1,7 +1,7 @@
 // 4단지 상담용 3D 조감도: 화면 조작, 동·호 선택, 거실 뷰, 햇빛
 import * as T from './three.js?a=bd518892'
 import D from './data.js?a=bd518892'
-import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=e60c7393'
+import { MAIN, build, sky, units, towers, boxes, topOf, floorY, FLH, PADY, STATION, ground, setNight, TYPES, lightTypes, PLAN, PLACES, moveTrains, LIFE, PF } from './world.js?c=c51d6f9b'
 const $ = i => document.getElementById(i), V = (x, y, z) => new T.Vector3(x, y, z), cl = (v, a, b) => Math.min(b, Math.max(a, v)), RM = matchMedia('(prefers-reduced-motion:reduce)').matches
 // 손가락으로 쓰는 기기(태블릿·휴대폰)는 그래픽이 약하므로 첫 그리기를 가볍게: 그림자 판 2048, 주변 지도 그림은 2/3 크기(mid_s.webp). 컴퓨터는 그대로
 const AV = {"calm0.webp":"a92f62b3","calm1.webp":"81a58a38","calm2.webp":"9e8058aa","calm3.webp":"80157708","ds.webp":"bd518892","emap.webp":"bd518892","emap2.webp":"bd518892","far.webp":"bd518892","hn.webp":"bd518892","lk.webp":"bd518892","mid.webp":"bd518892","mid_s.webp":"bd518892","mid_t.webp":"1ba2c0ef","nmap.webp":"bd518892","p1.webp":"bd518892","p1_t.webp":"9a29b0ea","p1k.webp":"bd518892","p2.webp":"bd518892","p2_t.webp":"bbb486d5","p3.webp":"bd518892","p3_t.webp":"8443e109","p4.webp":"bd518892","p5.webp":"bd518892","p5_t.webp":"6e45fa84","p6.webp":"bd518892","p6_t.webp":"304ca20c","poster.webp":"bd518892","smap.webp":"bd518892"}
@@ -275,14 +275,15 @@ const ray = new T.Raycaster()
 const settle = () => { if (walk) { const { yaw, tilt, ...p } = walk.e; Object.assign(at, p); look.yaw = yaw; look.tilt = tilt; walk = null } }
 // 거실에서 누른 곳으로: 안쪽에서는 누른 창 칸 앞으로, 창가에서는 화면 왼쪽·가운데·오른쪽으로
 function step(x, y) {
-  if (outv) { setOut(false); stand(); return } // 창밖에서 화면을 누르면 다시 안으로
+  if (outv) { setOut(false); if (spot === 'side') { SPOTS.side[0] = 2.3; SPOTS.side[3] = DOWN } stand(); return } // 창밖에서 화면을 누르면 다시 안으로
   ray.setFromCamera({ x: x / W * 2 - 1, y: 1 - y / H * 2 }, cam); const n = base.n, d = ray.ray.direction, f = d.x * n[0] + d.z * n[1], w = roomW()
   // 바닥을 누르면 누른 자리까지 걸어간다
   if (d.y < -.04) { const t = 1.52 / -d.y, b = at.back - f * t, l = at.lat + (d.z * n[0] - d.x * n[1]) * t; if (b > .2 && b < 5.4 && Math.abs(l) < w / 2) { const back = cl(b, .4, 5), k = cl((back - .5) / 1.8, 0, 1); if (spot !== 'side') spot = 'free'; for (const q of $('pos').children) q.classList.toggle('on', q.dataset.p === spot); walk = { s: { ...at, ...look }, e: { back, lat: cl(l, -w / 2 + .45, w / 2 - .45), z: 1 - .3 * k, yaw: look.yaw * k, tilt: DOWN * k }, t: performance.now() }; draw(); return } }
-  if (spot === 'side') { SPOTS.side[0] = at.back > 1 ? .3 : 2.3; SPOTS.side[3] = at.back > 1 ? 0 : DOWN; stand(); return }
+  // 창을 누르면 창가로, 창가에서 창을 한 번 더 누르면 창밖으로(팀장님 1/1: 손가락 터치로도 창밖으로)
+  if (spot === 'side') { if (at.back > 1) { SPOTS.side[0] = .3; SPOTS.side[3] = 0; stand() } else setOut(true); return }
   let s = x / W * 3 - 1.5
   if (at.back > 1) { if (f < .05) return; s = (at.lat + (d.z * n[0] - d.x * n[1]) / f * at.back) / winW() * 3 }
-  spot = s < -.5 ? 'left' : s > .5 ? 'right' : 'mid'; enter(true)
+  const ns = s < -.5 ? 'left' : s > .5 ? 'right' : 'mid'; if (at.back <= 1 && ns === spot) { setOut(true); return } spot = ns; enter(true)
 }
 function tap(x, y) {
   { const r = cv.getBoundingClientRect(); if (r.width > 0) { x = (x - r.left) * W / r.width; y = (y - r.top) * H / r.height } }
